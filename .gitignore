@@ -4,3 +4,5 @@
 .edist
 *.pdf
 /dist/
+visualizations/prompts/*
+visualizations/scratchpad/*

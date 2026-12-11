@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гильбертовы пространства · тренажёр</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{
+  --green:#58a700; --green-l:#d7ffb8; --green-d:#3f7d00;
+  --red:#ea2b2b; --red-l:#ffdfe0; --red-d:#b02525;
+  --blue:#1cb0f6; --blue-l:#ddf4ff; --blue-d:#1899d6;
+  --ink:#3c3c3c; --muted:#6f6f6f; --line:#e5e5e5; --gold:#ffc800;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Nunito,"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
+  background:#fbfbfb; color:var(--ink); font-size:16px; line-height:1.5;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- header ---------- */
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--line)}
+.brand-row{display:flex;align-items:center;gap:10px;padding:10px 16px 6px;max-width:900px;margin:0 auto}
+.brand{font-weight:900;font-size:17px;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.spacer{flex:1}
+.chip{
+  border:2px solid var(--line); background:#fff; border-radius:999px;
+  padding:7px 12px; font-weight:800; font-size:13px; color:#7a7a7a;
+  cursor:pointer; transition:.15s; white-space:nowrap;
+}
+.chip:hover{background:#f6f6f6}
+.chip.on{background:var(--blue-l); border-color:#84d8ff; color:var(--blue-d)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:2px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 14px;font-weight:800;color:#8a8a8a;cursor:pointer;white-space:nowrap;
+  font-size:14px;transition:.15s;
+}
+.tab:hover{background:#f7f7f7}
+.tab.active{background:var(--blue-l);border-color:#84d8ff;color:var(--blue-d)}
+.progress-row{display:flex;align-items:center;gap:10px;padding:0 16px 12px;max-width:900px;margin:0 auto}
+.progress{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(180deg,#8ade3c,#58a700);transition:width .4s ease}
+.progress-num{font-weight:900;font-size:13px;color:var(--muted);min-width:56px;text-align:right}
+
+/* ---------- layout ---------- */
+main{max-width:900px;margin:0 auto;padding:18px 16px 130px}
+.sec-head{margin:6px 0 4px}
+.sec-head h1{font-size:25px;font-weight:900}
+.sec-emoji{font-size:22px}
+.lead{color:var(--muted);font-weight:600;margin:6px 0 0;max-width:62ch}
+.group{margin:30px 0 6px;padding-top:8px;border-top:2px dashed #ebebeb}
+.group:first-of-type{border-top:none}
+.group h2{font-size:19px;font-weight:900}
+.group-sub{color:var(--muted);font-weight:600;margin:4px 0 0;font-size:14.5px}
+
+/* ---------- quiz cards ---------- */
+.qcard{
+  background:#fff;border:2px solid var(--line);border-radius:16px;
+  padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 #ececec;
+}
+.qcard[data-lock]{opacity:.42;pointer-events:none;filter:grayscale(.35)}
+.qcard-label{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#b0b0b0;margin-bottom:8px}
+.qcard-prompt{font-size:17px;font-weight:800;line-height:1.5;margin-bottom:6px}
+.pre-block{
+  background:#f7f9fb;border:2px solid #e8eef4;border-left:5px solid var(--blue);
+  border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;color:#41505e;
+}
+.options{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.option{
+  display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+  border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;color:var(--ink);
+  cursor:pointer;box-shadow:0 2px 0 #e5e5e5;transition:background .12s,border-color .12s,transform .08s;
+}
+.option:hover:not(:disabled){background:#f7f7f7}
+.option:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 #e5e5e5}
+.option.correct{background:var(--green-l);border-color:var(--green);color:var(--green-d);box-shadow:0 2px 0 #b8ec8f}
+.option.wrong{background:var(--red-l);border-color:var(--red);color:var(--red-d);box-shadow:0 2px 0 #ffb3b8}
+.option:disabled{cursor:default}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  15%{transform:translateX(-7px)}
+  30%{transform:translateX(7px)}
+  45%{transform:translateX(-5px)}
+  60%{transform:translateX(5px)}
+  80%{transform:translateX(-2px)}
+}
+.shake{animation:shake .42s ease}
+
+/* ---------- terms ---------- */
+.term{border-bottom:2px dotted #bdbdbd;cursor:help;color:inherit;border-radius:3px}
+.term:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+body.nogloss .term{border-bottom:none;cursor:inherit}
+.popover{
+  position:fixed;z-index:400;max-width:330px;background:#fff;border:2px solid #c9c9c9;
+  border-radius:14px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.14);
+  font-size:14px;line-height:1.45;max-height:60vh;overflow:auto;overscroll-behavior:contain;
+}
+.popover h4{margin:0 0 6px;font-size:15px;color:var(--blue-d)}
+.popover p{margin:0}
+
+/* ---------- feedback footer ---------- */
+.feedback{
+  position:fixed;left:0;right:0;bottom:0;z-index:120;
+  background:var(--green-l);border-top:2px solid #b8ec8f;
+  transform:translateY(115%);transition:transform .25s ease;
+  box-shadow:0 -8px 24px rgba(0,0,0,.07);
+}
+.feedback.show{transform:none}
+.feedback.bad{background:var(--red-l);border-top-color:#ffb3b8}
+.feedback-inner{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;padding:13px 16px}
+.fb-ico{
+  flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:19px;color:var(--green);
+}
+.feedback.bad .fb-ico{color:var(--red)}
+.fb-body{flex:1;font-weight:800;color:var(--green-d);font-size:15px;line-height:1.45}
+.feedback.bad .fb-body{color:var(--red-d)}
+.fb-close{
+  border:none;background:transparent;font-size:22px;line-height:1;color:inherit;
+  opacity:.6;cursor:pointer;padding:0 4px;font-weight:900;
+}
+
+/* ---------- pairs ---------- */
+.pair-widget{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 #ececec}
+.pair-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair-col{display:flex;flex-direction:column;gap:8px}
+.pair-item{
+  text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 0 #e5e5e5;transition:.12s;
+}
+.pair-item:hover{background:#f8f8f8}
+.pair-item.sel{border-color:var(--blue);background:var(--blue-l);color:var(--blue-d)}
+.pair-item.matched{border-color:var(--green);background:var(--green-l);color:var(--green-d);pointer-events:none;box-shadow:0 2px 0 #b8ec8f}
+@media(max-width:620px){.pair-cols{grid-template-columns:1fr}}
+
+/* ---------- fragments ---------- */
+.prooftext{
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;
+  line-height:2.1;font-size:16px;margin:14px 0 8px;box-shadow:0 3px 0 #ececec;
+}
+.frag{
+  display:inline;background:#eef7ff;border:2px solid #c9e8fa;border-radius:8px;
+  padding:2px 6px;font:inherit;font-weight:800;color:#1479ab;cursor:pointer;
+  box-decoration-break:clone;transition:.12s;
+}
+.frag:hover{background:#ddf4ff}
+.frag.solved{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
+.frag-panel{background:#fff;border:2px solid #c9e8fa;border-radius:16px;padding:16px;margin:8px 0 16px;box-shadow:0 3px 0 #e3f2fb}
+.frag-panel .qcard-prompt{margin-bottom:8px}
+@media(max-width:620px){.prooftext{line-height:1.9}}
+
+/* ---------- gap fill ---------- */
+.gapfill{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 0 #ececec}
+.gaptext{font-size:16px;line-height:2.3;margin:0 0 16px}
+.gap{
+  display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:34px;
+  padding:2px 8px;margin:0 2px;border-bottom:3px solid #cfcfcf;border-radius:6px 6px 0 0;
+  background:#fafafa;vertical-align:middle;transition:.15s;
+}
+.gap .ph{color:#c4c4c4;font-weight:800;font-size:13px}
+.gap.filled .ph{display:none}
+.gap.ok{border-bottom-color:var(--green);background:var(--green-l)}
+.gap.bad{border-bottom-color:var(--red);background:var(--red-l)}
+.bank{display:flex;flex-wrap:wrap;gap:9px;padding:12px;background:#f7f7f7;border:2px dashed #dcdcdc;border-radius:14px;min-height:60px}
+.wordcard{
+  background:#fff;border:2px solid #d7d7d7;border-radius:10px;padding:8px 12px;
+  font-weight:800;font-size:14.5px;cursor:grab;box-shadow:0 2px 0 #e0e0e0;
+  touch-action:none;user-select:none;color:var(--ink);
+}
+.wordcard.ok{border-color:var(--green);color:var(--green-d);background:var(--green-l);cursor:default}
+.wordcard.dragging{opacity:.3}
+.wordcard.ghost{
+  position:fixed;z-index:500;pointer-events:none;opacity:.95;transform:rotate(-2deg);
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
+}
+.bigbtn{
+  margin-top:16px;background:var(--green);color:#fff;border:none;border-radius:14px;
+  padding:14px 22px;font-weight:900;font-size:16px;cursor:pointer;
+  box-shadow:0 4px 0 #3f7d00;letter-spacing:.02em;
+}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #3f7d00}
+.bigbtn.grey{background:#fff;color:#7a7a7a;box-shadow:0 4px 0 #e0e0e0;border:2px solid var(--line)}
+.smallbtn{
+  background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 14px;
+  font-weight:800;font-size:14px;cursor:pointer;color:#666;box-shadow:0 2px 0 #e5e5e5;
+}
+.smallbtn:hover{background:#f7f7f7}
+
+/* ---------- proof builder ---------- */
+.proofbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 0 #ececec}
+.step{
+  background:#f7fff0;border-left:5px solid var(--green);border-radius:0 12px 12px 0;
+  padding:11px 14px;margin:10px 0;font-size:15.5px;line-height:1.55;
+}
+.step b{color:var(--green-d)}
+.slots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.slot{width:26px;height:10px;border-radius:6px;background:#e8e8e8;transition:.2s}
+.slot.done{background:var(--green)}
+.picker-label{font-weight:900;font-size:13px;color:#a9a9a9;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}
+.done-note{font-weight:800;color:var(--green-d);padding:10px 0}
+
+/* ---------- long answer ---------- */
+.longcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 0 #ececec}
+textarea{
+  width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;
+  padding:12px;font:inherit;font-size:15px;line-height:1.5;resize:vertical;color:var(--ink);
+  background:#fcfcfc;
+}
+textarea:focus{outline:none;border-color:#84d8ff;background:#fff}
+.hintlist{margin:12px 0 0}
+.hint{
+  background:#fff8e1;border:2px solid #ffe6a3;border-radius:12px;
+  padding:11px 14px;margin:9px 0;font-size:14.5px;line-height:1.5;
+}
+.hint b{color:#9a6b00}
+.hintbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-weight:900;color:#9a6b00;font-size:14px}
+
+/* ---------- geo ---------- */
+.geocard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 0 #ececec}
+.geo-svg{width:100%;height:auto;display:block;border-radius:12px;background:#fcfdff;touch-action:none;cursor:grab}
+.geo-svg:active{cursor:grabbing}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.slider{flex:1;min-width:180px;accent-color:var(--green);height:28px}
+.readout{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#f7f7f7;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-width:110px}
+.stat .k{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#b0b0b0}
+.stat .v{font-size:17px;font-weight:900;font-family:ui-monospace,Menlo,monospace}
+.stat.good{background:var(--green-l);border-color:var(--green)}
+.stat.good .v{color:var(--green-d)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:13.5px;color:#595959}
+.legend div{display:flex;gap:8px;align-items:flex-start}
+.sw{width:14px;height:14px;border-radius:4px;flex:0 0 14px;margin-top:3px}
+@media(max-width:620px){.legend{grid-template-columns:1fr}}
+
+/* ---------- celebration ---------- */
+.celebrate{
+  position:fixed;inset:0;z-index:600;background:rgba(255,255,255,.94);
+  display:grid;place-items:center;padding:20px;backdrop-filter:blur(4px);
+}
+.celebrate-card{text-align:center;max-width:420px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.celebrate-emoji{font-size:64px;line-height:1.1;letter-spacing:.1em}
+.celebrate-card h2{font-size:26px;font-weight:900;margin:8px 0}
+.celebrate-sub{color:var(--muted);font-weight:700;margin:0 0 20px}
+
+footer.note{max-width:900px;margin:0 auto;padding:0 16px 60px;color:#a8a8a8;font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand-row">
+    <div class="brand"><span class="dot"></span>Гильбертовы пространства</div>
+    <div class="spacer"></div>
+    <button class="chip on" id="glossBtn" title="Подсказки по терминам">Термины: вкл</button>
+    <button class="chip" id="exportBtn" title="Скачать ответы для проверки">⬇ .txt</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="progress-row">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="progress-num" id="barText">0 / 0</div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="note">
+  Подчёркнутые слова можно нажать (или сфокусировать с клавиатуры и нажать Enter): там короткое объяснение
+  термина. Первое упоминание в каждой карточке получает подсказку, дальше текст остаётся чистым.
+</footer>
+
+<div class="feedback" id="feedback">
+  <div class="feedback-inner">
+    <div class="fb-ico" id="fbIco">✓</div>
+    <div class="fb-body" id="fbText"></div>
+    <button class="fb-close" id="fbClose" aria-label="Закрыть">×</button>
+  </div>
+</div>
+
+<div class="popover" id="popover" hidden></div>
+
+<div class="celebrate" id="celebrate" hidden>
+  <div class="celebrate-card">
+    <div class="celebrate-emoji">🎉🏆✨</div>
+    <h2>Раздел пройден</h2>
+    <p class="celebrate-sub"></p>
+    <button class="bigbtn" id="celebrateOk">Дальше</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+/* =========================================================================
+   1. ГЛОССАРИЙ
+   ========================================================================= */
+const GLOSSARY = {
+  hilbert: {
+    t: 'Гильбертово пространство',
+    d: 'Полное пространство со скалярным (внутренним) произведением. Полнота значит, что любая фундаментальная последовательность имеет предел внутри пространства.',
+    re: /гильбертов[а-яё]*\s+пространств[а-яё]*/i
+  },
+  inner: {
+    t: 'Внутреннее произведение',
+    d: String.raw`Функция двух векторов, обобщающая скалярное произведение. Здесь она линейна по второму аргументу и сопряжённо-линейна по первому: $(x,\alpha y)=\overline{\alpha}(x,y)$.`,
+    re: /внутренн[а-яё]*\s+произведени[а-яё]*/i
+  },
+  onb: {
+    t: 'Ортонормированный базис',
+    d: 'Ортонормированное множество, которое нельзя расширить, оставаясь ортонормированным. В книге его называют также полной ортонормированной системой.',
+    re: /ортонормированн[а-яё]*\s+базис[а-яё]*/i
+  },
+  onset: {
+    t: 'Ортонормированное множество',
+    d: 'Набор векторов, каждый из которых имеет норму 1, а любые два различных вектора ортогональны.',
+    re: /ортонормированн[а-яё]*\s+множеств[а-яё]*/i
+  },
+  orth: {
+    t: 'Ортогональное дополнение',
+    d: String.raw`$\mathcal{M}^{\perp}$ состоит из всех векторов пространства, ортогональных каждому вектору из $\mathcal{M}$. Оно всегда замкнуто.`,
+    re: /ортогональн[а-яё]*\s+дополнени[а-яё]*/i
+  },
+  riesz: {
+    t: 'Лемма Рисса',
+    d: String.raw`Каждый непрерывный линейный функционал $T$ на гильбертовом пространстве имеет вид $T(x)=(y_T,x)$ для единственного $y_T$, причём $\|y_T\|=\|T\|$.`,
+    re: /лемм[а-яё]*\s+Рисса/i
+  },
+  projthm: {
+    t: 'Теорема о проекции',
+    d: String.raw`Для замкнутого подпространства $\mathcal{M}$ каждый вектор единственным образом равен $z+w$, где $z\in\mathcal{M}$ и $w\in\mathcal{M}^{\perp}$.`,
+    re: /теорем[а-яё]*\s+о\s+проекции/i
+  },
+  bessel: {
+    t: 'Неравенство Бесселя',
+    d: String.raw`Для ортонормированного набора $\{x_n\}$: $\|x\|^2\ge\sum_n |(x_n,x)|^2$. Сумма квадратов коэффициентов не превышает квадрата нормы.`,
+    re: /неравенств[а-яё]*\s+Бесселя/i
+  },
+  schwarz: {
+    t: 'Неравенство Шварца',
+    d: String.raw`$|(x,y)|\le\|x\|\,\|y\|$. В русской литературе его часто называют неравенством Коши, Буняковского или Коши, Буняковского, Шварца.`,
+    re: /неравенств[а-яё]*\s+Шварца/i
+  },
+  parseval: {
+    t: 'Равенство Парсеваля',
+    d: String.raw`$\|y\|^2=\sum_\alpha |(x_\alpha,y)|^2$ для полного ортонормированного базиса. Это неравенство Бесселя, ставшее равенством.`,
+    re: /равенств[а-яё]*\s+Парсеваля/i
+  },
+  parallelogram: {
+    t: 'Тождество параллелограмма',
+    d: String.raw`$\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$. По нему восстанавливают скалярное произведение из нормы, и оно же выдаёт фундаментальность минимизирующей последовательности.`,
+    re: /тождеств[а-яё]*\s+параллелограмма/i
+  },
+  gram: {
+    t: 'Ортогонализация Грама — Шмидта',
+    d: String.raw`Процедура, которая по независимым векторам строит ортонормированные: из $u_n$ вычитают его проекции на уже построенные $v_1,\dots,v_{n-1}$ и нормируют остаток.`,
+    re: /Грам[а-яё]*\s*—\s*Шмидта/i
+  },
+  separable: {
+    t: 'Сепарабельное пространство',
+    d: 'Метрическое пространство со счётным плотным подмножеством. Для гильбертова пространства это равносильно счётному ортонормированному базису.',
+    re: /сепарабельн[а-яё]*/i
+  },
+  fourier: {
+    t: 'Коэффициенты Фурье',
+    d: String.raw`Числа $(x_\alpha,y)$, то есть проекции вектора на базисные направления. Через них записывают разложение $y=\sum_\alpha (x_\alpha,y)x_\alpha$.`,
+    re: /коэффициент[а-яё]*\s+Фурье/i
+  },
+  fouriers: {
+    t: 'Ряд Фурье',
+    d: String.raw`Разложение функции по системе $e^{inx}/\sqrt{2\pi}$. В $L^2$ оно сходится по норме, а не поточечно.`,
+    re: /ряд[а-яё]*\s+Фурье/i
+  },
+  zorn: {
+    t: 'Лемма Цорна',
+    d: 'Если в частично упорядоченном множестве каждая цепь имеет верхнюю грань, то существует максимальный элемент. Ею доказывают существование ортонормированного базиса.',
+    re: /лемм[а-яё]*\s+Цорна/i
+  },
+  func: {
+    t: 'Непрерывный линейный функционал',
+    d: String.raw`Линейное отображение из $\mathcal{H}$ в $\mathbb{C}$, непрерывное по норме. Пространство таких отображений обозначают $\mathcal{H}^{*}$.`,
+    re: /непрерывн[а-яё]*\s+линейн[а-яё]*\s+функционал[а-яё]*/i
+  },
+  dual: {
+    t: 'Сопряжённое пространство',
+    d: String.raw`$\mathcal{H}^{*}=\mathcal{L}(\mathcal{H},\mathbb{C})$: все непрерывные линейные функционалы на $\mathcal{H}$. Не путайте с сопряжённым оператором $A^{*}$.`,
+    re: /сопряжённ[а-яё]*\s+пространств[а-яё]*/i
+  },
+  unitary: {
+    t: 'Унитарный оператор',
+    d: String.raw`Линейный оператор $U$ на $\mathcal{H}$ с $U^{*}U=UU^{*}=1$. Он сохраняет внутреннее произведение, а значит, и норму.`,
+    re: /унитарн[а-яё]*\s+оператор[а-яё]*/i
+  },
+  tensor: {
+    t: 'Тензорное произведение',
+    d: String.raw`Пространство, натянутое на формальные произведения $\varphi\otimes\psi$ и пополненное по норме. Если $\{\varphi_k\}$ и $\{\psi_i\}$ базисы, то $\{\varphi_k\otimes\psi_i\}$ базис произведения.`,
+    re: /тензорн[а-яё]*\s+произведени[а-яё]*/i
+  },
+  fock: {
+    t: 'Пространство Фока',
+    d: String.raw`Прямая сумма $\bigoplus_{n\ge 0}\mathcal{H}^{\otimes n}$. Симметричная часть описывает бозоны, антисимметричная описывает фермионы.`,
+    re: /пространств[а-яё]*\s+Фока/i
+  },
+  ergodic: {
+    t: 'Эргодичность',
+    d: 'Свойство потока, при котором единственные инвариантные функции в $L^2$ это константы. Тогда средние по времени совпадают со средним по пространству.',
+    re: /эргодичн[а-яё]*/i
+  },
+  measure: {
+    t: 'Сохраняющее меру преобразование',
+    d: String.raw`Отображение $T$ с $\mu(T^{-1}F)=\mu(F)$ для всех измеримых $F$. Именно это свойство делает оператор Купмана унитарным.`,
+    re: /сохраняющ[а-яё]*\s+меру/i
+  },
+  koopman: {
+    t: 'Оператор Купмана',
+    d: String.raw`$U_t f=f\circ T_t$, то есть $(U_t f)(\omega)=f(T_t\omega)$. Он переводит функцию на фазовом пространстве в её сдвиг вдоль траектории.`,
+    re: /оператор[а-яё]*\s+Купмана/i
+  },
+  vn: {
+    t: 'Статистическая эргодическая теорема',
+    d: String.raw`Теорема фон Неймана: средние $\frac1N\sum_{n=0}^{N-1}U^nf$ сходятся по норме к проекции $Pf$ на неподвижные векторы унитарного $U$.`,
+    re: /эргодическ[а-яё]*\s+теорем[а-яё]*\s+фон\s+Неймана/i
+  },
+  birkhoff: {
+    t: 'Индивидуальная эргодическая теорема',
+    d: 'Теорема Биркгофа: средние по времени сходятся почти всюду, а не только по норме. Доказывается другими средствами, не гильбертовыми.',
+    re: /эргодическ[а-яё]*\s+теорем[а-яё]*\s+Биркгофа/i
+  },
+  cauchy: {
+    t: 'Фундаментальная последовательность',
+    d: String.raw`Последовательность, в которой $\|y_n-y_m\|$ мало при больших $n,m$. Сходится она только в полном пространстве.`,
+    re: /фундаментальн[а-яё]*\s+последовательн[а-яё]*/i
+  },
+  minim: {
+    t: 'Минимизирующая последовательность',
+    d: String.raw`Последовательность $y_n\in\mathcal{M}$, для которой $\|x-y_n\|$ стремится к $d=\inf_{y\in\mathcal{M}}\|x-y\|$. Её строят, чтобы потом взять предел.`,
+    re: /минимизирующ[а-яё]*\s+последовательн[а-яё]*/i
+  },
+  sesqui: {
+    t: 'Полуторалинейная форма',
+    d: 'Функция двух аргументов, линейная по одному и сопряжённо-линейная по другому. Скалярное произведение это её главный пример.',
+    re: /полуторалинейн[а-яё]*\s+форм[а-яё]*/i
+  },
+  rf: {
+    t: 'Теорема Рисса — Фишера',
+    d: String.raw`$L^2[a,b]$ полно: пространство квадратично интегрируемых функций является гильбертовым. На неё опирается доказательство полноты многих примеров.`,
+    re: /Рисса?\s*—\s*Фишера/i
+  },
+  projop: {
+    t: 'Ортогональный проектор',
+    d: String.raw`Оператор $P$ с $P^2=P$ и $P^{*}=P$. Его область значений замкнута, а ядро это ортогональное дополнение к ней.`,
+    re: /ортогональн[а-яё]*\s+проектор[а-яё]*/i
+  },
+  borel: {
+    t: 'Мера Бореля',
+    d: 'Мера, заданная на борелевской сигма-алгебре. В примерах главы такую меру берут на $\mathbb{R}^n$ и на поверхностях постоянной энергии.',
+    re: /мер[а-яё]*\s+Бореля/i
+  },
+  ae: {
+    t: 'Почти всюду',
+    d: 'Свойство выполнено везде, кроме множества меры нуль. В эргодической теории это стандартная оговорка.',
+    re: /почти\s+всюду/i
+  },
+  prehilbert: {
+    t: 'Предгильбертово пространство',
+    d: 'Пространство со скалярным произведением без требования полноты. Его пополнение уже гильбертово.',
+    re: /предгильбертов[а-яё]*/i
+  }
+};
+
+/* =========================================================================
+   2. СОСТОЯНИЕ И УТИЛИТЫ
+   ========================================================================= */
+const STATE = {
+  tab: 'start',
+  gloss: true,
+  answers: [],
+  long: null,
+  hintsUsed: 0,
+  celebrated: {}
+};
+
+const SECTIONS = [
+  { id: 'start',  emoji: '🔥', name: 'Разминка' },
+  { id: 'words',  emoji: '🔤', name: 'Слова' },
+  { id: 'theory', emoji: '🧠', name: 'Теория' },
+  { id: 'flaw',   emoji: '🔎', name: 'Ошибки' },
+  { id: 'gaps',   emoji: '🧩', name: 'Пропуски' },
+  { id: 'geo',    emoji: '📐', name: 'Геометрия' },
+  { id: 'proof',  emoji: '🏛️', name: 'Доказательство' }
+];
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const uid = { n: 0 };
+const CARD = {};
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function renderMathEl(el) {
+  if (!el || !window.renderMathInElement) return;
+  try {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option']
+    });
+  } catch (e) { /* тихо */ }
+}
+
+/* ---------- глоссарий ----------
+   Термины никогда не оборачиваются внутри интерактивных элементов:
+   иначе клик по подсказке «съедал» клик по варианту ответа.            */
+const SKIP_SEL = 'button, a, input, textarea, select, option, code, pre, script, style,' +
+  '.katex, .term, .no-gloss, .gap, .bank, .wordcard, .popover, .feedback';
+
+function glossify(root) {
+  if (!root) return;
+  const used = new Set();                 // одно упоминание на карточку/блок
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(function (node) {
+    if (!node.isConnected) return;
+    const parent = node.parentNode;
+    if (!parent || !parent.closest) return;
+    if (parent.closest(SKIP_SEL)) return;
+
+    const text = node.nodeValue;
+    if (!text || text.length < 5) return;
+
+    /* аккуратно режем на «математику» и «обычный текст» */
+    const mathRe = /(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g;
+    const pieces = [];
+    let last = 0, m;
+    while ((m = mathRe.exec(text))) {
+      if (m.index > last) pieces.push({ t: text.slice(last, m.index), math: false });
+      pieces.push({ t: m[0], math: true });
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) pieces.push({ t: text.slice(last), math: false });
+    if (!pieces.some(function (p) { return !p.math; })) return;
+
+    const frag = document.createDocumentFragment();
+    let changed = false;
+
+    pieces.forEach(function (p) {
+      if (p.math) { frag.appendChild(document.createTextNode(p.t)); return; }
+
+      let rest = p.t;
+      let guard = 0;
+      while (rest.length) {
+        if (guard++ > 60) { frag.appendChild(document.createTextNode(rest)); rest = ''; break; }
+
+        let best = null;
+        for (const key in GLOSSARY) {
+          if (used.has(key)) continue;
+          const g = GLOSSARY[key];
+          const re = new RegExp(g.re.source, g.re.flags.indexOf('g') === -1 ? g.re.flags + 'g' : g.re.flags);
+          re.lastIndex = 0;
+          const mm = re.exec(rest);
+          if (!mm) continue;
+          if (!best || mm.index < best.index ||
+              (mm.index === best.index && mm[0].length > best.m[0].length)) {
+            best = { key: key, m: mm };
+          }
+        }
+
+        if (!best) { frag.appendChild(document.createTextNode(rest)); rest = ''; break; }
+
+        const i = best.m.index, len = best.m[0].length;
+        if (i > 0) frag.appendChild(document.createTextNode(rest.slice(0, i)));
+
+        const span = document.createElement('span');
+        span.className = 'term';
+        span.dataset.g = best.key;
+        span.tabIndex = 0;
+        span.setAttribute('role', 'button');
+        span.textContent = best.m[0];
+        frag.appendChild(span);
+
+        used.add(best.key);
+        changed = true;
+        rest = rest.slice(i + len);
+      }
+    });
+
+    if (changed) parent.replaceChild(frag, node);
+  });
+}
+
+/* один проход: сначала термины по блокам, потом формулы по всему разделу */
+function enhance(root) {
+  const blocks = root.querySelectorAll(
+    '.sec-head, .group, .qcard, .prooftext, .geocard, .gapfill, .longcard, .pair-widget'
+  );
+  Array.prototype.forEach.call(blocks, function (b) { glossify(b); });
+  renderMathEl(root);
+}
+
+/* ---------- попап термина ---------- */
+let popTimer = null;
+let activeTerm = null;
+
+function hideTerm() {
+  const pop = $('#popover');
+  if (!pop) return;
+  pop.hidden = true;
+  pop.style.visibility = '';
+  activeTerm = null;
+  clearTimeout(popTimer);
+}
+
+function showTerm(el) {
+  const g = GLOSSARY[el.dataset.g];
+  if (!g) return;
+  const pop = $('#popover');
+  if (!pop) return;
+
+  pop.innerHTML = '<h4>' + g.t + '</h4><p>' + g.d + '</p>';
+  pop.style.left = '0px';
+  pop.style.top = '0px';
+  pop.style.visibility = 'hidden';
+  pop.hidden = false;
+  renderMathEl(pop);
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const r = el.getBoundingClientRect();
+  const pr = pop.getBoundingClientRect();
+  const w = pr.width;
+  const h = pr.height;
+
+  let left = r.left + r.width / 2 - w / 2;
+  left = Math.min(Math.max(8, left), Math.max(8, vw - w - 8));
+
+  let top = r.bottom + 10;
+  if (top + h > vh - 8) {
+    const above = r.top - h - 10;
+    top = above >= 8 ? above : Math.max(8, vh - h - 8);
+  }
+
+  pop.style.left = Math.round(left) + 'px';
+  pop.style.top = Math.round(top) + 'px';
+  pop.style.visibility = 'visible';
+
+  activeTerm = el;
+  clearTimeout(popTimer);
+  popTimer = setTimeout(hideTerm, 9000);
+}
+
+/* =========================================================================
+   3. КОМПОНЕНТЫ
+   ========================================================================= */
+function sectionHead(emoji, title, lead) {
+  return '<div class="sec-head"><h1><span class="sec-emoji">' + emoji + '</span> ' + title +
+    '</h1><p class="lead">' + lead + '</p></div>';
+}
+function group(title, sub) {
+  return '<div class="group"><h2>' + title + '</h2>' +
+    (sub ? '<p class="group-sub">' + sub + '</p>' : '') + '</div>';
+}
+
+function qcard(o) {
+  const id = o.id || ('q' + (++uid.n));
+  let opts = o.options.map(function (x) { return Array.isArray(x) ? { text: x[0], ok: !!x[1] } : x; });
+  opts = shuffle(opts);                       // правильный ответ не должен быть всегда первым
+
+  CARD[id] = {
+    sec: o.sec,
+    prompt: o.prompt,
+    options: opts.map(function (x) { return x.text; }),
+    correct: opts.findIndex(function (x) { return x.ok; }),
+    explain: o.explain || '',
+    unlocks: o.unlocks || null
+  };
+
+  return '<div class="qcard" data-qid="' + id + '" data-sec="' + o.sec + '"' +
+    (o.retry ? ' data-retry="1"' : '') +
+    (o.lock ? ' data-lock="1"' : '') +
+    (o.unlocks ? ' data-unlocks="' + o.unlocks + '"' : '') +
+    ' data-unit="1">' +
+    (o.label ? '<div class="qcard-label">' + o.label + '</div>' : '') +
+    (o.pre ? '<div class="pre-block">' + o.pre + '</div>' : '') +
+    '<div class="qcard-prompt">' + o.prompt + '</div>' +
+    '<div class="options">' + opts.map(function (x, i) {
+      return '<button class="option" data-ok="' + (x.ok ? 1 : 0) + '" data-i="' + i + '">' + x.text + '</button>';
+    }).join('') + '</div></div>';
+}
+
+function markUnit(el) {
+  if (el) el.dataset.unitDone = '1';
+}
+
+/* =========================================================================
+   4. РАЗДЕЛ: РАЗМИНКА
+   ========================================================================= */
+function buildStart() {
+  const sec = 'start';
+  let h = sectionHead('🔥', 'Разминка',
+    'Символы, формулы и слова. В главе много обозначений, которые выглядят знакомо, а значат другое.');
+
+  h += group('Карточка символа', 'Один символ, несколько вариантов. Выберите то, что он значит именно здесь.');
+
+  h += qcard({
+    sec,
+    prompt: 'Что означает запись $(x,y)$ в этой главе?',
+    options: [
+      ['Внутреннее произведение векторов $x$ и $y$', true],
+      ['Упорядоченная пара: сначала $x$, потом $y$', false],
+      ['Норма $x$, умноженная на норму $y$', false],
+      ['Расстояние между $x$ и $y$', false]
+    ],
+    explain: String.raw`$(x,y)$ это число, в комплексном случае комплексное. Через него определяют норму: $\|x\|=\sqrt{(x,x)}$.`
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что означает $\|x\|$?`,
+    options: [
+      [String.raw`$\sqrt{(x,x)}$`, true],
+      ['Модуль первой координаты вектора $x$', false],
+      ['Длина проекции $x$ на подпространство $\\mathcal{M}$', false],
+      ['Расстояние от $x$ до ортогонального дополнения', false]
+    ],
+    explain: String.raw`Норму вводят через внутреннее произведение. Теорема II.2 проверяет, что эта формула действительно даёт норму.`
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что означает $\mathcal{M}^{\perp}$?`,
+    options: [
+      ['Все векторы пространства, ортогональные каждому вектору из $\\mathcal{M}$', true],
+      ['Замыкание множества $\\mathcal{M}$', false],
+      ['Ортогональную проекцию $\\mathcal{M}$ на себя', false],
+      ['Векторы, ортогональные хотя бы одному вектору из $\\mathcal{M}$', false]
+    ],
+    explain: 'Последний вариант слишком слабый: там хватит одного вектора. Нужны все сразу.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`В доказательстве неравенства Шварца берут $y/\|y\|$. Что это за вектор?`,
+    options: [
+      ['Единичный вектор того же направления, что и $y$', true],
+      ['Вектор, ортогональный $y$', false],
+      ['Проекция $x$ на направление $y$', false],
+      ['Первый коэффициент Фурье вектора $x$', false]
+    ],
+    explain: String.raw`Один такой вектор уже образует ортонормированное множество, поэтому к нему применимо неравенство Бесселя.`
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что такое $\mathcal{H}^{*}$?`,
+    options: [
+      ['Пространство непрерывных линейных функционалов на $\\mathcal{H}$', true],
+      ['Множество сопряжённых операторов на $\\mathcal{H}$', false],
+      ['Пополнение пространства $\\mathcal{H}$', false],
+      ['Единичный шар в $\\mathcal{H}$', false]
+    ],
+    explain: String.raw`Это двойственное пространство. Лемма Рисса говорит, что оно устроено так же, как само $\mathcal{H}$.`
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что означает запись $\mathcal{H}=\mathcal{M}\oplus\mathcal{M}^{\perp}$?`,
+    options: [
+      ['Каждый вектор единственным образом равен $z+w$, где $z\\in\\mathcal{M}$, $w\\in\\mathcal{M}^{\\perp}$', true],
+      ['Множества $\\mathcal{M}$ и $\\mathcal{M}^{\\perp}$ не пересекаются', false],
+      ['Объединение $\\mathcal{M}$ и $\\mathcal{M}^{\\perp}$ совпадает с $\\mathcal{H}$', false],
+      ['Замыкание суммы двух подпространств совпадает с $\\mathcal{H}$', false]
+    ],
+    explain: 'Знак прямой суммы включает и существование, и единственность разложения. Это и есть теорема о проекции.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что за объект $U_t f=f\circ T_t$?`,
+    options: [
+      ['Оператор Купмана: сдвиг функции вдоль потока $T_t$', true],
+      ['Производная функции вдоль траектории', false],
+      ['Среднее значение $f$ по времени', false],
+      ['Проектор на инвариантные функции', false]
+    ],
+    explain: String.raw`Производная вдоль траектории это другое, там предел отношения приращений. Купман просто переставляет аргумент.`
+  });
+
+  /* ---------- перевод: формула → фраза ---------- */
+  h += group('Перевод 1: формула в фразу');
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Как это прочитать словами: $\mathcal{H}=\mathcal{M}\oplus\mathcal{M}^{\perp}$?`,
+    options: [
+      ['Пространство разлагается в прямую сумму замкнутого подпространства и его ортогонального дополнения', true],
+      ['Подпространство и его дополнение совпадают', false],
+      ['Дополнение плотно в пространстве', false],
+      ['Пространство изоморфно произведению двух своих подмножеств', false]
+    ],
+    explain: 'Речь о разложении каждого вектора, а не о совпадении множеств.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что сказано формулой $\|T\|=\sup_{\|x\|\le 1}\|Tx\|$?`,
+    options: [
+      ['Норма оператора равна точной верхней грани его значений на единичном шаре', true],
+      ['Оператор переводит единичный шар в себя', false],
+      ['Норма оператора достигается в некоторой точке шара', false],
+      ['Оператор ограничен константой 1', false]
+    ],
+    explain: 'Верхняя грань не обязана достигаться. Формула задаёт норму, а не свойство оператора.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Прочитайте формулу: $\sum_\alpha |(x_\alpha,y)|^2=\|y\|^2$.`,
+    options: [
+      ['Сумма квадратов коэффициентов Фурье равна квадрату нормы вектора', true],
+      ['Сумма коэффициентов Фурье не больше нормы', false],
+      ['Базис состоит из векторов единичной нормы', false],
+      ['Расстояние между любыми двумя векторами одинаково', false]
+    ],
+    explain: 'Это равенство Парсеваля. Неравенство Бесселя даёт знак $\\ge$, здесь знак равенства.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что означает $(\operatorname{Ran}A)^{\perp}=\operatorname{Ker}A^{*}$?`,
+    options: [
+      ['Ортогональное дополнение к области значений равно ядру сопряжённого оператора', true],
+      ['Область значений равна ядру того же оператора', false],
+      ['Ядро оператора ортогонально его области значений', false],
+      ['Оператор унитарен', false]
+    ],
+    explain: 'Это техническая лемма из доказательства эргодической теоремы фон Неймана.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: String.raw`Что означает $\lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}U^nf=Pf$?`,
+    options: [
+      ['Средние по орбите сходятся к проекции вектора на подпространство неподвижных точек', true],
+      ['Последовательность $U^nf$ сходится к $f$', false],
+      ['Оператор $U$ является проектором', false],
+      ['Ряд из $U^nf$ сходится абсолютно', false]
+    ],
+    explain: 'Сходятся именно средние, а не сами итерации. Предел это проекция на векторы с $Uf=f$.'
+  });
+
+  /* ---------- перевод: фраза → формула ---------- */
+  h += group('Перевод 2: фраза в формулу');
+
+  h += qcard({
+    sec,
+    prompt: 'Как записать: «точная нижняя грань расстояний от $x$ до элементов $\\mathcal{M}$»?',
+    options: [
+      [String.raw`$d=\inf_{y\in\mathcal{M}}\|x-y\|$`, true],
+      [String.raw`$d=\sup_{y\in\mathcal{M}}\|x-y\|$`, false],
+      [String.raw`$d=\inf_{y\in\mathcal{M}}\|x+y\|$`, false],
+      [String.raw`$d=\|x\|-\inf_{y\in\mathcal{M}}\|y\|$`, false]
+    ],
+    explain: 'Расстояние до множества считают через инфимум по всем его точкам.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Как записать: «каждый вектор есть сумма вектора из $\\mathcal{M}$ и вектора, ортогонального $\\mathcal{M}$»?',
+    options: [
+      [String.raw`$x=z+w,\quad z\in\mathcal{M},\ w\in\mathcal{M}^{\perp}$`, true],
+      [String.raw`$x=z+w,\quad z,w\in\mathcal{M}$`, false],
+      [String.raw`$x=z-w,\quad z\in\mathcal{M}^{\perp},\ w\in\mathcal{M}^{\perp}$`, false],
+      [String.raw`$\mathcal{M}\subset\mathcal{M}^{\perp}$`, false]
+    ],
+    explain: 'Второе слагаемое должно лежать именно в ортогональном дополнении.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Как записать: «модуль скалярного произведения не больше произведения норм»?',
+    options: [
+      [String.raw`$|(x,y)|\le\|x\|\,\|y\|$`, true],
+      [String.raw`$|(x,y)|\ge\|x\|\,\|y\|$`, false],
+      [String.raw`$|(x,y)|\le\|x\|+\|y\|$`, false],
+      [String.raw`$(x,y)\le\|x-y\|^2$`, false]
+    ],
+    explain: 'Это неравенство Шварца. Через него доказывают и неравенство треугольника.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Как записать поляризационное тождество, то есть выражение скалярного произведения через нормы?',
+    options: [
+      [String.raw`$(x,y)=\tfrac14\left(\|x+y\|^2-\|x-y\|^2+i\|x+iy\|^2-i\|x-iy\|^2\right)$`, true],
+      [String.raw`$(x,y)=\tfrac12\left(\|x+y\|^2+\|x-y\|^2\right)$`, false],
+      [String.raw`$(x,y)=\|x+y\|^2-\|x\|^2-\|y\|^2$`, false],
+      [String.raw`$(x,y)=\|x\|\,\|y\|\cos\theta$`, false]
+    ],
+    explain: 'Четвёртый вариант верен только в вещественном случае и только если угол уже определён.'
+  });
+
+  /* ---------- ложные друзья ---------- */
+  h += group('Ложные друзья переводчика', 'Слова знакомые, а значения в этой главе другие.');
+
+  h += qcard({
+    sec,
+    prompt: 'В тексте встретилось «полная ортонормированная система». Что здесь значит слово «полная»?',
+    options: [
+      ['Максимальная: добавить вектор, не нарушив ортонормированность, уже нельзя', true],
+      ['Замкнутая как множество в топологии', false],
+      ['Содержащая все векторы пространства', false],
+      ['Полная как метрическое пространство: любая фундаментальная последовательность сходится', false]
+    ],
+    explain: 'В книге «полная» значит максимальная. Полнота метрического пространства это другое свойство, хотя слово то же.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Чем отличается «сопряжённое пространство» $\\mathcal{H}^{*}$ от «сопряжённого оператора» $A^{*}$?',
+    options: [
+      [String.raw`$\mathcal{H}^{*}$ это пространство функционалов, а $A^{*}$ это оператор`, true],
+      ['Это одно и то же, только записано по-разному', false],
+      [String.raw`$\mathcal{H}^{*}$ состоит из операторов, а $A^{*}$ из функционалов`, false],
+      [String.raw`$\mathcal{H}^{*}$ определено только в конечномерном случае`, false]
+    ],
+    explain: String.raw`Оба слова переводятся как adjoint, но объекты разные. Лемма Рисса как раз связывает $\mathcal{H}^{*}$ с самим $\mathcal{H}$.`
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Пространство называют сепарабельным. Что это значит?',
+    options: [
+      ['В нём есть счётное плотное подмножество', true],
+      ['Его можно разложить в прямую сумму двух ненулевых подпространств', false],
+      ['Каждая пара векторов разделяется линейным функционалом', false],
+      ['Все его векторы имеют счётное число ненулевых координат', false]
+    ],
+    explain: 'Для гильбертова пространства это равносильно счётному ортонормированному базису.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Что такое функционал в этой главе?',
+    options: [
+      ['Линейное отображение из $\\mathcal{H}$ в $\\mathbb{C}$', true],
+      ['Функция, задающая норму вектора', false],
+      ['Любая функция на фазовом пространстве', false],
+      ['Отображение, сохраняющее внутреннее произведение', false]
+    ],
+    explain: 'Третий вариант тоже встречается в главе про эргодическую теорию, но там речь о наблюдаемых, а не о функционалах.'
+  });
+
+  h += qcard({
+    sec,
+    prompt: 'Что такое ядро оператора?',
+    options: [
+      ['Множество векторов, которые оператор переводит в нуль', true],
+      ['Область значений оператора', false],
+      ['След оператора', false],
+      ['Множество собственных векторов', false]
+    ],
+    explain: String.raw`Обозначают $\operatorname{Ker}A$. В лемме Рисса ядро функционала играет главную роль.`
+  });
+
+  return h;
+}
+
+/* =========================================================================
+   5. РАЗДЕЛ: СЛОВА (пары, фрагменты, зачем шаг)
+   ========================================================================= */
+const PAIRS_A = [
+  [String.raw`$(x,y)$`, 'внутреннее произведение векторов'],
+  [String.raw`$\|x\|$`, 'норма, посчитанная через $(x,x)$'],
+  [String.raw`$\mathcal{M}^{\perp}$`, 'все векторы, ортогональные $\mathcal{M}$'],
+  [String.raw`$c_n=(e^{inx}/\sqrt{2\pi},f)$`, 'коэффициент Фурье функции $f$'],
+  [String.raw`$U_t f=f\circ T_t$`, 'оператор Купмана']
+];
+
+const PAIRS_B = [
+  ['Тождество параллелограмма в оценке $\\|y_n-y_m\\|$', 'показать, что минимизирующая последовательность фундаментальна'],
+  ['Замена $t$ на $it$', 'получить мнимую часть из вещественной'],
+  ['$y-y\'$ ортогонален каждому $x_\\alpha$', 'остаток нулевой, потому что базис максимален'],
+  ['Разложение $\\overline{\\operatorname{Ran}(1-U)}\\oplus\\operatorname{Ker}(1-U^*)$', 'проверить сходимость средних на двух дополнительных частях'],
+  ['Мера $\\mu(T_s^{-1}F)=\\mu(F)$', 'усреднение по длинному интервалу не зависит от сдвига начала']
+];
+
+function pairWidget(sec, round, pairs, title, sub) {
+  const rightOrder = pairs.map(function (p, i) { return i; });
+  shuffle(rightOrder);
+
+  const left = pairs.map(function (p, i) {
+    return '<button class="pair-item left" data-pair="' + i + '" data-unit="1">' + p[0] + '</button>';
+  }).join('');
+  const right = rightOrder.map(function (i) {
+    return '<button class="pair-item right" data-pair="' + i + '">' + pairs[i][1] + '</button>';
+  }).join('');
+
+  return '<div class="pair-widget" data-sec="' + sec + '" data-round="' + round + '">' +
+    '<div class="qcard-label">Раунд ' + round + '</div>' +
+    '<div class="qcard-prompt">' + title + '</div>' +
+    (sub ? '<p class="group-sub">' + sub + '</p>' : '') +
+    '<div class="pair-cols"><div class="pair-col">' + left + '</div>' +
+    '<div class="pair-col">' + right + '</div></div></div>';
+}
+
+const FRAGS = [
+  {
+    key: '0',
+    label: String.raw`$y/\|y\|$`,
+    q: 'Что это за вектор и зачем он здесь?',
+    opts: [
+      ['Единичный вектор того же направления, что $y$. Один такой вектор уже даёт ортонормированное множество', true],
+      ['Проекция $x$ на направление $y$', false],
+      ['Вектор, ортогональный $y$', false]
+    ],
+    why: 'Нормируют $y$, чтобы применить неравенство Бесселя к набору из одного вектора.'
+  },
+  {
+    key: '1',
+    label: 'ортонормированное множество',
+    q: 'Почему набор из одного вектора называют ортонормированным множеством?',
+    opts: [
+      ['Условия про норму 1 и про ортогональность выполнены: вектор один, ортогональных пар нет', true],
+      ['Потому что любого одного вектора достаточно для базиса', false],
+      ['Потому что вектор $y$ можно дополнить до базиса', false]
+    ],
+    why: 'Определение не требует, чтобы векторов было много. Достаточно, чтобы каждый имел норму 1, а все пары были ортогональны.'
+  },
+  {
+    key: '2',
+    label: 'неравенство Бесселя',
+    q: 'Какое именно неравенство применяют?',
+    opts: [
+      [String.raw`$\|x\|^2\ge\sum_k |(x_k,x)|^2$ для любого ортонормированного набора`, true],
+      [String.raw`$\|x+y\|\le\|x\|+\|y\|$`, false],
+      [String.raw`$\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$`, false]
+    ],
+    why: 'Из него получают оценку сверху на $|(x,y/\\|y\\|)|^2$.'
+  },
+  {
+    key: '3',
+    label: 'откуда',
+    q: 'Что происходит в этом переходе?',
+    opts: [
+      [String.raw`Подставляем $|(x,y/\|y\|)|^2=|(x,y)|^2/\|y\|^2$ и умножаем обе части на $\|y\|^2$`, true],
+      ['Переходим к пределу по возрастающей последовательности базисных векторов', false],
+      ['Пользуемся полнотой пространства', false]
+    ],
+    why: 'Остаётся только алгебра: подстановка и умножение на положительное число.'
+  },
+  {
+    key: '4',
+    label: 'Случай $y=0$ тривиален',
+    q: 'Почему этот случай разбирают отдельно?',
+    opts: [
+      ['При $y=0$ обе части неравенства нулевые, а делить на $\\|y\\|$ нельзя', true],
+      ['При $y=0$ неравенство неверно', false],
+      ['При $y=0$ нужна полнота пространства', false]
+    ],
+    why: 'Разбор нужен только чтобы законно считать $y\\ne0$ и делить на его норму.'
+  }
+];
+
+function fragBlock(sec) {
+  const parts = [
+    'Случай ',
+    '<button class="frag" data-f="4" data-unit="1">$y=0$ тривиален</button>',
+    ', поэтому считаем $y\\ne0$. Вектор ',
+    '<button class="frag" data-f="0" data-unit="1">$y/\\|y\\|$</button>',
+    ' сам по себе образует ',
+    '<button class="frag" data-f="1" data-unit="1">ортонормированное множество</button>',
+    ', так что, применяя ',
+    '<button class="frag" data-f="2" data-unit="1">неравенство Бесселя</button>',
+    ' к любому $x$, получаем $$\\|x\\|^2\\ge |(x,y/\\|y\\|)|^2=\\frac{|(x,y)|^2}{\\|y\\|^2},$$ ',
+    '<button class="frag" data-f="3" data-unit="1">откуда</button>',
+    ' уже следует $|(x,y)|\\le\\|x\\|\\,\\|y\\|$.'
+  ];
+  return '<div class="prooftext no-gloss">' + parts.join('') + '</div>' +
+    '<div class="frag-panel" id="fragPanel" hidden></div>';
+}
+
+function buildWords() {
+  const sec = 'words';
+  let h = sectionHead('🔤', 'Слова в контексте',
+    'Здесь надо не перевести, а понять, что происходит в доказательстве. Нажимайте на элементы и собирайте пары.');
+
+  h += group('Найди пары: обозначения', 'Слева обозначение, справа его смысл. Нажмите слева, потом справа.');
+  h += pairWidget(sec, 1, PAIRS_A, 'Соедините обозначение и смысл');
+
+  h += group('Найди пары: шаги доказательства', 'Что делает этот шаг и зачем он нужен.');
+  h += pairWidget(sec, 2, PAIRS_B, 'Соедините шаг и его роль');
+
+  h += group('Нажми на фрагмент', 'Кликайте по подсвеченным кускам текста. Появится вопрос и варианты значения.');
+  h += fragBlock(sec);
+
+  h += group('Зачем этот шаг?', 'В доказательстве подсвечен фрагмент. Выберите его роль.');
+
+  h += qcard({
+    sec,
+    label: 'Лемма Рисса',
+    pre: String.raw`Положим $y_T=\overline{T(x_0)}\,\|x_0\|^{-2}x_0$.`,
+    prompt: 'Зачем вектор $y_T$ определяют именно так?',
+    options: [
+      [String.raw`Чтобы равенство $T(x)=(y_T,x)$ выполнилось на $x_0$`, true],
+      ['Чтобы $y_T$ оказался ортогонален ядру функционала', false],
+      ['Чтобы норма $y_T$ была равна единице', false],
+      ['Чтобы $T(x_0)$ стало вещественным числом', false]
+    ],
+    explain: String.raw`Множитель подобран так, чтобы $(y_T,x_0)=\overline{T(x_0)}$. Проверьте: $(y_T,x_0)=T(x_0)\|x_0\|^{-2}(x_0,x_0)=T(x_0)$.`
+  });
+
+  h += qcard({
+    sec,
+    label: 'Лемма Рисса',
+    pre: String.raw`Функции $T(\cdot)$ и $(y_T,\cdot)$ линейны и совпадают на $\mathcal{N}$ и на $x_0$, значит, они совпадают на всём $\mathcal{H}$.`,
+    prompt: 'На чём держится этот вывод?',
+    options: [
+      [String.raw`На линейности: $\mathcal{N}$ и $x_0$ вместе порождают всё $\mathcal{H}$`, true],
+      ['На непрерывности: совпадение на плотном множестве даёт совпадение всюду', false],
+      ['На полноте: предел совпадающих значений тоже совпадает', false],
+      ['На теореме о проекции: она даёт разложение по $\\mathcal{N}$ и $x_0$', false]
+    ],
+    explain: String.raw`Теорема о проекции только подсказывает, что разложение возможно. Сам вывод использует линейность: любой $y$ есть сумма элемента из $\mathcal{N}$ и кратного $x_0$.`
+  });
+
+  return h;
+}
+
+/* =========================================================================
+   6. РАЗДЕЛ: ТЕОРИЯ-КВЕСТ
+   ========================================================================= */
+function buildTheory() {
+  const sec = 'theory';
+  let h = sectionHead('🧠', 'Теория-квест',
+    'Десять вопросов на понимание. Проверяют не память, а то, зачем в определениях стоят именно такие условия.');
+
+  const items = [
+    {
+      prompt: 'Зачем в определении внутреннего произведения нужно условие $(x,\\alpha y)=\\overline{\\alpha}(x,y)$?',
+      options: [
+        ['Чтобы $(x,x)$ было вещественным и неотрицательным, а норма определялась корректно', true],
+        ['Чтобы произведение было симметричным', false],
+        ['Чтобы оно было линейно по второму аргументу', false],
+        ['Чтобы выполнялось неравенство треугольника', false]
+      ],
+      explain: String.raw`Без сопряжения $(x,x)$ может оказаться комплексным, и запись $(x,x)\ge0$ теряет смысл. Вместе с условием $(x,y)=\overline{(y,x)}$ это даёт вещественность.`
+    },
+    {
+      prompt: 'В книге произведение линейно по второму аргументу. Что изменится при обратном соглашении?',
+      options: [
+        ['Ничего существенного: теоремы останутся, поменяются лишь сопряжения в формулах', true],
+        ['Неравенство Шварца станет неверным', false],
+        ['Полнота пространства нарушится', false],
+        ['Лемма Рисса перестанет быть верной', false]
+      ],
+      explain: 'Оба соглашения встречаются в литературе. Важно не смешивать их внутри одной выкладки.'
+    },
+    {
+      prompt: 'Почему в лемме о ближайшем элементе нужна замкнутость $\\mathcal{M}$?',
+      options: [
+        ['Предел минимизирующей последовательности должен лежать в $\\mathcal{M}$', true],
+        ['Чтобы $\\mathcal{M}$ было полным по мере', false],
+        ['Чтобы внутреннее произведение было непрерывным', false],
+        ['Чтобы у $\\mathcal{M}$ существовал ортонормированный базис', false]
+      ],
+      explain: 'Замкнутость работает в самом конце доказательства. Без неё предел существует, но может оказаться вне подпространства.'
+    },
+    {
+      prompt: 'Что даёт теорема о проекции, чего нет в общем банаховом пространстве?',
+      options: [
+        ['Разложение всего пространства в сумму $\\mathcal{M}\\oplus\\mathcal{M}^{\\perp}$ для любого замкнутого $\\mathcal{M}$', true],
+        ['Существование базиса', false],
+        ['Непрерывность линейных функционалов', false],
+        ['Сходимость рядов Фурье почти всюду', false]
+      ],
+      explain: 'В банаховом пространстве нет углов, поэтому ортогонального дополнения в таком смысле тоже нет.'
+    },
+    {
+      prompt: String.raw`В лемме Рисса берут ненулевой $x_0\in\mathcal{N}^{\perp}$. Почему на $T(x_0)$ можно делить?`,
+      options: [
+        [String.raw`Если бы $T(x_0)=0$, то $x_0\in\mathcal{N}$, а тогда $x_0=0$`, true],
+        ['Потому что норма $x_0$ равна единице', false],
+        ['Потому что $T$ непрерывен', false],
+        ['Потому что $x_0$ является собственным вектором', false]
+      ],
+      explain: String.raw`Пересечение $\mathcal{N}\cap\mathcal{N}^{\perp}$ состоит только из нуля. Это и спасает деление.`
+    },
+    {
+      prompt: 'Почему в теореме о разложении по базису остаток $y-y\'$ приходится объявлять нулём?',
+      options: [
+        [String.raw`Он ортогонален всем базисным векторам, а базис максимален, значит другого такого вектора нет`, true],
+        ['Он имеет отрицательную норму', false],
+        ['Он лежит в ядре некоторого функционала', false],
+        ['Из неравенства Бесселя сразу следует $\\|y-y\'\\|^2\\le0$', false]
+      ],
+      explain: 'Именно максимальность делает работу. С произвольным ортонормированным набором этот шаг не проходит.'
+    },
+    {
+      prompt: 'Почему сепарабельность равносильна счётности ортонормированного базиса?',
+      options: [
+        ['Из счётного базиса получают счётное плотное множество рациональных комбинаций, а обратно работает Грама — Шмидта', true],
+        ['Потому что все гильбертовы пространства сепарабельны', false],
+        ['Потому что несчётный базис нельзя упорядочить', false],
+        ['Потому что счётное объединение конечномерных подпространств всегда замкнуто', false]
+      ],
+      explain: 'В обе стороны работает счётность: рациональные коэффициенты дают плотность, а процедура Грама — Шмидта даёт счётный базис из плотного множества.'
+    },
+    {
+      prompt: String.raw`Зачем в тензорном произведении берут пополнение множества $\mathcal{E}$?`,
+      options: [
+        [String.raw`$\mathcal{E}$ состоит из конечных сумм и не полно, а тензорное произведение должно быть гильбертовым`, true],
+        ['Чтобы избавиться от линейной зависимости между слагаемыми', false],
+        ['Чтобы внутреннее произведение стало положительно определённым', false],
+        ['Чтобы произведение автоматически стало сепарабельным', false]
+      ],
+      explain: 'Положительная определённость доказывается отдельно, предложением 1. Пополнение нужно именно для полноты.'
+    },
+    {
+      prompt: 'Что означает $Uf=f$ для оператора Купмана?',
+      options: [
+        ['Функция постоянна вдоль траекторий потока', true],
+        ['Функция равна нулю почти всюду', false],
+        ['Поток сохраняет меру', false],
+        ['Функция является собственным вектором с собственным значением $-1$', false]
+      ],
+      explain: String.raw`$Uf=f$ это $f(T_t\omega)=f(\omega)$. Такие функции являются инвариантами движения.`
+    },
+    {
+      prompt: 'Почему статистическая эргодическая теорема даёт сходимость в $L^2$, а не поточечно?',
+      options: [
+        ['Она использует только норму и проектор, а поточечная сходимость через норму не выражается', true],
+        ['Поточечный предел вообще не существует', false],
+        ['Мера в теореме не предполагается конечной', false],
+        ['Унитарный оператор не сохраняет значения функций', false]
+      ],
+      explain: 'Поточечную сходимость даёт теорема Биркгофа, и доказывают её другими средствами.'
+    }
+  ];
+
+  items.forEach(function (it, i) {
+    h += qcard({
+      sec,
+      label: 'Вопрос ' + (i + 1) + ' из ' + items.length,
+      prompt: it.prompt,
+      options: it.options,
+      explain: it.explain
+    });
+  });
+
+  return h;
+}
+
+/* =========================================================================
+   7. РАЗДЕЛ: ИЩЕМ ОШИБКУ
+   ========================================================================= */
+function buildFlaw() {
+  const sec = 'flaw';
+  let h = sectionHead('🔎', 'Ищем ошибку',
+    'Два доказательства с изъяном. Сначала найдите шаг, потом объясните, что не так, потом почините.');
+
+  /* ---- ошибка A ---- */
+  const a1 = 'flawA1', a2 = 'flawA2', a3 = 'flawA3';
+  h += group('Ошибка 1: лишняя уверенность в базисе');
+  h += '<div class="prooftext no-gloss">' +
+    '<b>Утверждение.</b> Если $S=\\{x_\\alpha\\}$ ортонормировано в $\\mathcal{H}$, то для любого $y$ верно ' +
+    '$y=\\sum_\\alpha (x_\\alpha,y)x_\\alpha$.<br><br>' +
+    '<b>Доказательство.</b> (1) Ряд сходится: по неравенству Бесселя $\\sum|(x_\\alpha,y)|^2\\le\\|y\\|^2$ ' +
+    'конечна, значит сумма определяет некоторый $y\'\\in\\mathcal{H}$. ' +
+    '(2) Для каждого $\\beta$ имеем $(y-y\',x_\\beta)=(y,x_\\beta)-(y,x_\\beta)=0$. ' +
+    '(3) Вектор, ортогональный всем $x_\\alpha$, обязан быть нулевым. ' +
+    '(4) Значит $y=y\'$, и ряд сходится к $y$.' +
+    '</div>';
+
+  h += qcard({
+    sec, id: a1, label: 'Этап 1 из 3', retry: true,
+    prompt: 'Где ошибка?',
+    options: [['В шаге 3', true], ['В шаге 1', false], ['В шаге 2', false], ['Ошибки нет, доказательство верное', false]],
+    explain: 'Шаги 1 и 2 корректны. Спорный вывод стоит в шаге 3.'
+  });
+
+  h += qcard({
+    sec, id: a2, label: 'Этап 2 из 3', retry: true, lock: true,
+    prompt: 'В чём именно ошибка шага 3?',
+    options: [
+      ['Из ортогональности всем элементам $S$ следует только ортогональность $S$, а не нулевость: для этого $S$ должен быть максимальным', true],
+      ['Неравенство Бесселя применимо только к конечным наборам, поэтому шаг 1 неверен', false],
+      ['В шаге 2 перепутаны аргументы внутреннего произведения', false],
+      ['Ряд может расходиться, если базис несчётный', false]
+    ],
+    explain: 'Ортогональный вектор существует, если базис неполный. Например, в двумерной плоскости добавьте третий перпендикулярный вектор.'
+  });
+
+  h += qcard({
+    sec, id: a3, label: 'Этап 3 из 3', retry: true, lock: true,
+    prompt: 'Как починить утверждение?',
+    options: [
+      ['Добавить условие, что $S$ полная (максимальная), тогда шаг 3 станет законным', true],
+      ['Умножить обе части на $\\|y\\|$', false],
+      ['Перейти к комплексно сопряжённым величинам', false],
+      ['Заменить сумму на интеграл', false]
+    ],
+    explain: 'Именно максимальность даёт право утверждать, что другого ортогонального вектора нет. Это и есть определение базиса.'
+  });
+
+  /* ---- ошибка B ---- */
+  const b1 = 'flawB1', b2 = 'flawB2', b3 = 'flawB3';
+  h += group('Ошибка 2: ближайший элемент без замкнутости');
+  h += '<div class="prooftext no-gloss">' +
+    '<b>Утверждение.</b> В любом пространстве с внутренним произведением у любого подпространства ' +
+    '$\\mathcal{M}$ и любого $x$ есть ближайший элемент.<br><br>' +
+    '<b>Доказательство.</b> (1) Пусть $d=\\inf_{y\\in\\mathcal{M}}\\|x-y\\|$, выберем $y_n\\in\\mathcal{M}$ ' +
+    'с $\\|x-y_n\\|\\to d$. ' +
+    '(2) По тождеству параллелограмма $\\|y_n-y_m\\|^2\\le2\\|y_n-x\\|^2+2\\|y_m-x\\|^2-4d^2$. ' +
+    '(3) Правая часть стремится к нулю, значит $\\{y_n\\}$ фундаментальна. ' +
+    '(4) Фундаментальная последовательность сходится к некоторому $z$. ' +
+    '(5) Так как $y_n\\in\\mathcal{M}$, то $z\\in\\mathcal{M}$, и $\\|x-z\\|=d$.' +
+    '</div>';
+
+  h += qcard({
+    sec, id: b1, label: 'Этап 1 из 3', retry: true,
+    prompt: 'Где ошибка?',
+    options: [['В шаге 5', true], ['В шаге 2', false], ['В шаге 3', false], ['Ошибки нет, утверждение верное', false]],
+    explain: 'Первые четыре шага в полном пространстве проходят. Ломается переход к $z\\in\\mathcal{M}$.'
+  });
+
+  h += qcard({
+    sec, id: b2, label: 'Этап 2 из 3', retry: true, lock: true,
+    prompt: 'Что не так с шагом 5?',
+    options: [
+      ['Предел фундаментальной последовательности существует только в полном пространстве, а $\\mathcal{M}$ может быть незамкнутым, тогда $z$ может не лежать в $\\mathcal{M}$', true],
+      ['Тождество параллелограмма верно только в гильбертовом пространстве', false],
+      ['Неравенство в шаге 2 неверно', false],
+      ['Инфимум может не существовать', false]
+    ],
+    explain: String.raw`Тождество параллелограмма верно в любом пространстве со скалярным произведением. Проблема в другом: сходимость к $z$ не гарантирует $z\in\mathcal{M}$.`
+  });
+
+  h += qcard({
+    sec, id: b3, label: 'Этап 3 из 3', retry: true, lock: true,
+    prompt: 'Как починить утверждение?',
+    options: [
+      ['Потребовать, чтобы $\\mathcal{M}$ было замкнутым', true],
+      ['Заменить инфимум на минимум', false],
+      ['Заранее предположить, что последовательность $y_n$ сходится', false],
+      ['Потребовать, чтобы $x$ лежал в $\\mathcal{M}$', false]
+    ],
+    explain: 'С замкнутым $\\mathcal{M}$ в полном пространстве предел минимизирующей последовательности остаётся внутри. Это и есть лемма о ближайшем элементе.'
+  });
+
+  /* связывание этапов */
+  CARD[a1].unlocks = a2; CARD[a2].unlocks = a3;
+  CARD[b1].unlocks = b2; CARD[b2].unlocks = b3;
+
+  return h;
+}
+
+/* =========================================================================
+   8. РАЗДЕЛ: ПРОПУСКИ
+   ========================================================================= */
+const GAP_BANK = [
+  'минимизирующую', 'параллелограмма', 'фундаментальна', 'замкнутости',
+  'непрерывна', 'ближайший', 'единственен',
+  'ортогональна', 'полноты', 'ограничена', 'плотности'
+];
+
+const GAP_TEXT =
+  'Лемма о ближайшем элементе. Пусть $\\mathcal{M}$ замкнуто и $x\\in\\mathcal{H}$. ' +
+  'Положим $d=\\inf_{y\\in\\mathcal{M}}\\|x-y\\|$ и выберем ' +
+  '<span class="gap" data-answer="минимизирующую" data-unit="1"><span class="ph">?</span></span> ' +
+  'последовательность $y_n$, для которой $\\|x-y_n\\|\\to d$. Тождество ' +
+  '<span class="gap" data-answer="параллелограмма" data-unit="1"><span class="ph">?</span></span> ' +
+  'даёт $$\\|y_n-y_m\\|^2=2\\|y_n-x\\|^2+2\\|y_m-x\\|^2-4\\left\\|x-\\tfrac12(y_n+y_m)\\right\\|^2.$$ ' +
+  'Поскольку $\\tfrac12(y_n+y_m)\\in\\mathcal{M}$, правая часть не больше ' +
+  '$2\\|y_n-x\\|^2+2\\|y_m-x\\|^2-4d^2$ и стремится к нулю. Значит, $\\{y_n\\}$ ' +
+  '<span class="gap" data-answer="фундаментальна" data-unit="1"><span class="ph">?</span></span>. ' +
+  'Из ' +
+  '<span class="gap" data-answer="замкнутости" data-unit="1"><span class="ph">?</span></span> ' +
+  '$\\mathcal{M}$ следует, что она сходится к некоторому $z\\in\\mathcal{M}$. Норма ' +
+  '<span class="gap" data-answer="непрерывна" data-unit="1"><span class="ph">?</span></span>, ' +
+  'поэтому $\\|x-z\\|=d$, и $z$ это ' +
+  '<span class="gap" data-answer="ближайший" data-unit="1"><span class="ph">?</span></span> ' +
+  'элемент. Если $z_1$ и $z_2$ оба такие, то то же тождество даёт $\\|z_1-z_2\\|^2\\le0$, ' +
+  'значит ближайший элемент ' +
+  '<span class="gap" data-answer="единственен" data-unit="1"><span class="ph">?</span></span>.';
+
+function buildGaps() {
+  let h = sectionHead('🧩', 'Пропуски',
+    'Восстановите доказательство леммы. Карточки можно перетаскивать, а можно просто нажимать: клик кладёт слово в первый свободный пропуск.');
+
+  const bank = shuffle(GAP_BANK.slice());
+
+  h += '<div class="gapfill">' +
+    '<p class="gaptext no-gloss">' + GAP_TEXT + '</p>' +
+    '<div class="bank" id="gapBank">' +
+    bank.map(function (w) { return '<div class="wordcard" data-word="' + w + '">' + w + '</div>'; }).join('') +
+    '</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+    '<button class="bigbtn" id="gapCheck">Проверить</button>' +
+    '<button class="smallbtn" id="gapReset" style="align-self:center">Вернуть всё в банк</button>' +
+    '</div></div>';
+
+  return h;
+}
+
+/* =========================================================================
+   9. РАЗДЕЛ: ГЕОМЕТРИЯ
+   ========================================================================= */
+const GEO = {
+  t: 0.55,
+  theta: 25 * Math.PI / 180,
+  s: 62,
+  cx: 320,
+  cy: 335,
+  recorded: false
+};
+const GEO_X = { x: 1.2, y: 2.4 };
+
+function geoU() { return { x: Math.cos(GEO.theta), y: Math.sin(GEO.theta) }; }
+
+function geoRender() {
+  const svg = document.getElementById('geoSvg');
+  if (!svg) return;
+  const S = GEO.s, CX = GEO.cx, CY = GEO.cy;
+  const px = function (p) { return CX + S * p.x; };
+  const py = function (p) { return CY - S * p.y; };
+  const u = geoU();
+  const z = { x: GEO.t * u.x, y: GEO.t * u.y };
+  const w = { x: GEO_X.x - z.x, y: GEO_X.y - z.y };
+  const dot = w.x * u.x + w.y * u.y;
+  const nw = Math.hypot(w.x, w.y);
+  const tstar = GEO_X.x * u.x + GEO_X.y * u.y;
+  const zs = { x: tstar * u.x, y: tstar * u.y };
+  const d = Math.hypot(GEO_X.x - zs.x, GEO_X.y - zs.y);
+
+  let out = '';
+
+  /* сетка */
+  const x0 = Math.floor((0 - CX) / S * 2) / 2, x1 = Math.ceil((640 - CX) / S * 2) / 2;
+  const y0 = Math.floor((CY - 430) / S * 2) / 2, y1 = Math.ceil(CY / S * 2) / 2;
+  for (let gx = x0; gx <= x1; gx += 0.5) {
+    out += '<line x1="' + px({ x: gx, y: 0 }) + '" y1="0" x2="' + px({ x: gx, y: 0 }) +
+      '" y2="430" stroke="#eef1f5" stroke-width="1"/>';
+  }
+  for (let gy = y0; gy <= y1; gy += 0.5) {
+    out += '<line x1="0" y1="' + py({ x: 0, y: gy }) + '" x2="640" y2="' + py({ x: 0, y: gy }) +
+      '" stroke="#eef1f5" stroke-width="1"/>';
+  }
+  /* оси */
+  out += '<line x1="0" y1="' + py({ x: 0, y: 0 }) + '" x2="640" y2="' + py({ x: 0, y: 0 }) +
+    '" stroke="#d9dee5" stroke-width="1.5"/>';
+  out += '<line x1="' + px({ x: 0, y: 0 }) + '" y1="0" x2="' + px({ x: 0, y: 0 }) +
+    '" y2="430" stroke="#d9dee5" stroke-width="1.5"/>';
+
+  /* подпространство M */
+  out += '<line x1="' + px({ x: -10 * u.x, y: -10 * u.y }) + '" y1="' + py({ x: -10 * u.x, y: -10 * u.y }) +
+    '" x2="' + px({ x: 10 * u.x, y: 10 * u.y }) + '" y2="' + py({ x: 10 * u.x, y: 10 * u.y }) +
+    '" stroke="#6b7c8f" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
+  out += '<text x="' + (px({ x: 4.6 * u.x, y: 4.6 * u.y }) + 8) + '" y="' +
+    (py({ x: 4.6 * u.x, y: 4.6 * u.y }) - 8) +
+    '" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="#6b7c8f">M</text>';
+
+  /* перпендикуляр из x на M (пунктир) */
+  out += '<line x1="' + px(GEO_X) + '" y1="' + py(GEO_X) + '" x2="' + px(z) + '" y2="' + py(z) +
+    '" stroke="#9aa7b4" stroke-width="2" stroke-dasharray="6 6"/>';
+
+  /* вектор x */
+  out += '<line x1="' + px({ x: 0, y: 0 }) + '" y1="' + py({ x: 0, y: 0 }) + '" x2="' + px(GEO_X) +
+    '" y2="' + py(GEO_X) + '" stroke="#3c3c3c" stroke-width="4" stroke-linecap="round"/>';
+  out += '<circle cx="' + px(GEO_X) + '" cy="' + py(GEO_X) + '" r="6" fill="#3c3c3c"/>';
+  out += '<text x="' + (px(GEO_X) + 10) + '" y="' + (py(GEO_X) - 10) +
+    '" font-family="Nunito,sans-serif" font-size="18" font-weight="900" fill="#3c3c3c">x</text>';
+
+  /* вектор z */
+  out += '<line x1="' + px({ x: 0, y: 0 }) + '" y1="' + py({ x: 0, y: 0 }) + '" x2="' + px(z) +
+    '" y2="' + py(z) + '" stroke="#58a700" stroke-width="6" stroke-linecap="round"/>';
+  out += '<circle cx="' + px(z) + '" cy="' + py(z) + '" r="5" fill="#58a700"/>';
+  out += '<text x="' + (px(z) - 22) + '" y="' + (py(z) + 22) +
+    '" font-family="Nunito,sans-serif" font-size="18" font-weight="900" fill="#58a700">z</text>';
+
+  /* вектор w */
+  out += '<line x1="' + px(z) + '" y1="' + py(z) + '" x2="' + px(GEO_X) + '" y2="' + py(GEO_X) +
+    '" stroke="#f4900c" stroke-width="5" stroke-linecap="round"/>';
+  out += '<text x="' + (px({ x: (z.x + GEO_X.x) / 2, y: (z.y + GEO_X.y) / 2 }) + 10) + '" y="' +
+    (py({ x: (z.x + GEO_X.x) / 2, y: (z.y + GEO_X.y) / 2 }) - 6) +
+    '" font-family="Nunito,sans-serif" font-size="17" font-weight="900" fill="#d97706">w</text>';
+
+  /* прямой угол */
+  if (Math.abs(dot) < 0.06 && nw > 0.05) {
+    const k = 0.16 / nw;
+    const a = { x: z.x + 0.16 * u.x, y: z.y + 0.16 * u.y };
+    const b = { x: a.x + k * w.x, y: a.y + k * w.y };
+    const c = { x: z.x + k * w.x, y: z.y + k * w.y };
+    out += '<polyline points="' + px(a) + ',' + py(a) + ' ' + px(b) + ',' + py(b) + ' ' + px(c) + ',' + py(c) +
+      '" fill="none" stroke="#58a700" stroke-width="3"/>';
+  }
+
+  svg.innerHTML = out;
+
+  /* показания */
+  const statDot = document.getElementById('statDot');
+  const statLen = document.getElementById('statLen');
+  const statT = document.getElementById('statT');
+  if (statDot) {
+    statDot.textContent = (dot >= 0 ? '+' : '') + dot.toFixed(2);
+    const wrap = document.getElementById('statDotWrap');
+    if (wrap) wrap.classList.toggle('good', Math.abs(dot) < 0.05);
+  }
+  if (statLen) statLen.textContent = nw.toFixed(2);
+  if (statT) statT.textContent = GEO.t.toFixed(2);
+
+  renderMini(u, d);
+}
+
+function renderMini(u, d) {
+  const svg = document.getElementById('geoMini');
+  if (!svg) return;
+  const W = 340, H = 150, PADL = 42, PADB = 26, PADT = 12, PADR = 12;
+  const tmin = -1, tmax = 3.5;
+  const f = function (t) {
+    const z = { x: t * u.x, y: t * u.y };
+    return Math.hypot(GEO_X.x - z.x, GEO_X.y - z.y);
+  };
+  let fmax = 0;
+  const pts = [];
+  for (let i = 0; i <= 120; i++) {
+    const t = tmin + (tmax - tmin) * i / 120;
+    const v = f(t);
+    fmax = Math.max(fmax, v);
+    pts.push([t, v]);
+  }
+  fmax = Math.ceil(fmax * 1.05);
+  const X = function (t) { return PADL + (t - tmin) / (tmax - tmin) * (W - PADL - PADR); };
+  const Y = function (v) { return H - PADB - v / fmax * (H - PADB - PADT); };
+
+  let out = '';
+  for (let g = 0; g <= 4; g++) {
+    const v = fmax * g / 4;
+    out += '<line x1="' + PADL + '" y1="' + Y(v) + '" x2="' + (W - PADR) + '" y2="' + Y(v) + '" stroke="#eef1f5"/>';
+    out += '<text x="' + (PADL - 6) + '" y="' + (Y(v) + 4) +
+      '" text-anchor="end" font-size="10" fill="#a8b2bd" font-family="ui-monospace,monospace">' + v.toFixed(1) + '</text>';
+  }
+  out += '<line x1="' + PADL + '" y1="' + (H - PADB) + '" x2="' + (W - PADR) + '" y2="' + (H - PADB) + '" stroke="#cfd6de"/>';
+  out += '<line x1="' + PADL + '" y1="' + PADT + '" x2="' + PADL + '" y2="' + (H - PADB) + '" stroke="#cfd6de"/>';
+  out += '<text x="' + (W - PADR) + '" y="' + (H - 6) +
+    '" text-anchor="end" font-size="11" font-weight="800" fill="#8d99a6" font-family="Nunito,sans-serif">t</text>';
+  out += '<text x="4" y="' + (PADT + 8) +
+    '" font-size="11" font-weight="800" fill="#8d99a6" font-family="Nunito,sans-serif">\u2016w\u2016</text>';
+
+  out += '<polyline fill="none" stroke="#f4900c" stroke-width="3" stroke-linejoin="round" points="' +
+    pts.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '"/>';
+
+  out += '<line x1="' + X(tmin) + '" y1="' + Y(d) + '" x2="' + X(tmax) + '" y2="' + Y(d) +
+    '" stroke="#58a700" stroke-width="2" stroke-dasharray="5 5"/>';
+  out += '<text x="' + (X(tmax) - 4) + '" y="' + (Y(d) - 6) +
+    '" text-anchor="end" font-size="10" font-weight="800" fill="#58a700" font-family="Nunito,sans-serif">d</text>';
+
+  out += '<line x1="' + X(GEO.t) + '" y1="' + PADT + '" x2="' + X(GEO.t) + '" y2="' + (H - PADB) +
+    '" stroke="#3c3c3c" stroke-width="1.5" opacity=".35"/>';
+  out += '<circle cx="' + X(GEO.t) + '" cy="' + Y(f(GEO.t)) + '" r="6" fill="#3c3c3c"/>';
+
+  svg.innerHTML = out;
+}
+
+function buildGeo() {
+  let h = sectionHead('📐', 'Геометрия',
+    'Самое трудное место главы: ближайшая точка и перпендикуляр это одно и то же. Покрутите ползунок и найдите это положение сами.');
+
+  h += group('Проекция на прямую', 'Точка $z$ бегает по $M$. Остаток $w=x-z$ меняется вместе с ней.');
+
+  h += '<div class="geocard">' +
+    '<svg class="geo-svg" id="geoSvg" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet"></svg>' +
+    '<div class="controls">' +
+    '<button class="smallbtn" id="geoZoomIn" title="Увеличить">＋</button>' +
+    '<button class="smallbtn" id="geoZoomOut" title="Уменьшить">−</button>' +
+    '<button class="smallbtn" id="geoRotate" title="Повернуть прямую M">Повернуть M</button>' +
+    '<input class="slider" type="range" id="geoSlider" min="-1" max="3.5" step="0.01" value="' + GEO.t + '">' +
+    '<button class="bigbtn" id="geoCheck" style="margin:0;padding:11px 18px">Проверить</button>' +
+    '</div>' +
+    '<div class="readout">' +
+    '<div class="stat" id="statTDotWrap"><div class="k">t</div><div class="v" id="statT">0.55</div></div>' +
+    '<div class="stat" id="statDotWrap"><div class="k">⟨w, u⟩</div><div class="v" id="statDot">0.00</div></div>' +
+    '<div class="stat"><div class="k">\u2016w\u2016</div><div class="v" id="statLen">0.00</div></div>' +
+    '</div>' +
+    '<p class="group-sub" style="margin-top:10px">Ползунок задаёт положение $z=t u$ вдоль $M$. ' +
+    'Слева от ползунка кнопки масштаба, саму картинку можно тащить мышью или пальцем.</p>' +
+    '</div>';
+
+  h += '<div class="geocard">' +
+    '<div class="qcard-label">График</div>' +
+    '<p class="qcard-prompt" style="font-size:15px">Длина остатка как функция положения $z$</p>' +
+    '<svg id="geoMini" viewBox="0 0 340 150" style="width:100%;max-width:420px;height:auto;display:block"></svg>' +
+    '<p class="group-sub" style="margin-top:8px">По горизонтали параметр $t$, то есть положение $z=t u$ на прямой. ' +
+    'По вертикали $\\|w\\|=\\|x-tu\\|$. Минимум кривой и есть проекция: там остаток перпендикулярен $M$.</p>' +
+    '</div>';
+
+  h += '<div class="geocard legend">' +
+    '<div><span class="sw" style="background:#3c3c3c"></span><span><b>x</b> вектор, который проецируем. Он не меняется.</span></div>' +
+    '<div><span class="sw" style="background:#58a700"></span><span><b>z</b> кандидат в проекцию. Всегда лежит на прямой $M$.</span></div>' +
+    '<div><span class="sw" style="background:#f4900c"></span><span><b>w = x − z</b> остаток. Его длина и есть расстояние от $x$ до $M$.</span></div>' +
+    '<div><span class="sw" style="background:#9aa7b4"></span><span><b>пунктир</b> перпендикуляр из $x$ на $M$.</span></div>' +
+    '<div><span class="sw" style="background:#58a700"></span><span><b>уголок</b> появляется, когда $w\\perp M$. Это и есть условие минимума.</span></div>' +
+    '<div><span class="sw" style="background:#6b7c8f"></span><span><b>M</b> прямая через начало координат, то есть одномерное подпространство.</span></div>' +
+    '</div>';
+
+  return h;
+}
+
+/* =========================================================================
+   10. РАЗДЕЛ: ДОКАЗАТЕЛЬСТВО
+   ========================================================================= */
+const PROOF_STEPS = [
+  {
+    ok: String.raw`По лемме о ближайшем элементе существует единственный $z\in\mathcal{M}$ с $\|x-z\|=d$, где $d=\inf_{y\in\mathcal{M}}\|x-y\|$. Положим $w=x-z$.`,
+    note: 'Начинаем с ближайшего элемента: без него оценка снизу не появится.',
+    wrong: [
+      [String.raw`Возьмём произвольный $z\in\mathcal{M}$, положим $w=x-z$ и покажем, что он подходит.`, String.raw`Произвольный $z$ не даёт ортогональности. Оценка $d^2\le\|x-(z+ty)\|^2$ работает только для ближайшего.`],
+      [String.raw`Положим $z=x$ и $w=0$: этот случай тривиален.`, String.raw`$x$ может не лежать в $\mathcal{M}$. Если $x\notin\mathcal{M}$, такое $z$ не годится.`]
+    ]
+  },
+  {
+    ok: String.raw`Покажем, что $w\perp\mathcal{M}$. Возьмём произвольный $y\in\mathcal{M}$ и $t\in\mathbb{R}$. Тогда $z+ty\in\mathcal{M}$, поэтому $\|x-(z+ty)\|\ge d$.`,
+    note: 'Ортогональность проверяют по произвольному вектору из $\mathcal{M}$, а не из дополнения.',
+    wrong: [
+      [String.raw`Возьмём $y\in\mathcal{M}^{\perp}$ и $t\in\mathbb{R}$.`, String.raw`Проверять надо векторами из $\mathcal{M}$: именно с ними $w$ должен быть ортогонален.`],
+      [String.raw`Возьмём только $t>0$, этого хватит.`, String.raw`Нужны все вещественные $t$. Иначе из неотрицательности трёхчлена нельзя заключить, что линейный коэффициент нулевой.`]
+    ]
+  },
+  {
+    ok: String.raw`Раскроем норму: $\|w-ty\|^2=d^2-2t\operatorname{Re}(w,y)+t^2\|y\|^2\ge d^2$.`,
+    note: 'В комплексном случае в вещественное неравенство входит только вещественная часть.',
+    wrong: [
+      [String.raw`$\|w-ty\|^2=d^2-2t(w,y)+t^2\|y\|^2\ge d^2$.`, String.raw`$(w,y)$ может быть комплексным, а сравнивать с нулём можно только вещественное число.`],
+      [String.raw`$\|w-ty\|^2=d^2+t^2\|y\|^2\ge d^2$.`, String.raw`Потерян линейный член $-2t\operatorname{Re}(w,y)$. Без него о $\operatorname{Re}(w,y)$ ничего не сказать.`]
+    ]
+  },
+  {
+    ok: String.raw`Значит, $-2t\operatorname{Re}(w,y)+t^2\|y\|^2\ge0$ при всех $t$. Квадратный трёхчлен неотрицателен всюду только при нулевом линейном коэффициенте, поэтому $\operatorname{Re}(w,y)=0$.`,
+    note: 'Один хороший аргумент тут не работает: нужны все $t$.',
+    wrong: [
+      [String.raw`Разделим на $t$ и устремим $t\to0$, получим $\operatorname{Re}(w,y)=0$.`, String.raw`Делить на $t$ при $t=0$ нельзя, а предел даёт только $0\ge0$.`],
+      [String.raw`Подставим $t=\|y\|$, тогда $\operatorname{Re}(w,y)=0$.`, String.raw`Одно значение $t$ ничего не даёт: неравенство должно выполняться при всех $t$.`]
+    ]
+  },
+  {
+    ok: String.raw`Заменим $t$ на $it$. Те же выкладки дают $\operatorname{Im}(w,y)=0$. Значит, $(w,y)=0$ для всех $y\in\mathcal{M}$, то есть $w\in\mathcal{M}^{\perp}$.`,
+    note: 'Комплексный случай требует второй проверки, с мнимой единицей.',
+    wrong: [
+      [String.raw`Мнимая часть равна нулю автоматически, ведь $w$ и $y$ вещественные.`, String.raw`Пространство комплексное. Векторы могут быть комплексными, и $\operatorname{Im}(w,y)$ не обязана быть нулём.`],
+      [String.raw`Возьмём $y=iw$ и получим $(w,iw)=i\|w\|^2=0$, значит $w=0$.`, String.raw`Отсюда следует только $\|w\|=0$, но это не доказывает ортогональность всем $y$.`]
+    ]
+  },
+  {
+    ok: String.raw`Итак, $x=z+w$, где $z\in\mathcal{M}$ и $w\in\mathcal{M}^{\perp}$. Разложение существует. Осталось проверить единственность.`,
+    note: 'Существование доказано. Без единственности нельзя говорить о проекции как об операторе.',
+    wrong: [
+      [String.raw`Разложение существует, а единственность очевидна.`, String.raw`Её надо доказать. Именно из единственности следует, что проектор определён корректно.`],
+      [String.raw`Значит, $\mathcal{M}=\mathcal{M}^{\perp}$.`, String.raw`Такое равенство возможно только при $\mathcal{M}=\{0\}$. Из разложения оно никак не следует.`]
+    ]
+  },
+  {
+    ok: String.raw`Если $x=z_1+w_1=z_2+w_2$, то $z_1-z_2=w_2-w_1\in\mathcal{M}\cap\mathcal{M}^{\perp}=\{0\}$. Значит, $z_1=z_2$ и $w_1=w_2$.`,
+    note: 'Работает только одно: пересечение подпространства с его ортогональным дополнением равно нулю.',
+    wrong: [
+      [String.raw`Если $x=z_1+w_1=z_2+w_2$, то $\|z_1\|=\|z_2\|$ по равенству Парсеваля, значит $z_1=z_2$.`, String.raw`Равенство Парсеваля тут ни при чём, и равенство норм не даёт равенства векторов.`],
+      [String.raw`Единственность следует из того, что $z_1-z_2\in\mathcal{M}$, а $w_2-w_1\in\mathcal{M}^{\perp}$, и эти подпространства разные.`, String.raw`Разность подпространств ничего не даёт. Важно, что их пересечение равно нулю.`]
+    ]
+  }
+];
+
+const HINTS = [
+  'Посмотрите, где в доказательстве леммы используется полнота. Минимизирующая последовательность должна куда-то сойтись.',
+  'Возьмите неполное пространство: многочлены на $[0,1]$ с нормой из $L^2$.',
+  'Пусть $\\mathcal{M}=\\{p:\\ p(0)=0\\}$ и $x=1$. Возьмите $p_n(s)=1-(1-s)^n$ и посчитайте $\\|1-p_n\\|_2$.',
+  'Полный ответ: $\\|1-p_n\\|_2^2=\\int_0^1(1-s)^{2n}\\,ds=\\frac{1}{2n+1}\\to0$, значит $d=0$. Но $1\\notin\\mathcal{M}$, поэтому ближайшего элемента нет. Предел $p_n$ это функция $1$, а её нет в пространстве многочленов: оно не полно.'
+];
+
+let proofIdx = 0;
+let proofOpts = [];
+
+function longAnswerBlock() {
+  return '<div class="longcard" id="longCard" data-unit="1">' +
+    '<div class="qcard-label">Лестница подсказок</div>' +
+    '<div class="qcard-prompt">Почему в определении гильбертова пространства нужна полнота? ' +
+    'Приведите пример пространства с внутренним произведением, где лемма о ближайшем элементе неверна, ' +
+    'и объясните, что именно ломается.</div>' +
+    '<p class="group-sub" style="margin:6px 0 10px">Ответ оценивают по трём вещам: корректный пример, ' +
+    'объяснение роли полноты, ясность. Каждая открытая подсказка снимает 2 балла из 10.</p>' +
+    '<textarea id="longText" placeholder="Начните с того, что даёт полнота в доказательстве леммы..."></textarea>' +
+    '<div class="hintbar">' +
+    '<button class="smallbtn" id="hintBtn">Открыть подсказку (−2 балла)</button>' +
+    '<span class="score" id="longScore">Баллы: 10</span>' +
+    '</div>' +
+    '<div class="hintlist" id="hintList"></div>' +
+    '<button class="bigbtn" id="longSave">Сохранить ответ</button>' +
+    '</div>';
+}
+
+function buildProof() {
+  let h = sectionHead('🏛️', 'Доказательство',
+    'Соберите доказательство теоремы о проекции по шагам. На каждом шаге три варианта, и два из них это типичные ошибки.');
+
+  h += group('Сборка доказательства', 'Выбирайте следующую строку. Неверный вариант объяснит, что с ним не так.');
+
+  let slots = '';
+  for (let i = 0; i < PROOF_STEPS.length; i++) slots += '<span class="slot" data-unit="1"></span>';
+
+  h += '<div class="proofbox" id="proofBox">' +
+    '<div class="slots">' + slots + '</div>' +
+    '<div class="proof-list"></div>' +
+    '<div class="proof-picker"></div>' +
+    '</div>';
+
+  h += group('Развёрнутый ответ', 'Подсказки открываются строго по очереди, каждая снижает баллы.');
+  h += longAnswerBlock();
+
+  return h;
+}
+
+function renderProof() {
+  const box = document.getElementById('proofBox');
+  if (!box) return;
+  const slots = box.querySelectorAll('.slot');
+  Array.prototype.forEach.call(slots, function (s, i) {
+    s.classList.toggle('done', i < proofIdx);
+  });
+
+  const list = box.querySelector('.proof-list');
+  list.innerHTML = PROOF_STEPS.slice(0, proofIdx).map(function (s, i) {
+    return '<div class="step"><b>Шаг ' + (i + 1) + '.</b> ' + s.ok + '</div>';
+  }).join('');
+  renderMathEl(list);
+
+  const picker = box.querySelector('.proof-picker');
+  if (proofIdx >= PROOF_STEPS.length) {
+    picker.innerHTML = '<div class="done-note">Доказательство собрано целиком. Ниже развёрнутый ответ.</div>';
+    proofOpts = [];
+    return;
+  }
+
+  const step = PROOF_STEPS[proofIdx];
+  const opts = [{ text: step.ok, ok: true, why: step.note }];
+  step.wrong.forEach(function (w) { opts.push({ text: w[0], ok: false, why: w[1] }); });
+  shuffle(opts);
+  proofOpts = opts;
+
+  picker.innerHTML = '<div class="picker-label">Шаг ' + (proofIdx + 1) + ' из ' + PROOF_STEPS.length +
+    '. Выберите следующую строку</div><div class="options">' +
+    opts.map(function (o, i) {
+      return '<button class="option proof-opt" data-i="' + i + '" data-ok="' + (o.ok ? 1 : 0) + '">' +
+        o.text + '</button>';
+    }).join('') + '</div>';
+  renderMathEl(picker);
+}
+
+/* =========================================================================
+   11. ЗАПИСЬ ОТВЕТОВ
+   ========================================================================= */
+function record(sec, prompt, answer, correct, ok) {
+  STATE.answers.push({
+    sec: sec,
+    prompt: prompt,
+    answer: answer,
+    correct: correct,
+    ok: !!ok
+  });
+}
+
+/* =========================================================================
+   12. ПРОГРЕСС И ПРАЗДНИК
+   ========================================================================= */
+function secName(id) {
+  const s = SECTIONS.find(function (x) { return x.id === id; });
+  return s ? s.name : id;
+}
+
+function updateProgress() {
+  const el = document.getElementById('sec-' + STATE.tab);
+  if (!el) return;
+  const all = el.querySelectorAll('[data-unit]');
+  let done = 0;
+  Array.prototype.forEach.call(all, function (u) { if (u.dataset.unitDone === '1') done++; });
+  const pct = all.length ? Math.round(100 * done / all.length) : 0;
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('barText').textContent = done + ' / ' + all.length;
+  if (all.length && done === all.length) celebrate(STATE.tab);
+}
+
+function celebrate(sec) {
+  if (STATE.celebrated[sec]) return;
+  STATE.celebrated[sec] = true;
+  const c = document.getElementById('celebrate');
+  c.querySelector('.celebrate-sub').textContent = 'Раздел «' + secName(sec) + '» пройден. Так держать.';
+  c.hidden = false;
+}
+
+function showFeedback(ok, text) {
+  const f = document.getElementById('feedback');
+  f.classList.toggle('bad', !ok);
+  document.getElementById('fbIco').textContent = ok ? '✓' : '✗';
+  const t = document.getElementById('fbText');
+  t.innerHTML = text || (ok ? 'Верно.' : 'Неверно.');
+  renderMathEl(t);
+  f.classList.add('show');
+}
+
+function showTab(id) {
+  hideTerm();
+  STATE.tab = id;
+  $$('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === id); });
+  $$('.section').forEach(function (s) { s.hidden = s.id !== 'sec-' + id; });
+  document.getElementById('feedback').classList.remove('show');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================================
+   13. ОТВЕТ НА КАРТОЧКУ
+   ========================================================================= */
+function answerChoice(card, opt) {
+  if (card.dataset.done === '1') return;
+  const id = card.dataset.qid;
+  const info = CARD[id];
+  if (!info) return;
+
+  const ok = opt.dataset.ok === '1';
+  const idx = parseInt(opt.dataset.i, 10);
+
+  if (!ok) {
+    opt.classList.add('wrong');
+    card.classList.add('shake');
+    setTimeout(function () { card.classList.remove('shake'); }, 450);
+    showFeedback(false, info.explain);
+
+    if (card.dataset.retry === '1') {
+      setTimeout(function () { opt.classList.remove('wrong'); }, 1100);
+      return;
+    }
+
+    card.dataset.done = '1';
+    const good = card.querySelector('.option[data-ok="1"]');
+    if (good) good.classList.add('correct');
+    Array.prototype.forEach.call(card.querySelectorAll('.option'), function (b) { b.disabled = true; });
+    markUnit(card);
+    record(card.dataset.sec, info.prompt, info.options[idx], info.options[info.correct], false);
+    updateProgress();
+    return;
+  }
+
+  opt.classList.add('correct');
+  card.dataset.done = '1';
+  Array.prototype.forEach.call(card.querySelectorAll('.option'), function (b) { b.disabled = true; });
+  markUnit(card);
+  record(card.dataset.sec, info.prompt, info.options[idx], info.options[info.correct], true);
+  showFeedback(true, info.explain);
+
+  const nextId = card.dataset.unlocks || info.unlocks || null;
+  if (nextId) {
+    const next = document.querySelector('.qcard[data-qid="' + nextId + '"]');
+    if (next) next.removeAttribute('data-lock');
+  }
+  updateProgress();
+}
+
+/* =========================================================================
+   14. ФРАГМЕНТЫ
+   ========================================================================= */
+let curFrag = null;
+
+function openFragPanel(btn, data, panel) {
+  curFrag = { btn: btn, data: data };
+  const order = shuffle(data.opts.map(function (o, i) { return i; }));
+
+  panel.hidden = false;
+  panel.innerHTML = '<div class="qcard-prompt">' + data.q + '</div><div class="options">' +
+    order.map(function (i) {
+      const o = data.opts[i];
+      return '<button class="option frag-opt" data-i="' + i + '" data-ok="' + (o[1] ? 1 : 0) + '">' + o[0] + '</button>';
+    }).join('') + '</div>';
+  renderMathEl(panel);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* =========================================================================
+   15. ПРОПУСКИ
+   ========================================================================= */
+let gDrag = null;
+let gapsRecorded = false;
+
+function gapEls() { return Array.prototype.slice.call(document.querySelectorAll('#sec-gaps .gap')); }
+function bankEl() { return document.getElementById('gapBank'); }
+
+function firstEmptyGap() {
+  return gapEls().find(function (g) {
+    return g.dataset.locked !== '1' && !g.querySelector('.wordcard');
+  });
+}
+
+function updateGapStates() {
+  gapEls().forEach(function (g) {
+    g.classList.toggle('filled', !!g.querySelector('.wordcard'));
+  });
+}
+
+function placeInGap(card, gap) {
+  if (!gap) return;
+  if (gap.dataset.locked === '1') {          // решённый пропуск не трогаем
+    if (!bankEl().contains(card)) returnToBank(card);
+    return;
+  }
+  const prev = gap.querySelector('.wordcard');
+  if (prev && prev !== card) {
+    bankEl().appendChild(prev);
+    prev.classList.remove('ok');
+    prev.style.pointerEvents = '';
+  }
+  gap.appendChild(card);
+  gap.classList.remove('ok', 'bad');
+  card.classList.remove('ok');
+  updateGapStates();
+}
+
+function returnToBank(card) {
+  const gap = card.closest('.gap');
+  bankEl().appendChild(card);
+  card.classList.remove('ok');
+  if (gap) gap.classList.remove('filled', 'ok', 'bad');
+  updateGapStates();
+}
+
+function checkGaps() {
+  const gaps = gapEls();
+  const empty = gaps.filter(function (g) { return !g.querySelector('.wordcard'); });
+  if (empty.length) {
+    showFeedback(false, 'Сначала заполните все пропуски. Пустых осталось: ' + empty.length + '.');
+    return;
+  }
+
+  let correct = 0;
+  const bad = [];
+
+  gaps.forEach(function (g) {
+    const card = g.querySelector('.wordcard');
+    const ok = card.dataset.word === g.dataset.answer;
+    g.classList.toggle('ok', ok);
+    g.classList.toggle('bad', !ok);
+    card.classList.toggle('ok', ok);
+    if (ok) {
+      g.dataset.locked = '1';
+      card.style.pointerEvents = 'none';
+      markUnit(g);
+      correct++;
+    } else {
+      bad.push({ gap: g, card: card });
+    }
+  });
+
+  updateGapStates();
+  updateProgress();
+
+  if (!bad.length) {
+    if (!gapsRecorded) {
+      gapsRecorded = true;
+      gaps.forEach(function (g) {
+        const card = g.querySelector('.wordcard');
+        record('gaps', 'Пропуск: ' + g.dataset.answer, card ? card.dataset.word : '—', g.dataset.answer, true);
+      });
+    }
+    showFeedback(true, 'Все пропуски на месте. Доказательство восстановлено целиком.');
+    return;
+  }
+
+  showFeedback(false, 'Верных: ' + correct + ' из ' + gaps.length + '. Красные слова вернутся в банк.');
+
+  setTimeout(function () {
+    bad.forEach(function (b) {
+      if (b.card.parentElement === b.gap) {
+        bankEl().appendChild(b.card);
+        b.card.classList.remove('ok');
+      }
+      b.gap.classList.remove('filled', 'bad');
+    });
+    updateGapStates();
+  }, 900);
+}
+
+function resetGaps() {
+  gapsRecorded = false;
+  gapEls().forEach(function (g) {
+    const card = g.querySelector('.wordcard');
+    if (card) {
+      card.style.pointerEvents = '';
+      card.classList.remove('ok');
+      bankEl().appendChild(card);
+    }
+    g.classList.remove('filled', 'ok', 'bad');
+    delete g.dataset.locked;
+    delete g.dataset.unitDone;
+  });
+  updateGapStates();
+  updateProgress();
+}
+
+/* =========================================================================
+   16. ГЕОМЕТРИЯ: обработчики
+   ========================================================================= */
+function geoDot() {
+  const u = geoU();
+  const z = { x: GEO.t * u.x, y: GEO.t * u.y };
+  const w = { x: GEO_X.x - z.x, y: GEO_X.y - z.y };
+  return w.x * u.x + w.y * u.y;
+}
+
+function geoCheck() {
+  const dot = geoDot();
+  if (Math.abs(dot) < 0.05) {
+    const card = document.getElementById('geoSvg').closest('.geocard');
+    markUnit(card);
+    if (!GEO.recorded) {
+      GEO.recorded = true;
+      const u = geoU();
+      const tstar = GEO_X.x * u.x + GEO_X.y * u.y;
+      record('geo', 'Ползунком найти проекцию $x$ на $M$',
+        't = ' + GEO.t.toFixed(2), 't ≈ ' + tstar.toFixed(2), true);
+    }
+    showFeedback(true, 'Вот она, проекция. Остаток перпендикулярен $M$, и его длина минимальна.');
+    updateProgress();
+  } else {
+    showFeedback(false, 'Пока не перпендикулярно: $\\langle w,u\\rangle=' + dot.toFixed(2) +
+      '$. Двигайте ползунок, пока это число не станет нулём.');
+  }
+}
+
+function initGeo() {
+  const svg = document.getElementById('geoSvg');
+  if (!svg) return;
+
+  const slider = document.getElementById('geoSlider');
+  slider.addEventListener('input', function () {
+    GEO.t = parseFloat(slider.value);
+    geoRender();
+  });
+
+  document.getElementById('geoCheck').addEventListener('click', geoCheck);
+
+  document.getElementById('geoZoomIn').addEventListener('click', function () {
+    GEO.s = Math.min(150, GEO.s * 1.2);
+    geoRender();
+  });
+  document.getElementById('geoZoomOut').addEventListener('click', function () {
+    GEO.s = Math.max(28, GEO.s / 1.2);
+    geoRender();
+  });
+  document.getElementById('geoRotate').addEventListener('click', function () {
+    GEO.theta += Math.PI / 12;
+    geoRender();
+  });
+
+  let pan = null;
+  svg.addEventListener('pointerdown', function (e) {
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    pan = { x: e.clientX, y: e.clientY, cx: GEO.cx, cy: GEO.cy, k: 640 / r.width };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!pan) return;
+    GEO.cx = pan.cx + (e.clientX - pan.x) * pan.k;
+    GEO.cy = pan.cy + (e.clientY - pan.y) * pan.k;
+    geoRender();
+  });
+  svg.addEventListener('pointerup', function () { pan = null; });
+  svg.addEventListener('pointercancel', function () { pan = null; });
+
+  geoRender();
+}
+
+/* =========================================================================
+   17. ГЛОБАЛЬНЫЕ ОБРАБОТЧИКИ
+   ========================================================================= */
+/* --- термины --- */
+document.addEventListener('click', function (e) {
+  const term = e.target.closest ? e.target.closest('.term') : null;
+  if (!term) return;
+  if (!STATE.gloss) return;
+  e.preventDefault();
+  if (activeTerm === term && !$('#popover').hidden) { hideTerm(); return; }
+  showTerm(term);
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { hideTerm(); return; }
+  const term = e.target.closest ? e.target.closest('.term') : null;
+  if (term && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    if (STATE.gloss) showTerm(term);
+  }
+});
+
+document.addEventListener('pointerdown', function (e) {
+  const pop = $('#popover');
+  if (!pop || pop.hidden) return;
+  if (e.target.closest && (e.target.closest('.popover') || e.target.closest('.term'))) return;
+  hideTerm();
+}, true);
+
+window.addEventListener('scroll', function () {
+  const pop = $('#popover');
+  if (pop && !pop.hidden) hideTerm();
+}, { passive: true });
+
+window.addEventListener('resize', function () {
+  const pop = $('#popover');
+  if (pop && !pop.hidden) hideTerm();
+});
+
+/* --- варианты ответа в карточках --- */
+document.addEventListener('click', function (e) {
+  const opt = e.target.closest ? e.target.closest('.option') : null;
+  if (!opt) return;
+  if (opt.classList.contains('frag-opt') || opt.classList.contains('proof-opt')) return;
+  const card = opt.closest('.qcard');
+  if (!card) return;
+  answerChoice(card, opt);
+});
+
+/* --- пары --- */
+document.addEventListener('click', function (e) {
+  const it = e.target.closest ? e.target.closest('.pair-item') : null;
+  if (!it || it.classList.contains('matched')) return;
+  const w = it.closest('.pair-widget');
+  if (!w) return;
+
+  if (it.classList.contains('left')) {
+    Array.prototype.forEach.call(w.querySelectorAll('.left.sel'), function (x) { x.classList.remove('sel'); });
+    it.classList.add('sel');
+    return;
+  }
+
+  const sel = w.querySelector('.left.sel');
+  if (!sel) {
+    showFeedback(false, 'Сначала выберите элемент в левой колонке.');
+    return;
+  }
+
+  if (sel.dataset.pair === it.dataset.pair) {
+    sel.classList.add('matched');
+    it.classList.add('matched');
+    sel.classList.remove('sel');
+    markUnit(sel);
+    record('words', 'Пара: ' + sel.textContent.trim(), it.textContent.trim(), it.textContent.trim(), true);
+    showFeedback(true, 'Пара собрана.');
+    updateProgress();
+  } else {
+    it.classList.add('shake');
+    sel.classList.add('shake');
+    setTimeout(function () {
+      it.classList.remove('shake');
+      sel.classList.remove('shake');
+    }, 450);
+    showFeedback(false, 'Не совпало. Перечитайте левый элемент и попробуйте другой вариант.');
+  }
+});
+
+/* --- клик по фрагменту доказательства --- */
+document.addEventListener('click', function (e) {
+  const fr = e.target.closest ? e.target.closest('.frag') : null;
+  if (!fr || fr.classList.contains('solved')) return;
+  const panel = document.getElementById('fragPanel');
+  if (!panel) return;
+  const data = FRAGS.find(function (f) { return f.key === fr.dataset.f; });
+  if (!data) return;
+  openFragPanel(fr, data, panel);
+});
+
+/* --- ответ в панели фрагмента --- */
+document.addEventListener('click', function (e) {
+  const o = e.target.closest ? e.target.closest('.frag-opt') : null;
+  if (!o || !curFrag) return;
+  const i = parseInt(o.dataset.i, 10);
+  const opt = curFrag.data.opts[i];
+  const panel = document.getElementById('fragPanel');
+
+  if (opt[1]) {
+    o.classList.add('correct');
+    curFrag.btn.classList.add('solved');
+    markUnit(curFrag.btn);
+    record('words', 'Фрагмент: ' + curFrag.btn.textContent.trim(), opt[0], opt[0], true);
+    showFeedback(true, curFrag.data.why);
+    setTimeout(function () { if (panel) panel.hidden = true; }, 900);
+    updateProgress();
+  } else {
+    o.classList.add('wrong');
+    panel.classList.add('shake');
+    setTimeout(function () {
+      panel.classList.remove('shake');
+      o.classList.remove('wrong');
+    }, 700);
+    showFeedback(false, curFrag.data.why);
+  }
+});
+
+/* --- шаги доказательства --- */
+document.addEventListener('click', function (e) {
+  const o = e.target.closest ? e.target.closest('.proof-opt') : null;
+  if (!o) return;
+  const i = parseInt(o.dataset.i, 10);
+  const opt = proofOpts[i];
+  const box = document.getElementById('proofBox');
+  if (!opt || !box) return;
+
+  if (opt.ok) {
+    o.classList.add('correct');
+    const slots = box.querySelectorAll('.slot');
+    if (slots[proofIdx]) markUnit(slots[proofIdx]);
+    record('proof', 'Шаг ' + (proofIdx + 1) + ' доказательства теоремы о проекции', opt.text, opt.text, true);
+    proofIdx++;
+    showFeedback(true, opt.why);
+    setTimeout(function () {
+      renderProof();
+      updateProgress();
+    }, 250);
+  } else {
+    o.classList.add('wrong');
+    box.classList.add('shake');
+    setTimeout(function () {
+      box.classList.remove('shake');
+      o.classList.remove('wrong');
+    }, 900);
+    showFeedback(false, opt.why);
+  }
+});
+
+/* --- пропуски: перетаскивание и клики --- */
+document.addEventListener('pointerdown', function (e) {
+  if (STATE.tab !== 'gaps') return;
+  const card = e.target.closest ? e.target.closest('.wordcard') : null;
+  if (!card || card.dataset.locked === '1' || card.style.pointerEvents === 'none') return;
+  const r = card.getBoundingClientRect();
+  gDrag = {
+    card: card,
+    sx: e.clientX, sy: e.clientY,
+    ox: e.clientX - r.left, oy: e.clientY - r.top,
+    moved: false, ghost: null
+  };
+  try { card.setPointerCapture(e.pointerId); } catch (err) {}
+  e.preventDefault();
+});
+
+document.addEventListener('pointermove', function (e) {
+  if (!gDrag) return;
+  const dx = e.clientX - gDrag.sx, dy = e.clientY - gDrag.sy;
+  if (!gDrag.moved && Math.hypot(dx, dy) > 7) {
+    gDrag.moved = true;
+    const g = gDrag.card.cloneNode(true);
+    g.classList.add('ghost');
+    g.style.width = gDrag.card.offsetWidth + 'px';
+    document.body.appendChild(g);
+    gDrag.ghost = g;
+    gDrag.card.classList.add('dragging');
+  }
+  if (gDrag.moved && gDrag.ghost) {
+    gDrag.ghost.style.left = (e.clientX - gDrag.ox) + 'px';
+    gDrag.ghost.style.top = (e.clientY - gDrag.oy) + 'px';
+  }
+});
+
+document.addEventListener('pointerup', function (e) {
+  if (!gDrag) return;
+  const card = gDrag.card;
+  const moved = gDrag.moved;
+  if (gDrag.ghost) gDrag.ghost.remove();
+  card.classList.remove('dragging');
+  gDrag = null;
+
+  if (!moved) {
+    if (card.closest('.gap')) {
+      returnToBank(card);
+    } else {
+      const g = firstEmptyGap();
+      if (g) placeInGap(card, g);
+      else showFeedback(false, 'Все пропуски заняты. Нажмите на слово в пропуске, чтобы вернуть его в банк.');
+    }
+    return;
+  }
+
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const gap = el && el.closest ? el.closest('.gap') : null;
+  const bank = el && el.closest ? el.closest('#gapBank') : null;
+  if (gap) placeInGap(card, gap);
+  else if (bank) returnToBank(card);
+  else returnToBank(card);
+});
+
+document.addEventListener('pointercancel', function () {
+  if (gDrag && gDrag.ghost) gDrag.ghost.remove();
+  if (gDrag) gDrag.card.classList.remove('dragging');
+  gDrag = null;
+});
+
+/* --- кнопки пропусков --- */
+document.addEventListener('click', function (e) {
+  if (e.target.id === 'gapCheck') checkGaps();
+  if (e.target.id === 'gapReset') resetGaps();
+});
+
+/* --- развёрнутый ответ --- */
+function updateLongScore() {
+  const score = document.getElementById('longScore');
+  if (!score) return;
+  score.textContent = 'Баллы: ' + Math.max(0, 10 - 2 * STATE.hintsUsed);
+  const btn = document.getElementById('hintBtn');
+  if (btn && STATE.hintsUsed >= HINTS.length) {
+    btn.disabled = true;
+    btn.textContent = 'Подсказки закончились';
+    btn.style.opacity = '.5';
+  }
+}
+
+document.addEventListener('click', function (e) {
+  if (e.target.id === 'hintBtn') {
+    if (STATE.hintsUsed >= HINTS.length) return;
+    const text = HINTS[STATE.hintsUsed];
+    STATE.hintsUsed++;
+    const list = document.getElementById('hintList');
+    if (!list) return;
+    const div = document.createElement('div');
+    div.className = 'hint';
+    div.innerHTML = '<b>Подсказка ' + STATE.hintsUsed + '.</b> ' + text;
+    list.appendChild(div);
+    renderMathEl(div);
+    updateLongScore();
+    div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  if (e.target.id === 'longSave') {
+    const ta = document.getElementById('longText');
+    const txt = ta ? ta.value.trim() : '';
+    if (txt.length < 40) {
+      showFeedback(false, 'Слишком коротко. Напишите хотя бы несколько предложений.');
+      return;
+    }
+    STATE.long = {
+      text: txt,
+      hints: STATE.hintsUsed,
+      score: Math.max(0, 10 - 2 * STATE.hintsUsed)
+    };
+    markUnit(document.getElementById('longCard'));
+    updateProgress();
+    showFeedback(true, 'Ответ сохранён и попадёт в файл для проверки.');
+  }
+});
+
+/* --- нижняя панель --- */
+document.getElementById('fbClose').addEventListener('click', function () {
+  document.getElementById('feedback').classList.remove('show');
+});
+document.getElementById('celebrateOk').addEventListener('click', function () {
+  document.getElementById('celebrate').hidden = true;
+});
+
+/* --- переключатель терминов --- */
+document.getElementById('glossBtn').addEventListener('click', function () {
+  STATE.gloss = !STATE.gloss;
+  document.body.classList.toggle('nogloss', !STATE.gloss);
+  this.classList.toggle('on', STATE.gloss);
+  this.textContent = 'Термины: ' + (STATE.gloss ? 'вкл' : 'выкл');
+  if (!STATE.gloss) hideTerm();
+});
+
+/* =========================================================================
+   18. ЭКСПОРТ
+   ========================================================================= */
+function exportTxt() {
+  if (!STATE.answers.length && !STATE.long) {
+    showFeedback(false, 'Пока нечего выгружать. Ответьте хотя бы на одну карточку.');
+    return;
+  }
+
+  const L = [];
+  const line = function (s) { L.push(s); };
+
+  line('ПРОМПТ ДЛЯ LLM-ЭКЗАМЕНАТОРА');
+  line('');
+  line('Ты проверяешь ответы студента по главе «Гильбертовы пространства» (Колмогоров, Фомин, гл. II).');
+  line('Ниже вопросы, эталонные ответы и то, что выбрал или написал студент.');
+  line('');
+  line('Сделай так:');
+  line('1. По каждому пункту поставь «верно» или «неверно» и объясни в одном предложении, чего не хватает или что перепутано.');
+  line('2. Развёрнутый ответ оцени по шкале 0-10 по трём критериям: корректность примера, объяснение роли полноты, ясность изложения.');
+  line('3. Назови две темы для повторения и дай по одному короткому упражнению на каждую.');
+  line('4. Не переписывай условия целиком, ссылайся на номер пункта.');
+  line('Пиши по-русски, без вступлений и без похвалы.');
+  line('');
+  line('='.repeat(64));
+  line('');
+
+  let n = 0;
+  let lastSec = null;
+  STATE.answers.forEach(function (a) {
+    if (a.sec !== lastSec) {
+      lastSec = a.sec;
+      line('');
+      line('--- РАЗДЕЛ: ' + secName(a.sec) + ' ---');
+      line('');
+    }
+    n++;
+    line('[' + n + '] Вопрос: ' + a.prompt);
+    line('    Ответ студента: ' + a.answer);
+    line('    Эталон: ' + a.correct);
+    line('    Вердикт: ' + (a.ok ? 'верно' : 'неверно'));
+    line('');
+  });
+
+  if (STATE.long) {
+    line('');
+    line('='.repeat(64));
+    line('РАЗВЁРНУТЫЙ ОТВЕТ (оцени по трём критериям, 0-10)');
+    line('');
+    line('Вопрос: Почему в определении гильбертова пространства нужна полнота? Приведите пример');
+    line('пространства с внутренним произведением, где лемма о ближайшем элементе неверна.');
+    line('');
+    line('Ответ студента:');
+    line(STATE.long.text);
+    line('');
+    line('Открыто подсказок: ' + STATE.long.hints + ' из ' + HINTS.length +
+      '. Автоматический балл с учётом штрафа: ' + STATE.long.score + ' из 10.');
+    line('Если студент воспользовался последней подсказкой, ответ мог быть пересказом. Учти это в оценке.');
+    line('');
+    line('Эталонный разбор:');
+    line(HINTS[HINTS.length - 1].replace(/^Полный ответ:\s*/, ''));
+  }
+
+  line('');
+  line('='.repeat(64));
+  line('Всего пунктов: ' + n + '. Дата выгрузки: ' + new Date().toLocaleString('ru-RU') + '.');
+
+  const blob = new Blob([L.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gilbert-otvety.txt';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
+}
+
+document.getElementById('exportBtn').addEventListener('click', exportTxt);
+
+/* =========================================================================
+   19. ИНИЦИАЛИЗАЦИЯ
+   ========================================================================= */
+function init() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = SECTIONS.map(function (s) {
+    return '<button class="tab' + (s.id === STATE.tab ? ' active' : '') + '" data-tab="' + s.id + '">' +
+      s.emoji + ' ' + s.name + '</button>';
+  }).join('');
+
+  tabs.addEventListener('click', function (e) {
+    const b = e.target.closest('.tab');
+    if (b) showTab(b.dataset.tab);
+  });
+
+  const builders = {
+    start: buildStart,
+    words: buildWords,
+    theory: buildTheory,
+    flaw: buildFlaw,
+    gaps: buildGaps,
+    geo: buildGeo,
+    proof: buildProof
+  };
+
+  const app = document.getElementById('app');
+  app.innerHTML = SECTIONS.map(function (s) {
+    return '<section class="section" id="sec-' + s.id + '"' + (s.id === STATE.tab ? '' : ' hidden') + '>' +
+      builders[s.id]() + '</section>';
+  }).join('');
+
+  SECTIONS.forEach(function (s) {
+    const el = document.getElementById('sec-' + s.id);
+    if (el) enhance(el);
+  });
+
+  /* карточка геометрии тоже считается юнитом прогресса */
+  const gsvg = document.getElementById('geoSvg');
+  if (gsvg) {
+    const c = gsvg.closest('.geocard');
+    if (c) c.dataset.unit = '1';
+  }
+
+  renderProof();
+  initGeo();
+  updateLongScore();
+  updateProgress();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

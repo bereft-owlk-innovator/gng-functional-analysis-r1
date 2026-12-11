@@ -1,1671 +1,941 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Банаховы пространства — тренажёр</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<title>Глава III. Банаховы пространства: тренажёр</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
-:root{
-  --green:#58a700; --green-d:#3f7a00; --green-l:#d7ffb8; --red:#ea2b2b; --red-l:#ffdfe0;
-  --blue:#1cb0f6; --blue-l:#ddf4ff; --ink:#2b2b2b; --mut:#6f8494; --line:#e4ecf2; --bg:#f4f8fb;
-  --orange:#f0a02a; --violet:#9b6fd6; --teal:#14b8a6;
-}
+:root{--g:#58cc02;--gd:#58a700;--gl:#d7ffb8;--r:#ea2b2b;--rl:#ffdfe0;--b:#1cb0f6;--bl:#ddf4ff;--line:#e5e5e5;--txt:#3c3c3c;--mut:#777;--pur:#a560e8}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0;padding:0}
-body{
-  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.5;
-  -webkit-font-smoothing:antialiased; padding-bottom:130px;
-}
-.app{max-width:800px;margin:0 auto;padding:14px 14px 30px}
-header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 10px}
-.brand h1{font-size:20px;margin:0;font-weight:900;letter-spacing:.2px}
-.brand p{margin:2px 0 0;font-size:13px;color:var(--mut)}
-.grow{flex:1}
-.icon-btn{
-  border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 13px;
-  font:inherit;font-weight:800;font-size:13px;color:#4a5f70;cursor:pointer;
-  border-bottom-width:4px;white-space:nowrap;
-}
-.icon-btn:active{transform:translateY(2px);border-bottom-width:2px}
-.bar-wrap{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
-.bar{flex:1;height:16px;background:#e3e9ee;border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;width:0%;background:var(--green);border-radius:99px;transition:width .4s ease;position:relative}
-.bar>i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;background:rgba(255,255,255,.45);border-radius:99px}
-.bar-num{font-size:12px;color:var(--mut);font-weight:800;min-width:46px;text-align:right}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
-  font:inherit;font-weight:800;font-size:13.5px;color:#7a8fa0;white-space:nowrap;cursor:pointer;
-  border-bottom-width:4px;transition:background .15s,border-color .15s,color .15s;
-}
-.tab.active{border-color:var(--blue);color:#0d86c4;background:var(--blue-l)}
-.tab.ok{color:var(--green);border-color:var(--green-l);background:#f3ffe8}
-.tab.ok::after{content:" ✓";font-weight:900}
-.panel{display:none}
-.panel.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.card{
-  background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;
-  margin:0 0 14px;box-shadow:0 2px 0 #eef3f7;
-}
-.card.mini{padding:14px 16px}
-.card h2{font-size:16.5px;margin:0 0 10px;font-weight:900;line-height:1.3}
-.sub{font-size:14px;color:var(--mut);line-height:1.5;margin:0 0 12px}
-.q-tag{font-size:10.5px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:#92a7b6;margin-bottom:6px}
-.q-text{font-size:15.5px;line-height:1.55;font-weight:600;margin-bottom:14px}
-.q-text p{margin:0 0 8px}
-.opts{display:block}
-.opt{
-  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;
-  border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 14px;
-  margin:0 0 10px;font:inherit;font-size:14.8px;line-height:1.45;cursor:pointer;color:inherit;
-  transition:background .12s,border-color .12s;
-}
-.opt:hover{border-color:#cfe0ea}
-.opt:active{transform:translateY(1px)}
-.opt .opt-key{font-weight:900;color:#a8bccb;flex:0 0 auto}
-.opt .opt-t{flex:1}
-.opt.correct{border-color:var(--green);background:var(--green-l)}
-.opt.correct .opt-key{color:var(--green)}
-.opt.wrong{border-color:var(--red);background:var(--red-l)}
-.opt.wrong .opt-key{color:var(--red)}
+body{margin:0;font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--txt);background:#f7f7f7;line-height:1.5}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid var(--line);padding:10px 16px 12px}
+.top{display:flex;align-items:center;gap:12px;max-width:920px;margin:0 auto;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;flex:1;min-width:200px}
+.gbar{height:14px;background:var(--line);border-radius:10px;overflow:hidden;width:200px}
+.gbar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s;border-radius:10px}
+.xp{font-weight:800;color:#ff9600;white-space:nowrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;max-width:920px;margin:10px auto 0}
+.pill,.spill{font:inherit;font-weight:800;border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;color:var(--mut)}
+.pill.on,.spill.on{background:var(--bl);border-color:var(--b);color:var(--b)}
+.spill{font-size:14px;padding:5px 13px}
+.sub{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+main{max-width:920px;margin:0 auto;padding:16px 16px 60px}
+section{display:none}section.on{display:block}
+.intro{color:var(--mut);margin:4px 2px 14px}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lbar{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--g);border-radius:10px;transition:width .4s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.cnt{font-weight:800;color:var(--mut);min-width:54px;text-align:right}
+.glossbtn{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;padding:5px 10px;cursor:pointer;color:var(--b)}
+.gpanel{background:#fff;border:2px solid var(--b);border-radius:16px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.gpanel .ge{margin:6px 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.gpanel .ge:last-child{border:none}
+.card{background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:22px;min-height:240px}
+.kind{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#fff;background:var(--pur);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+.prompt{font-size:18px;font-weight:700;margin:4px 0 12px}
+.ctx{background:#fafafa;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 12px;font-size:15px}
+.ctx mark{background:#fff3b0;padding:1px 3px;border-radius:5px}
+.claim{font-weight:700;margin-bottom:6px}
+.plist{margin:0;padding-left:22px}.plist li{margin:4px 0}
+.plist li.hl{background:#fff3b0;border-radius:8px;padding:2px 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--txt);background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:11px 14px;margin:8px 0;cursor:pointer;transition:background .15s}
+.opt:hover{background:#f7f7f7}
+.opt.sel{border-color:var(--b);background:var(--bl)}
+.opt.ok{border-color:var(--gd);background:var(--gl)}
+.opt.bad{border-color:var(--r);background:var(--rl)}
 .opt:disabled{cursor:default}
-.explain{
-  margin-top:8px;padding:12px 14px;border-radius:14px;background:#f2f8fc;
-  border-left:4px solid var(--blue);font-size:14.3px;line-height:1.5;color:#3f5364;
-}
-.proof-box{
-  background:#f8fbfd;border:2px solid #e8f1f7;border-left:5px solid #cfe0ea;
-  padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.65;margin:0 0 10px;
-}
-.proof-box p{margin:0 0 9px}
-.frag{background:#fff6cc;border-bottom:2px solid #f2c94c;border-radius:6px;padding:1px 3px;cursor:pointer;transition:background .15s}
-.frag:hover{background:#ffef9e}
-.frag.solved{background:var(--green-l);border-bottom-color:var(--green);cursor:default}
-.frag-static{background:#fff6cc;border-bottom:2px solid #f2c94c;border-radius:6px;padding:1px 3px}
-.term{border-bottom:1.6px dotted #7fa8bd;cursor:help}
-.tip{
-  position:fixed;z-index:200;max-width:310px;background:#243642;color:#fff;
-  padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;
-  box-shadow:0 10px 30px rgba(20,40,60,.28);display:none;pointer-events:none;
-}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.btn{
-  border:none;border-radius:14px;padding:13px 18px;font:inherit;font-weight:900;font-size:13px;
-  text-transform:uppercase;letter-spacing:.6px;cursor:pointer;transition:transform .06s;
-}
-.btn:active{transform:translateY(3px)}
-.btn:disabled{opacity:.45;cursor:default;box-shadow:none!important}
-.btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
-.btn-ghost{background:#eef4f9;color:#4a5f70;box-shadow:0 4px 0 #d3e0ea}
-.btn.small{padding:10px 14px;font-size:12px}
-.feedback{
-  position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
-  display:flex;border-top:2px solid transparent;transform:translateY(115%);transition:transform .28s ease;
-  box-shadow:0 -8px 24px rgba(20,40,60,.08);
-}
-.feedback.show{transform:translateY(0)}
-.feedback.ok{background:var(--green-l);border-color:var(--green);color:#2f6b00}
-.feedback.bad{background:var(--red-l);border-color:var(--red);color:#a51c1c}
-.fb-in{max-width:800px;margin:0 auto;display:flex;gap:12px;align-items:center;width:100%}
-.fb-ico{font-size:24px;font-weight:900;line-height:1}
-.fb-msg{flex:1;font-weight:700;font-size:14.5px;line-height:1.35}
-.fb-btn{
-  border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:900;font-size:12.5px;
-  text-transform:uppercase;letter-spacing:.6px;color:#fff;background:var(--green);
-  box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;flex:0 0 auto;
-}
-.feedback.bad .fb-btn{background:var(--red)}
-.overlay{
-  position:fixed;inset:0;background:rgba(255,255,255,.96);z-index:90;
-  display:none;place-items:center;text-align:center;padding:24px;
-}
-.overlay.show{display:grid}
-.cele{max-width:420px}
-.cele .emoji{font-size:72px;animation:bounce 1s infinite alternate}
-@keyframes bounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-14px) rotate(6deg)}}
-.cele h2{font-size:26px;margin:14px 0 8px;font-weight:900}
-.cele p{color:var(--mut);margin:0 0 20px;font-size:15px}
-.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.col{display:flex;flex-direction:column;gap:8px}
-.opt.m{margin:0;font-size:13.8px;padding:10px 12px;min-height:48px;align-items:center}
-.opt.m.sel{border-color:var(--blue);background:var(--blue-l)}
-.opt.m.matched{border-color:var(--green);background:var(--green-l);color:#3c6b00;cursor:default}
-.opt.m.badmatch{border-color:var(--red);background:var(--red-l)}
-.gaptext{font-size:15.5px;line-height:2.5;margin:0 0 14px}
-.gap{
-  display:inline-block;min-width:92px;min-height:32px;border-bottom:3px dashed #b9c9d6;
-  border-radius:8px;margin:0 3px;vertical-align:middle;text-align:center;padding:2px 8px;
-  font-weight:700;transition:background .15s,border-color .15s;
-}
-.gap.filled{border-bottom-color:transparent;background:#eef4f9}
-.gap.over{background:var(--blue-l);border-bottom-color:var(--blue)}
-.gap.sel{background:var(--blue-l);outline:2px solid var(--blue)}
-.gap.ok{background:var(--green-l);border-bottom-color:transparent;color:#2f6b00}
-.gap.bad{background:var(--red-l);border-bottom-color:transparent}
-.gap.need{background:#fff6cc}
-.bank{
-  display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:#f6fafd;
-  border:2px dashed #d5e2ec;min-height:60px;
-}
-.card2{
-  background:#fff;border:2px solid #cfe0ea;border-bottom-width:4px;border-radius:12px;
-  padding:7px 12px;font-weight:700;font-size:14px;cursor:grab;user-select:none;
-  touch-action:none;white-space:nowrap;
-}
-.card2.locked{opacity:.55;cursor:default;border-color:var(--green-l)}
-.card2.dragging{opacity:.35}
-.ghost{position:fixed;z-index:200;pointer-events:none;transform:rotate(-2deg) scale(1.05);
-  box-shadow:0 12px 24px rgba(20,40,60,.2);background:#fff;border:2px solid var(--blue);
-  border-bottom-width:4px;border-radius:12px;padding:7px 12px;font-weight:700;font-size:14px;}
-.stepline{
-  background:#f7fbfe;border-left:4px solid var(--green);padding:10px 12px;border-radius:10px;
-  margin:0 0 8px;font-size:15px;animation:pop .3s ease;
-}
-@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.stepbox{margin-bottom:10px}
-.stepbox.done{opacity:.5}
-.step-h{font-weight:900;font-size:14.5px;margin:0 0 10px;color:#40606f}
-.proof-done{background:var(--green-l);border:2px solid var(--green);border-radius:14px;padding:12px 14px;font-weight:800;color:#2f6b00;font-size:15px}
-.geo-wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.geo-left{flex:1 1 300px;min-width:280px}
-.geo-side{flex:1 1 240px;min-width:230px}
-#plot{width:100%;height:auto;display:block;background:#fdfefe;border-radius:16px;border:2px solid #eef4f8;touch-action:none}
-.legend{font-size:12.6px;line-height:1.7;color:#5b7285;margin:2px 0 12px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chip{background:#f2f8fc;border:2px solid #e4eef5;border-radius:11px;padding:5px 9px;font-size:12.5px;font-weight:700;color:#3f5c6e}
-.chip b{font-weight:900;color:#16323f}
-.slider-row{display:block;font-size:13px;font-weight:700;color:#4a5f70;margin:0 0 10px}
-.slider-row input{width:100%;margin-top:6px;accent-color:var(--green)}
-.check-row{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#4a5f70}
-.check-row input{accent-color:var(--blue);width:16px;height:16px}
-textarea{
-  width:100%;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;
-  font-size:15px;line-height:1.55;resize:vertical;background:#fbfdff;min-height:170px;
-}
-textarea:focus{outline:none;border-color:var(--blue)}
-details.hint{background:#f6fafd;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.5}
-details.hint summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#4a5f70}
-details.hint[open] summary{margin-bottom:8px}
-.score-chip{font-size:13px;font-weight:900;color:#4a5f70;background:#eef4f9;border-radius:10px;padding:7px 11px}
-.card.done{border-color:var(--green-l)}
-@media(max-width:520px){
-  .match{grid-template-columns:1fr}
-  .brand h1{font-size:17px}
-  .card{padding:15px;border-radius:18px}
-}
+.opt .num{flex:none;font-weight:800;color:var(--b);border:2px solid var(--line);border-radius:8px;min-width:28px;text-align:center}
+.rightans{margin-top:6px;color:var(--txt);font-weight:600}
+.mut{color:var(--mut);font-weight:500}
+.foot{position:sticky;bottom:8px;margin-top:14px;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);z-index:5}
+.foot.ok{background:var(--gl);border-color:#b8f28b}.foot.ok .fh{color:var(--gd)}
+.foot.bad{background:var(--rl);border-color:#ffc1c1}.foot.bad .fh{color:var(--r)}
+.foot.bad .btn{background:var(--r);box-shadow:0 4px 0 #b81d1d}
+.fmsg{flex:1;max-height:34vh;overflow:auto;font-size:15px}
+.fh{font-weight:900;font-size:18px}
+.btn{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border:none;border-radius:16px;padding:12px 24px;background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd);cursor:pointer;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
+.btn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #cfcfcf;cursor:default;transform:none}
+.btn.ghost{background:#fff;color:var(--b);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.small{padding:7px 14px;font-size:13px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.term{border-bottom:2px dotted var(--b);cursor:help}
+.q{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--bl);color:var(--b);font-weight:900;font-size:13px;cursor:help;margin-left:4px;border:2px solid var(--b)}
+#tip{position:fixed;z-index:200;max-width:340px;background:#fff;border:2px solid var(--b);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.15);display:none;font-size:14px;line-height:1.45}
+#tip .tt{font-weight:800;color:var(--b);margin-bottom:3px}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mgrid .opt{justify-content:center;text-align:center;min-height:58px;align-items:center}
+.mhint{min-height:20px;font-size:14px}
+/* fragments */
+.fragtext{font-size:16px;line-height:2;background:#fafafa;border-radius:14px;padding:12px 14px;border:2px solid var(--line)}
+.frag{cursor:pointer;border-radius:6px;padding:2px 3px;transition:background .15s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.frag:hover{background:var(--bl)}
+.frag.act{background:#fff3b0}
+.frag.fok{background:var(--gl)}.frag.fbad{background:var(--rl)}
+.fragpop{margin-top:12px;border:2px solid var(--b);border-radius:16px;padding:10px 12px;background:#fff}
+.fragstat{margin-top:8px;font-weight:700}
+/* gaps */
+.gaptext{font-size:16px;line-height:2.4}
+.gap{display:inline-block;min-width:110px;min-height:34px;border-bottom:3px solid var(--line);vertical-align:middle;margin:0 3px;border-radius:8px;text-align:center;padding:0 2px}
+.gap.over{background:var(--bl);border-color:var(--b)}
+.gap.ok{background:var(--gl);border-color:var(--gd)}.gap.bad{background:var(--rl);border-color:var(--r)}
+.corr{color:var(--gd);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-top:6px}
+.wcard{display:inline-block;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:4px 12px;cursor:grab;user-select:none;touch-action:none;font-weight:700;line-height:1.6}
+.wcard.dragging{opacity:.3}
+.wcard.ghost{position:fixed;pointer-events:none;z-index:300;box-shadow:0 8px 20px rgba(0,0,0,.2);border-color:var(--b)}
+.banklbl{margin-top:14px;font-size:13px;font-weight:800;text-transform:uppercase}
+/* build */
+.built{background:#f4fff0;border:2px solid var(--gl);border-radius:14px;padding:10px 14px 10px 34px;min-height:20px}
+.built:empty{display:none}
+.built li{margin:5px 0}
+.stepn{font-weight:800;margin-top:12px}
+/* ladder */
+textarea.ans{width:100%;min-height:150px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:14px;padding:12px;resize:vertical}
+textarea.ans:focus{outline:none;border-color:var(--b)}
+.preview{background:#fafafa;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:15px;min-height:10px;white-space:pre-wrap}
+.preview:empty{display:none}
+.score{font-weight:800;margin:6px 0 10px}
+.score b{color:#ff9600;font-size:20px}
+.hintbox{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.hintbox.open{border-color:#ffc800;background:#fffbe6}
+.hintbox.lock{color:#afafaf}
+.rubric{margin-top:14px;border:2px solid var(--gl);border-radius:14px;padding:10px 14px;background:#f4fff0}
+.rubric label{display:block;margin:6px 0}
+/* celebrate */
+.celebr{text-align:center;padding:20px 0;position:relative;overflow:hidden}
+.celebr .big{font-size:84px;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.celebr .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.conf{position:absolute;top:-30px;font-size:26px;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(420px) rotate(360deg);opacity:0}}
+/* geometry */
+.panels{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.panels figure{margin:0;flex:1;min-width:260px;max-width:400px}
+.panels figcaption{font-weight:800;text-align:center;margin-bottom:4px}
+.panels svg{width:100%;background:#fcfcfc;border:2px solid var(--line);border-radius:16px;touch-action:manipulation}
+.tpills{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.ctrls{display:grid;gap:10px;margin-top:12px}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fafafa;border-radius:14px;padding:8px 12px}
+.ctrl .lbl{font-weight:700;min-width:210px}
+.ctrl input[type=range]{flex:1;min-width:150px;accent-color:var(--b)}
+.ctrl.locked{opacity:.5}
+.ctrl .val{font-weight:800;color:var(--b);min-width:44px}
+.readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.readout span{background:#fafafa;border:2px solid var(--line);border-radius:12px;padding:4px 10px}
+.readout .good{border-color:var(--gd);background:var(--gl)}
+.readout .badv{border-color:var(--r);background:var(--rl)}
+details.explain{margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:8px 14px}
+details.explain summary{font-weight:800;cursor:pointer;color:var(--b)}
+details.explain li{margin:6px 0}
+.legend{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:4px}
+@media (max-width:600px){.prompt{font-size:16px}.card{padding:15px}.foot{flex-direction:column;align-items:stretch}.foot .btn{width:100%}.mgrid{gap:8px}.ctrl .lbl{min-width:0}}
 </style>
 </head>
 <body>
-
-<div class="app">
-  <header class="top">
-    <div class="brand">
-      <h1>Банаховы пространства</h1>
-      <p>глава III по Рудину · тренажёр</p>
-    </div>
-    <div class="grow"></div>
-    <button class="icon-btn" id="exportBtn">⬇ Экспорт</button>
-  </header>
-
-  <div class="bar-wrap">
-    <div class="bar"><i id="barfill"></i></div>
-    <span class="bar-num" id="barnum">0/0</span>
+<header>
+  <div class="top">
+    <h1>Глава III. Банаховы пространства</h1>
+    <div class="gbar" data-hint="Общий прогресс: доля пройденных заданий во всех блоках"><i id="gfill"></i></div>
+    <span class="xp" id="xp" data-hint="Опыт: 10 XP за задание, решённое с первой попытки, и баллы за развёрнутый ответ">0 XP</span>
+    <button class="btn small ghost" id="expBtn" type="button" data-hint="Скачать все ваши вопросы и ответы одним .txt файлом вместе с промптом для проверки в LLM">⬇ Экспорт .txt</button>
   </div>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="1">🔤 Разминка</button>
-    <button class="tab" data-tab="2">🔍 В тексте</button>
-    <button class="tab" data-tab="3">💡 Идеи</button>
-    <button class="tab" data-tab="4">🕵️ Найди ошибку</button>
-    <button class="tab" data-tab="5">🧩 Пропуски</button>
-    <button class="tab" data-tab="6">📐 Геометрия</button>
-    <button class="tab" data-tab="7">📜 Доказательство</button>
-    <button class="tab" data-tab="8">🪜 Лестница</button>
+  <nav class="pills">
+    <button class="pill on" data-sec="s1" type="button">1 · Разминка</button>
+    <button class="pill" data-sec="s2" type="button">2 · Знакомство</button>
+    <button class="pill" data-sec="s3" type="button">3 · Геометрия</button>
+    <button class="pill" data-sec="s4" type="button">4 · Ошибки и пропуски</button>
+    <button class="pill" data-sec="s5" type="button">5 · Доказательство</button>
   </nav>
+</header>
 
-  <main>
-    <!-- ============ 1. РАЗМИНКА ============ -->
-    <section class="panel active" id="p1" data-tab="1">
-      <div class="card">
-        <p style="margin:0;font-size:15px">Сначала мелочи: обозначения, чтение формул, слова-ловушки. Доказывать здесь ничего не нужно.</p>
-      </div>
-      <div id="t1-host"></div>
-      <div id="t1-m1"></div>
-      <div id="t1-m2" hidden></div>
-    </section>
+<main>
+<section id="s1" class="on">
+  <p class="intro">Короткие карточки на символы, слова и шаги доказательств из главы. Термины с пунктирным подчёркиванием объясняются при наведении, на телефоне касанием. Кнопка «📖 Термины» собирает словарик текущей карточки.</p>
+  <div class="lesson" id="L1"></div>
+</section>
 
-    <!-- ============ 2. В ТЕКСТЕ ============ -->
-    <section class="panel" id="p2" data-tab="2">
-      <div class="card">
-        <h2>Нажми на фрагмент</h2>
-        <p class="sub">Доказательство теоремы III.4 (каноническое вложение). Нажмите на жёлтый фрагмент — снизу появятся варианты его смысла.</p>
-        <div class="proof-box" id="frag-proof">
-          <p>Поскольку <span class="frag" data-f="f1">$|\hat x(\lambda)|=|\lambda(x)|\le\|\lambda\|\,\|x\|$</span>, функционал $\hat x$ ограничен на $X^*$ и $\|\hat x\|\le\|x\|$.</p>
-          <p><span class="frag" data-f="f2">Из теорем III.5 и III.6</span> следует, что для данного $x$ найдётся $\lambda\in X^*$ с <span class="frag" data-f="f3">$\|\lambda\|=1$ и $\lambda(x)=\|x\|$</span>.</p>
-          <p>Тогда $\|\hat x\|=\sup_{\|\lambda\|\le1}|\hat x(\lambda)|\ge|\lambda(x)|=\|x\|$, и вместе с первой оценкой <span class="frag" data-f="f4">$\|\hat x\|=\|x\|$</span>.</p>
-        </div>
-        <div id="frag-panel"></div>
-      </div>
-      <div id="t2-host"></div>
-    </section>
+<section id="s2">
+  <p class="intro">Вопросы по содержанию главы: примеры пространств, двойственность, следствия теоремы Бэра. После ответа внизу появляется разбор.</p>
+  <div class="lesson" id="L2"></div>
+</section>
 
-    <!-- ============ 3. ИДЕИ ============ -->
-    <section class="panel" id="p3" data-tab="3">
-      <div class="card">
-        <p style="margin:0;font-size:15px">Шесть вопросов о том, зачем в главе устроено именно так. Проверка понимания, а не памяти.</p>
-      </div>
-      <div id="t3-host"></div>
-    </section>
-
-    <!-- ============ 4. НАЙДИ ОШИБКУ ============ -->
-    <section class="panel" id="p4" data-tab="4">
-      <div class="card">
-        <h2>Где ошибка?</h2>
-        <p class="sub">Ниже — доказательство ложного утверждения. Разберите его в три шага: где, в чём, как исправить.</p>
-        <div class="proof-box" id="flaw-lines">
-          <p><b>Утверждение (ложное).</b> Если $X$ сепарабельно, то $X^*$ сепарабельно.</p>
-          <p>(1) Пусть $D=\{d_1,d_2,\dots\}$ — счётное плотное множество в единичном шаре $X$.</p>
-          <p>(2) Каждый $\lambda\in X^*$ непрерывен, поэтому однозначно определяется своими значениями на $D$.</p>
-          <p>(3) Сопоставим $\lambda$ последовательность $(\lambda(d_1),\lambda(d_2),\dots)$. Это инъекция $X^*$ в $\mathbb C^{\mathbb N}$.</p>
-          <p>(4) $\mathbb C^{\mathbb N}$ сепарабельно, а подпространство сепарабельного пространства сепарабельно; значит, $X^*$ сепарабельно. $\blacksquare$</p>
-        </div>
-      </div>
-      <div id="flaw-stages"></div>
-    </section>
-
-    <!-- ============ 5. ПРОПУСКИ ============ -->
-    <section class="panel" id="p5" data-tab="5">
-      <div class="card" data-item="gf" data-tab="5">
-        <h2>Заполните пропуски</h2>
-        <p class="sub">Перетащите карточку в пропуск или просто нажмите на неё — она встанет в первый свободный пропуск. Нажмите на карточку внутри пропуска, чтобы вернуть её в банк. Две карточки лишние.</p>
-        <p class="gaptext" id="gap-text"></p>
-        <div class="bank" id="gap-bank"></div>
-        <div class="row">
-          <button class="btn btn-primary" id="gap-check">Проверить</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 6. ГЕОМЕТРИЯ ============ -->
-    <section class="panel" id="p6" data-tab="6">
-      <div class="card">
-        <h2>Единичный шар — это и есть норма</h2>
-        <p class="sub">Норма задаётся формой своего единичного шара: точка лежит на границе ровно тогда, когда её норма равна единице. Тяните точку по полю и смотрите на числа справа.</p>
-        <div class="geo-wrap">
-          <div class="geo-left">
-            <svg id="plot" viewBox="0 0 420 420" aria-label="Единичные шары норм"></svg>
-          </div>
-          <div class="geo-side">
-            <div class="legend">
-              <div><i style="background:#f0a02a"></i>ромб — единичный шар $\ell_1$: $\|x\|_1=1$</div>
-              <div><i style="background:#9b6fd6"></i>окружность — $\ell_2$: $\|x\|_2=1$</div>
-              <div><i style="background:#14b8a6"></i>квадрат — $\ell_\infty$: $\|x\|_\infty=1$</div>
-              <div><i style="background:#58a700"></i>зелёная кривая — $\ell_p$ при текущем $p$</div>
-              <div><i style="background:#ea2b2b"></i>красная точка — ваш $P$, её можно тянуть</div>
-            </div>
-            <div class="chips">
-              <div class="chip">‖P‖₁ <b id="v1">–</b></div>
-              <div class="chip">‖P‖₂ <b id="v2">–</b></div>
-              <div class="chip">‖P‖∞ <b id="v3">–</b></div>
-              <div class="chip">‖P‖<sub id="vpsub">p</sub> <b id="v4">–</b></div>
-            </div>
-            <label class="slider-row">
-              <span class="term" data-t="lp">p</span> = <b id="pval">2.0</b>
-              <input id="pslider" type="range" min="1" max="10" step="0.1" value="2">
-            </label>
-            <label class="slider-row">
-              масштаб
-              <input id="zoom" type="range" min="0.7" max="2" step="0.05" value="1">
-            </label>
-            <label class="check-row"><input type="checkbox" id="showall" checked> показать ℓ₁, ℓ₂, ℓ∞</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="card geo-task" data-item="g1" data-tab="6">
-        <h2>Задание 1</h2>
-        <p class="sub">Поставьте точку так, чтобы $\|P\|_1=\|P\|_2=\|P\|_\infty=1$. Все три шара должны проходить через неё одновременно.</p>
-        <div class="row"><button class="btn btn-primary small" data-check="1">Проверить</button><span class="msg sub" style="margin:0"></span></div>
-      </div>
-
-      <div class="card geo-task" data-item="g2" data-tab="6">
-        <h2>Задание 2</h2>
-        <p class="sub">Поставьте точку так, чтобы $\|P\|_\infty=1$, но $\|P\|_1=2$.</p>
-        <div class="row"><button class="btn btn-primary small" data-check="2">Проверить</button><span class="msg sub" style="margin:0"></span></div>
-      </div>
-
-      <div id="t6-host"></div>
-    </section>
-
-    <!-- ============ 7. ДОКАЗАТЕЛЬСТВО ============ -->
-    <section class="panel" id="p7" data-tab="7">
-      <div class="card">
-        <h2>Соберите доказательство</h2>
-        <p class="sub"><span class="term" data-t="ubp">Принцип равномерной ограниченности</span> (теорема III.9). На каждом шаге выберите верное продолжение. Неверные варианты объяснят, где ловушка.</p>
-        <div class="proof-box">
-          <p><b>Теорема.</b> Пусть $X$ — <span class="term" data-t="banach">банахово пространство</span>, $\mathcal F$ — семейство ограниченных линейных операторов из $X$ в нормированное пространство $Y$. Если для каждого $x\in X$ множество $\{\|Tx\|_Y:T\in\mathcal F\}$ ограничено, то $\{\|T\|:T\in\mathcal F\}$ ограничено.</p>
-        </div>
-        <div id="proof-lines"></div>
-        <div id="proof-wrap"></div>
-      </div>
-    </section>
-
-    <!-- ============ 8. ЛЕСТНИЦА ============ -->
-    <section class="panel" id="p8" data-tab="8">
-      <div class="card" data-item="la1" data-tab="8">
-        <h2>Развёрнутый ответ</h2>
-        <div class="q-text">
-          <p>В § III.2 сказано, что $L^q$ — сопряжённое к $L^p$, и рядом: $L^p=(L^q)^*=((L^p)^*)^*$.</p>
-          <p>Объясните, почему это не противоречие. Что в этом примере означает <span class="term" data-t="refl">рефлексивность</span>? И почему при $p=1$ цепочка рвётся?</p>
-        </div>
-        <p class="sub">Пять-восемь предложений своими словами. Подсказки открываются по одной и стоят по 2 балла каждая.</p>
-        <textarea id="essay" placeholder="Пишите своими словами, формулы можно набирать как $...$"></textarea>
-        <div class="row">
-          <button class="btn btn-ghost small" id="hintBtn">Подсказка · −2</button>
-          <span class="score-chip" id="scoreLeft">10 из 10</span>
-        </div>
-        <div id="hints"></div>
-        <div class="row">
-          <button class="btn btn-primary" id="saveEssay">Записать ответ</button>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div class="feedback" id="feedback">
-  <div class="fb-in">
-    <span class="fb-ico" id="fb-ico">✓</span>
-    <div class="fb-msg" id="fb-msg"></div>
-    <button class="fb-btn" id="fb-btn">Продолжить</button>
-  </div>
-</div>
-
-<div class="overlay" id="celebrate">
-  <div class="cele">
-    <div class="emoji">🎉</div>
-    <h2>Всё пройдено</h2>
-    <p>Двадцать девять пунктов, от карточки символа до развёрнутого ответа. Заберите ответы в txt и отдайте на проверку.</p>
-    <div class="row" style="justify-content:center">
-      <button class="btn btn-primary" id="celeExport">Экспорт ответов</button>
-      <button class="btn btn-ghost" id="celeAgain">Заново</button>
+<section id="s3">
+  <p class="intro">Одна идея из § III.3. Для каждой точки $\hat x$ единичной сферы есть функционал $\lambda$ нормы 1 с $\lambda(\hat x)=1$ (следствие 2 теоремы Хана-Банаха). На плоскости это прямая $\lambda=1$, которая касается единичного шара в $\hat x$ и внутрь не заходит. На этом факте держится равенство $\|\hat x\|_{X^{**}}=\|x\|$ в теореме III.4.</p>
+  <div class="card" id="geoCard">
+    <div class="kind">Геометрическая интуиция · опорная прямая</div>
+    <div class="tpills" id="geoTabs"></div>
+    <div class="prompt" id="geoTask"></div>
+    <div class="panels">
+      <figure>
+        <figcaption>Пространство $X=(\mathbb{R}^2,\|\cdot\|_p)$ <span class="q" data-hint="Левая картинка: само пространство. Синяя фигура задаёт норму, прямая показывает уровень функционала $\lambda=1$.">?</span></figcaption>
+        <svg id="svgX" viewBox="0 0 300 300"></svg>
+      </figure>
+      <figure>
+        <figcaption>Сопряжённое $X^*=(\mathbb{R}^2,\|\cdot\|_q)$ <span class="q" data-hint="Правая картинка: функционалы. Функционал $\lambda(z)=\lambda_1z_1+\lambda_2z_2$ изображён точкой $(\lambda_1,\lambda_2)$. Сопряжённая норма есть норма $\ell_q$ с $1/p+1/q=1$.">?</span></figcaption>
+        <svg id="svgD" viewBox="0 0 300 300"></svg>
+      </figure>
     </div>
+    <div class="ctrls">
+      <div class="ctrl" id="ctrlP"><span class="lbl">Норма $\ell_p$: $p$ = <span class="val" id="pv"></span> <span class="q" data-hint="Меняет форму единичного шара слева: $p=1$ даёт ромб, $p=2$ круг, $p=\infty$ квадрат. Справа одновременно меняется двойственный шар $\ell_q$.">?</span></span><input type="range" id="pS" min="0" max="6" step="1"></div>
+      <div class="ctrl" id="ctrlTh"><span class="lbl">Точка $\hat x$ на сфере: <span class="val" id="thv"></span> <span class="q" data-hint="Двигает чёрную точку $\hat x$ по границе шара (угол луча из начала координат). Всегда $\|\hat x\|_p=1$.">?</span></span><input type="range" id="thS" min="0" max="359" step="1"></div>
+      <div class="ctrl"><span class="lbl">Направление $\lambda$: <span class="val" id="phv"></span> <span class="q" data-hint="Поворачивает фиолетовую стрелку, то есть направление, в котором $\lambda$ растёт. Длина $\lambda$ подбирается автоматически так, чтобы $\lambda(\hat x)=1$, поэтому прямая $\lambda=1$ всегда проходит через $\hat x$.">?</span></span>
+        <button class="btn ghost small" id="phM" type="button" data-hint="Повернуть на 1° по часовой стрелке">◀</button>
+        <input type="range" id="phS" min="-180" max="180" step="1">
+        <button class="btn ghost small" id="phP" type="button" data-hint="Повернуть на 1° против часовой стрелки">▶</button></div>
+    </div>
+    <div class="readout">
+      <span>$\|\hat x\|_p=1$</span><span>$\lambda(\hat x)=1$</span>
+      <span id="rdD" data-hint="Норма функционала: $\|\lambda\|_q=\sup_{\|z\|_p\le1}\lambda(z)$. Она не меньше $\lambda(\hat x)=1$ и равна 1 ровно тогда, когда прямая опорная."></span>
+      <span id="rdS"></span>
+    </div>
+    <div class="foot" id="geoFoot"><div class="fmsg" id="geoMsg"></div><button class="btn" id="geoCheck" type="button">Проверить</button></div>
+    <details class="explain">
+      <summary>Что означают фигуры и цвета</summary>
+      <ul>
+        <li><span class="legend" style="background:#ddf4ff;border:2px solid #1cb0f6"></span>Синяя фигура слева: единичный шар $\{z:\|z\|_p\le1\}$. Норма полностью определяется его формой.</li>
+        <li>Чёрная точка $\hat x$ лежит на границе шара, $\|\hat x\|_p=1$.</li>
+        <li><span class="legend" style="background:#58a700"></span>/<span class="legend" style="background:#ea2b2b"></span>Прямая состоит из точек, где $\lambda(z)=1$. Она зелёная, если шар целиком лежит по одну её сторону (опорная прямая), и красная, если она шар режет.</li>
+        <li><span class="legend" style="background:#ea2b2b;opacity:.5"></span>Красная заливка: точки шара, где $\lambda(z)>1$. Раз такие точки есть, $\|\lambda\|>1$.</li>
+        <li><span class="legend" style="background:#a560e8"></span>Фиолетовая стрелка указывает, куда растёт $\lambda$; она перпендикулярна прямой.</li>
+        <li>Справа фиолетовый контур: единичный шар сопряжённой нормы $\ell_q$. Точка $\lambda$ лежит на нём, когда $\|\lambda\|_q=1$.</li>
+        <li>Серая пунктирная прямая справа: все функционалы $\mu$ с $\mu(\hat x)=1$. Ползунок направления двигает $\lambda$ вдоль неё. Нормирующие функционалы находятся там, где эта прямая касается шара $\ell_q$.</li>
+        <li>Если касание происходит по отрезку (ромб слева в вершине, квадрат справа по стороне), нормирующих функционалов бесконечно много. Теорема Хана-Банаха гарантирует существование такого функционала, а единственность нет.</li>
+      </ul>
+    </details>
   </div>
-</div>
+</section>
 
-<div class="tip" id="tip"></div>
+<section id="s4">
+  <p class="intro">Сначала три ложных доказательства, у каждого три этапа: где ошибка, в чём она, как исправить. Потом пропуски: перетащите карточки из банка слов в пропуски (мышью или пальцем). Если нажать на карточку, она встанет в первый свободный пропуск. Карточка, брошенная на занятый пропуск, меняется с ним местами, а нажатие на поставленную карточку возвращает её в банк.</p>
+  <div class="sub"><button class="spill on" data-sub="Lf" type="button">Найди ошибку</button><button class="spill" data-sub="Lg" type="button">Пропуски</button></div>
+  <div class="lesson" id="Lf"></div>
+  <div class="lesson" id="Lg" hidden></div>
+</section>
+
+<section id="s5">
+  <p class="intro">Сборка: доказательство теоремы III.7 строится по одной строке, на каждом шаге из трёх вариантов; неверный выбор объясняется. Лестница: самостоятельное доказательство с подсказками, которые открываются строго по очереди и стоят баллов.</p>
+  <div class="sub"><button class="spill on" data-sub="Lb" type="button">Сборка доказательства</button><button class="spill" data-sub="Ll" type="button">Лестница подсказок</button></div>
+  <div class="lesson" id="Lb"></div>
+  <div class="lesson" id="Ll" hidden></div>
+</section>
+</main>
+<div id="tip"></div>
 
 <script>
-(function(){
-'use strict';
-
-/* ==================== ГЛОССАРИЙ ==================== */
-const GLOSSARY = {
-  norm: String.raw`Норма: функция $\|\cdot\|$ на векторном пространстве, для которой $\|x\|\ge0$, $\|x\|=0$ только при $x=0$, $\|\alpha x\|=|\alpha|\,\|x\|$ и $\|x+y\|\le\|x\|+\|y\|$.`,
-  banach: String.raw`Банахово пространство — полное нормированное линейное пространство. Полнота: каждая последовательность Коши имеет предел внутри пространства.`,
-  cauchy: String.raw`Последовательность Коши: для всякого $\varepsilon>0$ есть такой $N$, что $\|x_n-x_m\|<\varepsilon$ при $n,m>N$. Предел существует не всегда.`,
-  complete: String.raw`Полнота метрического пространства: всякая последовательность Коши сходится к точке этого же пространства.`,
-  supnorm: String.raw`Sup-норма: $\|f\|_\infty=\sup_x|f(x)|$ для ограниченных функций. Для измеримых берут существенную верхнюю грань.`,
-  aee: String.raw`«Почти всюду» по мере Лебега: всюду, кроме множества меры нуль. Значения на таком множестве не влияют ни на интеграл, ни на нормы $L^p$.`,
-  esssup: String.raw`Существенная верхняя грань: наименьшее $M$, для которого $|f(x)|\le M$ почти всюду. Обозначается $\|f\|_\infty$.`,
-  class: String.raw`В $L^p$ элементами считают не функции, а классы эквивалентности: две функции склеиваются, если совпадают почти всюду. Иначе $\|f\|_p=0$ не влекло бы $f=0$.`,
-  support: String.raw`Носитель функции — замыкание множества, где она не равна нулю. Компактный носитель: функция равна нулю вне некоторого отрезка.`,
-  completion: String.raw`Пополнение — минимальное полное пространство, содержащее данное. Его получают, добавляя пределы всех последовательностей Коши.`,
-  separable: String.raw`Пространство сепарабельно, если в нём есть счётное плотное множество.`,
-  opnorm: String.raw`Операторная норма: $\|A\|=\sup_{x\ne0}\|Ax\|/\|x\|$. Это наименьшая константа $C$ с $\|Ax\|\le C\|x\|$.`,
-  dual: String.raw`Сопряжённое пространство $X^*=\mathcal L(X,\mathbb C)$: все ограниченные линейные функционалы на $X$ с операторной нормой.`,
-  bidual: String.raw`Второе сопряжённое $X^{**}=(X^*)^*$ — пространство функционалов на пространстве функционалов.`,
-  refl: String.raw`Пространство рефлексивно, если каноническое вложение $J:X\to X^{**}$, $Jx=\hat x$, сюръективно. Тогда $X$ и $X^{**}$ отождествляются.`,
-  isom: String.raw`Изоморфизм — ограниченная биекция с ограниченным обратным.`,
-  isomt: String.raw`Изометрия — отображение, сохраняющее норму: $\|Jx\|=\|x\|$.`,
-  eqnorm: String.raw`Нормы эквивалентны, если $C\|x\|_1\le\|x\|_2\le C'\|x\|_1$ при некоторых положительных $C,C'$ и всех $x$.`,
-  quot: String.raw`Факторпространство $X/M$ по замкнутому $M$: элементы — классы $[x]=x+M$, норма $\|[x]\|=\inf_{m\in M}\|x-m\|$.`,
-  dirsum: String.raw`Прямая сумма: наборы $(x_\alpha)$ с $\sum\|x_\alpha\|<\infty$, норма равна сумме норм. Для счётного числа копий $\mathbb C$ это $\ell_1$.`,
-  baire: String.raw`Теорема Бэра о категории: полное метрическое пространство нельзя покрыть счётным объединением нигде не плотных множеств.`,
-  nowhere: String.raw`Множество нигде не плотно, если его замыкание не содержит ни одного шара, то есть внутренность пуста.`,
-  category: String.raw`Множество первой категории — счётное объединение нигде не плотных множеств. Все остальные — второй категории. К теории категорий это отношения не имеет.`,
-  ubp: String.raw`Принцип равномерной ограниченности (Банаха — Штейнгауза): если семейство ограниченных операторов поточечно ограничено на банаховом пространстве, то их нормы ограничены в совокупности.`,
-  hahn: String.raw`Теорема Хана — Банаха: линейный функционал, подчинённый сублинейной функции $p$ на подпространстве, продолжается на всё пространство с сохранением оценки.`,
-  zorn: String.raw`Лемма Цорна: если в частично упорядоченном множестве каждая цепь имеет верхнюю грань, то в нём есть максимальный элемент.`,
-  openmap: String.raw`Теорема об открытом отображении: сюръективный ограниченный линейный оператор между банаховыми пространствами переводит открытые множества в открытые.`,
-  closedgraph: String.raw`Теорема о замкнутом графике: линейное отображение банахова пространства в банахово непрерывно тогда и только тогда, когда его график замкнут в $X\times Y$.`,
-  graph: String.raw`График $\Gamma(T)=\{(x,Tx)\}$. Замкнутость означает: из $x_n\to x$ и $Tx_n\to y$ следует $y=Tx$.`,
-  hellinger: String.raw`Теорема Хеллингера — Теплица: всюду определённый симметричный оператор в гильбертовом пространстве ограничен.`,
-  holder: String.raw`Неравенство Гёльдера: $\|fg\|_r\le\|f\|_p\|g\|_q$ при $1/p+1/q=1/r$.`,
-  minkowski: String.raw`Неравенство Минковского: $\|f+g\|_p\le\|f\|_p+\|g\|_p$ при $p\ge1$.`,
-  bilinear: String.raw`Билинейное отображение линейно по каждой переменной отдельно: $B(\alpha x+\beta x',y)=\alpha B(x,y)+\beta B(x',y)$ и так же по $y$.`,
-  lp: String.raw`Показатель $p$ в норме $\|x\|_p=(|x_1|^p+|x_2|^p)^{1/p}$. При $p=1$ шар — ромб, при $p=2$ — окружность, при больших $p$ он подбирается к квадрату $\ell_\infty$.`
+const R=String.raw;
+/* ===================== ГЛОССАРИЙ ===================== */
+const GL={
+banach:['Банахово пространство',R`Полное нормированное линейное пространство: каждая последовательность Коши сходится к элементу этого же пространства.`],
+norm:['Норма',R`Функция $\|x\|\ge0$, где $\|x\|=0$ только при $x=0$, $\|\alpha x\|=|\alpha|\|x\|$ и $\|x+y\|\le\|x\|+\|y\|$.`],
+cauchy:['Последовательность Коши',R`Последовательность, у которой $\|x_n-x_m\|\to0$ при $n,m\to\infty$: члены сближаются друг с другом, даже когда предел заранее неизвестен.`],
+complete:['Полнота',R`Любая последовательность Коши имеет предел внутри пространства. $\mathbb{Q}$ не полно, $\mathbb{R}$ полно.`],
+dual:[R`Сопряжённое пространство $X^*$`,R`Ограниченные линейные функционалы $\lambda:X\to\mathbb{C}$ с нормой $\|\lambda\|=\sup_{\|x\|\le1}|\lambda(x)|$. Это $\mathcal{L}(X,\mathbb{C})$.`],
+functional:['Линейный функционал',R`Линейное отображение из пространства в числа. Ограниченный: $|\lambda(x)|\le C\|x\|$; для линейных отображений это то же самое, что непрерывность.`],
+bidual:[R`Второе сопряжённое $X^{**}$`,R`Сопряжённое к $X^*$. Каждый $x\in X$ даёт его элемент $\hat x(\lambda)=\lambda(x)$.`],
+J:[R`Каноническое вложение $J$`,R`$J:x\mapsto\hat x$, $\hat x(\lambda)=\lambda(x)$. По теореме III.4 это изометрия $X$ в $X^{**}$.`],
+reflexive:['Рефлексивное пространство',R`$X$, для которого $J:X\to X^{**}$ сюръективно. Рефлексивны $L^p$ при $1\lt p\lt\infty$ и все гильбертовы пространства; не рефлексивны $c_0$, $\ell_1$, $L^1$.`],
+opnorm:['Операторная норма',R`$\|A\|=\sup_{x\ne0}\|Ax\|/\|x\|$: наибольший коэффициент, с которым $A$ растягивает векторы.`],
+bounded:['Ограниченный оператор',R`Линейный $A$ с $\|Ax\|\le C\|x\|$ для всех $x$. Для линейных операторов это равносильно непрерывности.`],
+abssum:['Абсолютно суммируемая последовательность',R`$\sum_n\|x_n\|\lt\infty$: сходится числовой ряд из норм.`],
+summable:['Суммируемая последовательность',R`Частичные суммы $\sum_{n=1}^N x_n$ сходятся к некоторому $x$ в самом пространстве.`],
+thm33:['Теорема III.3',R`Нормированное пространство полно тогда и только тогда, когда каждая абсолютно суммируемая последовательность суммируема.`],
+isometry:['Изометрия',R`Линейная биекция, сохраняющая норму: $\|Tx\|=\|x\|$. «Изометрия в» допускает, что образ меньше всего пространства.`],
+equiv:['Эквивалентные нормы',R`$C\|x\|_1\le\|x\|_2\le C'\|x\|_1$ с положительными $C,C'$. Сходимость по одной норме равносильна сходимости по другой.`],
+separable:['Сепарабельное пространство',R`В нём есть счётное плотное подмножество. $\ell_p$ ($p\lt\infty$) и $c_0$ сепарабельны, $\ell_\infty$ нет.`],
+dense:['Плотное множество',R`$D$ плотно в $X$, если любой элемент $X$ сколь угодно точно приближается элементами $D$, то есть $\overline{D}=X$.`],
+interior:['Внутренняя точка',R`Точка $x\in S$, вокруг которой целый открытый шар лежит в $S$.`],
+nowhere:['Нигде не плотное множество',R`Множество, замыкание которого не имеет внутренних точек. Пример: $\mathbb{Z}\subset\mathbb{R}$. Условие сильнее, чем «не плотно».`],
+category:['Категория (по Бэру)',R`Счётное объединение нигде не плотных множеств называется множеством первой категории, остальные множества второй категории. С теорией категорий термин не связан.`],
+baire:['Теорема Бэра о категории (III.8)',R`Полное метрическое пространство не является счётным объединением нигде не плотных множеств. Значит, если $M=\bigcup A_n$, то у некоторого $\overline{A_n}$ есть внутренние точки.`],
+hb:['Теорема Хана-Банаха (III.5, III.6)',R`Линейный функционал на подпространстве, мажорируемый выпуклой функцией $p$, продолжается на всё пространство с той же мажорантой. Для норм это продолжение без роста нормы.`],
+cor1:['Следствие 1 теоремы Хана-Банаха',R`Любой $\lambda\in Y^*$ на подпространстве $Y$ продолжается до $\Lambda\in X^*$ с $\|\Lambda\|=\|\lambda\|$.`],
+cor2:['Следствие 2 теоремы Хана-Банаха',R`Для любого $y$ есть $\Lambda\ne0$ с $\Lambda(y)=\|\Lambda\|\|y\|$: функционал, на котором $y$ «выдаёт свою норму».`],
+cor3:['Следствие 3 теоремы Хана-Банаха',R`Если $y$ находится на расстоянии $d$ от подпространства $Z$, то есть $\Lambda$ с $\|\Lambda\|\le1$, $\Lambda(y)=d$ и $\Lambda|_Z=0$.`],
+zorn:['Лемма Цорна',R`Если в частично упорядоченном множестве каждая цепь (линейно упорядоченное подмножество) имеет верхнюю грань, то в нём есть максимальный элемент. В теореме Хана-Банаха она заменяет «индукцию по измерениям» в бесконечномерном случае.`],
+ubp:['Принцип равномерной ограниченности (III.9)',R`Теорема Банаха-Штейнгауза. Если семейство ограниченных операторов на банаховом $X$ ограничено в каждой точке, $\sup_T\|Tx\|\lt\infty$, то $\sup_T\|T\|\lt\infty$.`],
+openmap:['Теорема об открытом отображении (III.10)',R`Ограниченный линейный оператор банахова пространства на банахово пространство переводит открытые множества в открытые.`],
+invmap:['Теорема об обратном отображении (III.11)',R`Непрерывная линейная биекция банаховых пространств имеет непрерывное обратное.`],
+closedgraph:['Теорема о замкнутом графике (III.12)',R`Линейный $T$, определённый на всём банаховом $X$ со значениями в банаховом $Y$, ограничен тогда и только тогда, когда график $\{\langle x,Tx\rangle\}$ замкнут в $X\oplus Y$.`],
+ht:['Теорема Хеллингера-Теплица',R`Всюду определённый оператор $A$ на гильбертовом пространстве с $(x,Ay)=(Ax,y)$ ограничен.`],
+symm:['Симметричный оператор',R`$(x,Ay)=(Ax,y)$ для всех $x,y$ из области определения.`],
+holder:['Неравенство Гёльдера',R`$\|fg\|_r\le\|f\|_p\|g\|_q$ при $p^{-1}+q^{-1}=r^{-1}$; чаще всего $r=1$.`],
+conjexp:['Сопряжённый показатель',R`Число $q$ с $1/p+1/q=1$. Для $p=2$ это $2$, для $p=1$ это $\infty$.`],
+fseq:[R`Пространство $f$`,R`Финитные последовательности: отлично от нуля лишь конечное число членов.`],
+Kc:[R`$\mathcal{K}(\mathbb{R})$`,R`Непрерывные функции с компактным носителем, то есть равные нулю вне некоторого отрезка.`],
+quotient:[R`Факторпространство $X/M$`,R`Классы $[x]=x+M$; $x\sim y$, если $x-y\in M$. Норма $\|[x]\|=\inf_{m\in M}\|x-m\|$ равна расстоянию от $x$ до $M$.`],
+directsum:['Прямая сумма банаховых пространств',R`Наборы $\{x_\alpha\}$ с $\sum\|x_\alpha\|\lt\infty$; норма равна этой сумме.`],
+conjlin:['Сопряжённо-линейное отображение',R`$T(\alpha x)=\bar\alpha\,T(x)$: скаляр выносится с комплексным сопряжением.`],
+sup:[R`$\sup$ и $\inf$`,R`Точная верхняя и нижняя грань. В отличие от $\max$ и $\min$ могут не достигаться.`],
+bilinear:['Билинейное отображение',R`$B(x,y)$, линейное по каждой переменной при фиксированной другой.`],
+support:['Опорная прямая',R`Прямая, проходящая через точку выпуклого множества и оставляющая всё множество по одну сторону от себя.`]
 };
 
-/* ==================== УТИЛИТЫ ==================== */
-const $ = (s,r)=> (r||document).querySelector(s);
-const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
-const TABNAME = {'1':'Разминка','2':'В тексте','3':'Идеи','4':'Найди ошибку','5':'Пропуски','6':'Геометрия','7':'Доказательство','8':'Лестница'};
-const pick = a => a[Math.floor(Math.random()*a.length)];
-const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-const plain = s => String(s).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-
-function typeset(el){
-  if(!el || typeof window.renderMathInElement !== 'function') return;
-  try{
-    window.renderMathInElement(el,{
-      delimiters:[
-        {left:'$$',right:'$$',display:true},
-        {left:'$',right:'$',display:false},
-        {left:'\\[',right:'\\]',display:true},
-        {left:'\\(',right:'\\)',display:false}
-      ],
-      throwOnError:false,
-      ignoredClasses:['katex','tip']
-    });
-  }catch(e){ /* молча: формулы не критичны для работы */ }
-}
-
-const app = { done:new Set(), log:[], celebrated:false };
-
-function complete(id){
-  app.done.add(id);
-  refreshProgress();
-}
-
-function logAnswer(tab,q,a,ok){
-  app.log.push({tab:String(tab), q:plain(q), a:plain(a), ok:!!ok});
-}
-
-function refreshProgress(){
-  const items = $$('[data-item]');
-  let done = 0;
-  items.forEach(el=>{
-    if(app.done.has(el.dataset.item)){ done++; el.classList.add('done'); }
-  });
-  const total = items.length;
-  const pct = total ? Math.round(done/total*100) : 0;
-  const fill = $('#barfill'), num = $('#barnum');
-  if(fill) fill.style.width = pct+'%';
-  if(num) num.textContent = done+'/'+total;
-
-  $$('.tab').forEach(tab=>{
-    const id = tab.dataset.tab;
-    const sub = items.filter(el=>el.dataset.tab===id);
-    const all = sub.length>0 && sub.every(el=>app.done.has(el.dataset.item));
-    tab.classList.toggle('ok',all);
-  });
-
-  if(total && done===total && !app.celebrated){
-    app.celebrated = true;
-    setTimeout(()=>$('#celebrate').classList.add('show'),450);
-  }
-}
-
-/* ==================== ОБРАТНАЯ СВЯЗЬ ==================== */
-let fbTimer = null;
-function hideFeedback(){
-  $('#feedback').classList.remove('show');
-  clearTimeout(fbTimer);
-}
-function feedback(ok,msg){
-  const fb = $('#feedback');
-  fb.classList.remove('ok','bad','show');
-  void fb.offsetWidth;
-  fb.classList.add('show', ok?'ok':'bad');
-  $('#fb-ico').textContent = ok?'✓':'✕';
-  $('#fb-msg').innerHTML = msg;
-  $('#fb-btn').textContent = ok?'Продолжить':'Понятно';
-  typeset($('#fb-msg'));
-  clearTimeout(fbTimer);
-  fbTimer = setTimeout(hideFeedback, ok?2600:4600);
-  $('#fb-btn').onclick = hideFeedback;
-}
-function shake(el){
-  el.classList.remove('shake');
-  void el.offsetWidth;
-  el.classList.add('shake');
-  setTimeout(()=>el.classList.remove('shake'),500);
-}
-
-/* ==================== ПОДСКАЗКИ-ТЕРМИНЫ ==================== */
-const tipEl = $('#tip');
-let tipOwner = null;
-function showTip(term){
-  const txt = GLOSSARY[term.dataset.t];
-  if(!txt) return;
-  tipEl.innerHTML = txt;
-  tipEl.style.display = 'block';
-  typeset(tipEl);
-  const r = term.getBoundingClientRect();
-  const tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
-  let left = r.left + r.width/2 - tw/2;
-  left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
-  let top = r.top - th - 10;
-  if(top < 8) top = r.bottom + 10;
-  if(top + th > window.innerHeight - 8) top = Math.max(8, window.innerHeight - th - 8);
-  tipEl.style.left = left+'px';
-  tipEl.style.top = top+'px';
-  tipOwner = term;
-}
-function hideTip(){ tipEl.style.display='none'; tipOwner=null; }
-function initTips(){
-  document.addEventListener('mouseover', e=>{
-    const t = e.target.closest && e.target.closest('.term');
-    if(t && t!==tipOwner) showTip(t);
-  });
-  document.addEventListener('mouseout', e=>{
-    const t = e.target.closest && e.target.closest('.term');
-    if(t && t===tipOwner) hideTip();
-  });
-  document.addEventListener('click', e=>{
-    const t = e.target.closest && e.target.closest('.term');
-    if(t){ e.preventDefault(); showTip(t); }
-    else if(!(e.target.closest && e.target.closest('#tip'))) hideTip();
-  });
-  window.addEventListener('scroll', hideTip, {passive:true});
-}
-
-/* ==================== ОБЩИЙ ОДИНОЧНЫЙ ВЫБОР ==================== */
-function singleChoice(host, cfg){
-  const card = document.createElement('div');
-  card.className = 'card' + (cfg.mini?' mini':'');
-  card.dataset.item = cfg.id;
-  card.dataset.tab = cfg.tab;
-  card.innerHTML =
-    (cfg.tag?`<div class="q-tag">${cfg.tag}</div>`:'') +
-    `<div class="q-text">${cfg.q}</div>` +
-    `<div class="opts"></div>` +
-    `<div class="explain" hidden></div>`;
-  const opts = card.querySelector('.opts');
-  const expl = card.querySelector('.explain');
-
-  cfg.opts.forEach((o,i)=>{
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'opt';
-    b.innerHTML = `<span class="opt-key">${'ABCD'[i]}</span><span class="opt-t">${o.t}</span>`;
-    b.onclick = ev=>{
-      if(ev.target.closest && ev.target.closest('.term')) return;
-      if(card.dataset.answered) return;
-      if(o.ok){
-        card.dataset.answered = '1';
-        Array.prototype.forEach.call(opts.children, (bb,j)=>{
-          bb.disabled = true;
-          if(cfg.opts[j].ok) bb.classList.add('correct');
-        });
-        expl.hidden = false;
-        expl.innerHTML = o.why || 'Верно.';
-        typeset(expl);
-        complete(cfg.id);
-        logAnswer(cfg.tab, cfg.q, o.t, true);
-        feedback(true, pick(['Верно.','Точно.','Так и есть.','Правильно.']));
-        if(cfg.onCorrect) cfg.onCorrect();
-      }else{
-        b.classList.add('wrong');
-        b.disabled = true;
-        expl.hidden = false;
-        expl.innerHTML = o.why || 'Не то.';
-        typeset(expl);
-        shake(card);
-        logAnswer(cfg.tab, cfg.q, o.t, false);
-        feedback(false,'Пока нет.');
-      }
-    };
-    opts.appendChild(b);
-  });
-  host.appendChild(card);
-  return card;
-}
-
-/* ==================== 1. РАЗМИНКА ==================== */
-const T1_ITEMS = [
-{
-  id:'s1', tab:'1', tag:'карточка символа',
-  q: String.raw`Что означает запись $\|f\|_\infty$ в пространстве $L^\infty(\mathbb R)$?`,
-  opts:[
-    {t:String.raw`Наименьшее $M$, при котором $|f(x)|\le M$ <span class="term" data-t="aee">почти всюду</span>`, ok:true,
-     why:String.raw`Это <span class="term" data-t="esssup">существенная верхняя грань</span>. Значения на множестве меры нуль не учитываются, поэтому «максимум» здесь не подходит.`},
-    {t:String.raw`Максимум $|f(x)|$ по всем $x\in\mathbb R$`, ok:false,
-     why:String.raw`Максимум может не достигаться, а значения на множестве меры нуль вообще не влияют на норму.`},
-    {t:String.raw`Интеграл $\int_{\mathbb R}|f(x)|\,dx$`, ok:false,
-     why:String.raw`Так устроена норма $\|\cdot\|_1$. Она конечна не для всех ограниченных функций: у $f\equiv1$ интеграл расходится.`}
-  ]
-},
-{
-  id:'s2', tab:'1', tag:'перевод: формула → фраза',
-  q: String.raw`Как читается формула $\displaystyle\|A\|=\sup_{x\ne0}\frac{\|Ax\|_Y}{\|x\|_X}$?`,
-  opts:[
-    {t:String.raw`<span class="term" data-t="opnorm">Операторная норма</span>: наибольший коэффициент растяжения, который допускает $A$`, ok:true,
-     why:String.raw`Это наименьшая константа $C$, для которой $\|Ax\|_Y\le C\|x\|_X$ при всех $x$. Конечность такой константы и есть ограниченность оператора.`},
-    {t:'Расстояние от $A$ до множества необратимых операторов', ok:false,
-     why:'Похоже на правду только для узкого класса операторов. В общем случае это не норма и к формуле отношения не имеет.'},
-    {t:'След оператора: сумма диагональных элементов', ok:false,
-     why:'След определяют для операторов специального вида, и он никак не связан с этой формулой.'}
-  ]
-},
-{
-  id:'s3', tab:'1', tag:'перевод: фраза → формула',
-  q: String.raw`<span class="term" data-t="dual">Сопряжённое</span> к $c_0$ — это $\ell_1$. Какая запись передаёт эту фразу?`,
-  opts:[
-    {t:String.raw`$\ell_1=c_0^*$`, ok:true,
-     why:String.raw`Да. $X^*=\mathcal L(X,\mathbb C)$. Каждый функционал на $c_0$ задаётся последовательностью $\lambda\in\ell_1$ по формуле $\Lambda(a)=\sum\lambda_k a_k$, и $\|\Lambda\|=\sum|\lambda_k|$.`},
-    {t:String.raw`$c_0=\ell_1^*$`, ok:false,
-     why:String.raw`Это другое утверждение: оно означало бы, что $c_0$ — сопряжённое к $\ell_1$. На самом деле $\ell_1^*=\ell_\infty$.`},
-    {t:String.raw`$c_0^*=\ell_\infty$`, ok:false,
-     why:String.raw`Нет: $\ell_\infty$ — это сопряжённое к $\ell_1$, а не к $c_0$.`}
-  ]
-},
-{
-  id:'s4', tab:'1', tag:'слова-ловушки', mini:true,
-  q:'«Категория» в теореме Бэра — это…',
-  opts:[
-    {t:'разбиение множеств на первую и вторую: счётные объединения нигде не плотных и всё остальное', ok:true,
-     why:'Термин Бэра старше теории категорий и никак с ней не связан.'},
-    {t:'объекты и морфизмы, как в теории категорий', ok:false,
-     why:'Совпадение слов случайное. В теореме Бэра речь о том, можно ли покрыть пространство счётным числом «дырявых» множеств.'},
-    {t:'класс задач одинаковой сложности', ok:false,
-     why:'Это бытовое значение слова, в анализе оно не используется.'}
-  ]
-},
-{
-  id:'s5', tab:'1', tag:'слова-ловушки', mini:true,
-  q:'«Плотное» подмножество в $X$ — это…',
-  opts:[
-    {t:'такое, что его замыкание совпадает с $X$', ok:true,
-     why:'Плотность — про замыкание. Множество может быть плотным и иметь пустую внутренность: рациональные числа на прямой.'},
-    {t:'такое, что оно содержит шар', ok:false,
-     why:'Это свойство внутренности, а не плотности. Шар внутри как раз не нужен.'},
-    {t:'замкнутое и ограниченное', ok:false,
-     why:'Так описывают компактные множества в $\mathbb R^n$, и то с оговорками.'}
-  ]
-},
-{
-  id:'s6', tab:'1', tag:'слова-ловушки', mini:true,
-  q:'$X/M$ — это…',
-  opts:[
-    {t:String.raw`пространство классов $x+M$ с нормой $\inf_{m\in M}\|x-m\|$`, ok:true,
-     why:'В банаховом пространстве ортогональности нет, поэтому роль $M^\\perp$ играет <span class="term" data-t="quot">факторпространство</span>. Норма класса — расстояние от $x$ до $M$.'},
-    {t:'множество ортогональных дополнений к $M$', ok:false,
-     why:'Это работало бы в гильбертовом пространстве, где есть скалярное произведение. В общем банаховом случае такого объекта нет.'},
-    {t:'множество произведений $x\\cdot m$', ok:false,
-     why:'Умножение векторов в линейном пространстве не определено.'}
-  ]
-}
+/* ===================== РАЗМИНКА ===================== */
+const STARTER=[
+{type:'mcq',kind:'Карточка символа',q:R`Что обозначает $X^*$ в этой главе?`,o:[
+ [R`Пространство всех [[bounded|ограниченных]] линейных функционалов на $X$ с нормой $\|\lambda\|=\sup_{\|x\|\le1}|\lambda(x)|$`,R`Верно. $X^*=\mathcal{L}(X,\mathbb{C})$, и по теореме III.2 это банахово пространство.`,1],
+ [R`Все линейные функционалы на $X$, включая разрывные`,R`Разрывные функционалы в $X^*$ не входят. На бесконечномерном $X$ они есть (задача 14), но нормы у них нет.`],
+ [R`Пространство $X$ с комплексно сопряжённым умножением на скаляр`,R`Звёздочка здесь означает [[dual|сопряжённое пространство]] функционалов, а не комплексное сопряжение.`],
+ [R`Пополнение пространства $X$`,R`Пополнение и замыкание обозначают по-другому, например $\overline{X}$.`]]},
+{type:'mcq',kind:'Карточка символа',q:R`Что измеряет число $\|A\|=\sup_{x\ne0}\|Ax\|_Y/\|x\|_X$?`,o:[
+ [R`Наибольший коэффициент, с которым $A$ растягивает векторы`,R`Да, это [[opnorm|операторная норма]]. Из определения сразу $\|Ax\|\le\|A\|\|x\|$.`,1],
+ [R`Длину образа одного базисного вектора $e_1$`,R`Один вектор ничего не говорит про остальные. Нужна верхняя грань по всем $x\ne0$.`],
+ [R`Наименьший коэффициент растяжения`,R`$\sup$ берёт наибольшее отношение. Наименьшее отвечало бы $\inf$.`],
+ [R`Размерность образа $A$`,R`Число $\|A\|$ меняется при смене норм в $X$ и $Y$, а размерность образа нет.`]]},
+{type:'mcq',kind:'Карточка символа',q:R`В § III.4 появляется $X/M$. Что это такое?`,o:[
+ [R`Классы $[x]=x+M$ с нормой $\|[x]\|=\inf_{m\in M}\|x-m\|$, то есть с расстоянием от $x$ до $M$`,R`Верно, это [[quotient|факторпространство]]. Замкнутость $M$ нужна, чтобы из $\|[x]\|=0$ следовало $[x]=0$.`,1],
+ [R`Множество $X$ без точек $M$`,R`Разность множеств пишется $X\setminus M$. Элементы $X/M$ являются классами, а не точками $X$.`],
+ [R`Ортогональное дополнение $M^\perp$`,R`В банаховом пространстве ортогональности нет. $X/M$ иногда заменяет $M^\perp$, но строится через классы эквивалентности.`],
+ [R`Пространство операторов из $X$ в $M$`,R`Операторы обозначаются $\mathcal{L}(X,M)$.`]]},
+{type:'mcq',kind:'Карточка символа',q:R`Что такое $\hat x$ в теореме III.4?`,o:[
+ [R`Функционал на $X^*$, который каждому $\lambda\in X^*$ ставит в соответствие число $\lambda(x)$`,R`Да. Точка $x$ превращается в функционал на функционалах, так $X$ вкладывается в [[bidual|$X^{**}$]].`,1],
+ [R`Нормированный вектор $x/\|x\|$`,R`Шляпка здесь не означает нормировку: $\hat x$ лежит в $X^{**}$, а не в $X$.`],
+ [R`Преобразование Фурье функции $x$`,R`В анализе шляпкой часто обозначают Фурье, но в этой главе это [[J|каноническое вложение]].`],
+ [R`Функционал из $X^*$, равный $\|x\|$ на $x$`,R`Такой функционал даёт [[cor2|следствие 2]], но он лежит в $X^*$, а $\hat x$ лежит в $X^{**}$.`]]},
+{type:'mcq',kind:'Что значит это слово?',q:R`Пространство называется [[reflexive|рефлексивным]]. Что именно утверждается?`,o:[
+ [R`Отображение $J:X\to X^{**}$ сюръективно: каждый элемент $X^{**}$ имеет вид $\hat x$`,R`Верно. Изометричность $J$ есть всегда (теорема III.4), так что смысл определения целиком в сюръективности.`,1],
+ [R`$J$ является изометрией`,R`Это верно для любого банахова пространства, поэтому рефлексивность так определить нельзя.`],
+ [R`$X^{**}$ изометрично $X$ каким-нибудь отображением`,R`Требуется сюръективность именно $J$. Джеймс построил нерефлексивное пространство, изометричное своему второму сопряжённому через другое отображение.`],
+ [R`$X=X^*$`,R`Так устроены гильбертовы пространства. А $L^3$ рефлексивно, хотя $(L^3)^*=L^{3/2}$.`]]},
+{type:'mcq',kind:'Перевод: формула → фраза',q:R`Как прочитать по-русски: $\sum_{n=1}^\infty\|x_n\|\lt\infty$?`,o:[
+ [R`Последовательность $x_n$ [[abssum|абсолютно суммируема]]`,R`Да. По [[thm33|теореме III.3]] пространство полно ровно тогда, когда из этого условия следует сходимость $\sum x_n$.`,1],
+ [R`Последовательность $x_n$ [[summable|суммируема]]`,R`Суммируемость означает сходимость ряда $\sum x_n$ в $X$. Здесь сходится ряд из норм, и в неполном пространстве одно из другого не следует.`],
+ [R`Последовательность $x_n$ ограничена`,R`Для ограниченности хватило бы $\sup\|x_n\|\lt\infty$; здесь нормы ещё и суммируются.`],
+ [R`$x_n$ является последовательностью Коши`,R`Последовательностью Коши тут оказываются частичные суммы ряда, а не сами $x_n$; формула говорит про ряд из норм.`]]},
+{type:'mcq',kind:'Перевод: формула → фраза',q:R`Как прочитать: у множества $\overline{S}$ нет внутренних точек?`,o:[
+ [R`$S$ [[nowhere|нигде не плотно]]`,R`Верно, это определение из § III.5.`,1],
+ [R`$S$ не плотно`,R`«Не плотно» значит $\overline{S}\ne M$. Отрезок $[0,1]$ в $\mathbb{R}$ не плотен, но внутренние точки у него есть.`],
+ [R`$S$ пусто`,R`Непустые множества тоже бывают такими, например $\mathbb{Z}\subset\mathbb{R}$.`],
+ [R`$S$ замкнуто`,R`Про замкнутость самого $S$ условие ничего не говорит.`]]},
+{type:'mcq',kind:'Перевод: фраза → формула',q:R`Запишите формулой: «нормы $\|\cdot\|_1$ и $\|\cdot\|_2$ [[equiv|эквивалентны]]».`,o:[
+ [R`$\exists\,C,C'>0\ \forall x:\ C\|x\|_1\le\|x\|_2\le C'\|x\|_1$`,R`Верно, нужны обе оценки с константами, не зависящими от $x$.`,1],
+ [R`$\forall x:\ \|x\|_1=\|x\|_2$`,R`Это совпадение норм. Нормы $|x|+|y|$ и $\max\{|x|,|y|\}$ на $\mathbb{R}^2$ различны, но эквивалентны.`],
+ [R`$\exists\,C>0\ \forall x:\ \|x\|_1\le C\|x\|_2$`,R`Это половина условия. В задаче 19 вторую половину даёт полнота, но в общем случае её надо требовать отдельно.`],
+ [R`$\forall x\ \exists\,C>0:\ \|x\|_2\le C\|x\|_1$`,R`Здесь константа зависит от $x$, и условие выполняется для любых двух норм. Кванторы переставлены.`]]},
+{type:'mcq',kind:'Перевод: фраза → формула',q:R`Запишите формулой: «функционал $\lambda$ с подпространства $Y$ продолжается на всё $X$ без увеличения нормы».`,o:[
+ [R`$\exists\,\Lambda\in X^*:\ \Lambda|_Y=\lambda,\ \|\Lambda\|_{X^*}=\|\lambda\|_{Y^*}$`,R`Это [[cor1|следствие 1]] теоремы Хана-Банаха.`,1],
+ [R`$\exists\,\Lambda\in X^*:\ \|\Lambda\|=\|\lambda\|$`,R`Потерялось главное: на $Y$ функционал $\Lambda$ должен совпадать с $\lambda$.`],
+ [R`$\exists\,\Lambda\in X^*:\ \Lambda|_Y=\lambda$`,R`Продолжение есть, но про норму ничего не сказано, а весь смысл в контроле нормы.`],
+ [R`$\forall\,\Lambda\in X^*:\ \Lambda|_Y=\lambda$`,R`Это утверждает, что любой функционал продолжает $\lambda$, что неверно.`]]},
+{type:'mcq',kind:'Слова-ловушки',q:R`В замечаниях к § III.5 сказано, что бывают множества $X\subset[0,1]$ первой [[category|категории]] меры 1. Как это совместить со словами «почти всюду»?`,o:[
+ [R`У Лебега и у Бэра «почти всюду» означает разное: малость по мере и малость по категории не совпадают`,R`Верно. Множество первой категории мало топологически, но по мере может занимать почти весь отрезок.`,1],
+ [R`Это опечатка: множество первой категории всегда имеет меру нуль`,R`Опечатки нет. Такое множество строится как объединение нигде не плотных компактов всё большей меры.`],
+ [R`Слово «категория» взято из теории категорий, поэтому с мерой не сравнивается`,R`Слово совпадает, смысл другой. Категория по Бэру говорит о разложении в счётное объединение нигде не плотных множеств.`],
+ [R`Мера 1 означает плотность, а плотное множество второй категории`,R`Плотность не мешает первой категории: $\mathbb{Q}$ плотно и при этом первой категории.`]]},
+{type:'mcq',kind:'Слова-ловушки',q:R`Слово «сопряжённый» в главе встречается в разных смыслах. В какой фразе речь идёт о комплексном сопряжении скаляров?`,o:[
+ [R`«отображение, отождествляющее $\mathcal{H}$ с $\mathcal{H}^*$, [[conjlin|сопряжённо-линейно]]»`,R`Верно: $g\mapsto\langle\cdot,g\rangle$ переводит $\alpha g$ в $\bar\alpha\langle\cdot,g\rangle$.`,1],
+ [R`«$X^*$ называется сопряжённым к $X$»`,R`Здесь «сопряжённое» значит «двойственное», то есть пространство функционалов.`],
+ [R`«второе сопряжённое к $c_0$ есть $\ell_\infty$»`,R`Тоже двойственность: $c_0^{**}=\ell_1^*=\ell_\infty$.`],
+ [R`«$L^q$ сопряжено к $L^p$»`,R`И здесь двойственность при [[conjexp|сопряжённых показателях]].`]]},
+{type:'mcq',kind:'Слова-ловушки',q:R`«Сепарабельный» легко спутать с «отделимым» (хаусдорфовым). Что означает, что $\ell_\infty$ не [[separable|сепарабельно]]?`,o:[
+ [R`В $\ell_\infty$ нет счётного плотного подмножества`,R`Верно. Последовательности из нулей и единиц образуют несчётное множество точек на взаимном расстоянии 1, и счётное множество не может подойти близко ко всем.`,1],
+ [R`Две точки $\ell_\infty$ нельзя разделить непересекающимися шарами`,R`Это отделимость, а любое метрическое пространство отделимо.`],
+ [R`$\ell_\infty$ нельзя разложить в прямую сумму`,R`Сепарабельность к разложениям отношения не имеет.`],
+ [R`$\ell_\infty$ не полно`,R`$\ell_\infty$ полно, это банахово пространство.`]]},
+{type:'match',kind:'Найди пары · раунд 1',q:'Соедините обозначение с его смыслом: нажмите элемент слева, затем пару справа.',pairs:[
+ [R`$c_0$`,R`последовательности, стремящиеся к нулю`],
+ [R`$\ell_\infty$`,R`ограниченные последовательности`],
+ [R`$\ell_1$`,R`$\sum|a_n|\lt\infty$`],
+ [R`[[fseq|$f$]]`,R`лишь конечное число ненулевых членов`],
+ [R`[[Kc|$\mathcal{K}(\mathbb{R})$]]`,R`непрерывные функции, равные нулю вне отрезка`]],e:R`Цепочка $f\subset\ell_1\subset c_0\subset\ell_\infty$ пригодится в следующем блоке.`},
+{type:'match',kind:'Найди пары · раунд 2',q:'Соедините инструмент с тем, что он делает в доказательствах главы.',pairs:[
+ [R`[[zorn|лемма Цорна]]`,R`переносит продолжение «на одно измерение» на всё $X$`],
+ [R`[[baire|теорема Бэра]]`,R`даёт внутреннюю точку у какого-то $\overline{B_n}$`],
+ [R`[[cor3|следствие 3]]`,R`функционал, равный нулю на $Z$ и $d$ на $y$`],
+ [R`[[thm33|теорема III.3]]`,R`проверка полноты через абсолютно суммируемые ряды`],
+ [R`[[invmap|теорема об обратном отображении]]`,R`непрерывность $\Pi_1^{-1}$ в теореме о замкнутом графике`]]},
+{type:'frag',kind:'Нажми на фрагмент',q:R`Доказательство теоремы III.7: если $X^*$ сепарабельно, то и $X$ сепарабельно. Нажимайте на фрагменты текста и выбирайте, что делает каждый из них. Разберите все пять.`,frags:[
+ {t:R`Пусть $\{\lambda_n\}$ плотно в $X^*$.`,o:[
+  [R`Используется условие: $X^*$ [[separable|сепарабельно]], значит, в нём есть счётное плотное множество`,R`Да, только здесь в доказательство входит условие теоремы.`,1],
+  [R`Предполагается, что $X^*$ конечномерно`,R`Конечномерности никто не предполагает. Счётные плотные множества бывают и в бесконечномерных пространствах, например в $\ell_1$.`],
+  [R`Выбирается базис пространства $X^*$`,R`Плотное множество не обязано быть базисом: это просто счётный набор, приближающий любой функционал.`]]},
+ {t:R`Выберем $x_n$ с $\|x_n\|=1$ и $|\lambda_n(x_n)|\ge\|\lambda_n\|/2$.`,o:[
+  [R`На векторе $x_n$ функционал $\lambda_n$ достигает хотя бы половины своей нормы; половина нужна, потому что [[sup|супремум]] может не достигаться`,R`Верно. Такие векторы существуют по определению нормы функционала.`,1],
+  [R`Это определение нормы $\lambda_n$`,R`Норма есть супремум по всем единичным векторам, а здесь выбран один вектор с оценкой снизу.`],
+  [R`Векторы $x_n$ образуют базис $X$`,R`Про базис ничего не утверждается. Векторы $x_n$ нужны, чтобы «прощупать» функционалы $\lambda_n$.`]]},
+ {t:R`Пусть $\mathcal{D}$ состоит из конечных линейных комбинаций $x_n$ с рациональными коэффициентами; $\mathcal{D}$ счётно.`,o:[
+  [R`Это кандидат в счётное [[dense|плотное]] подмножество $X$`,R`Да. Если $\mathcal{D}$ плотно, то $X$ сепарабельно по определению.`,1],
+  [R`Это замкнутое подпространство, натянутое на $x_n$`,R`С рациональными коэффициентами получается даже не подпространство; подпространством будет замыкание.`],
+  [R`Это множество, где функционал $\lambda$ отличен от нуля`,R`Наоборот, дальше строится $\lambda$, равный нулю на $\mathcal{D}$.`]]},
+ {t:R`Если $\mathcal{D}$ не плотно, найдутся $y\in X$ и $\lambda\in X^*$ с $\lambda(y)\ne0$ и $\lambda|_{\mathcal{D}}=0$.`,o:[
+  [R`Работает [[cor3|следствие 3]]: функционал отделяет точку от замкнутой линейной оболочки $\mathcal{D}$`,R`Верно. Ради этого применения в тексте перед теоремой и говорится о пользе следствий.`,1],
+  [R`Работает [[baire|теорема Бэра]]`,R`Теорема Бэра в этом доказательстве не участвует.`],
+  [R`Это определение плотности`,R`Плотность определяется через приближение точками. Описание через функционалы является следствием теоремы Хана-Банаха.`]]},
+ {t:R`Для подпоследовательности $\lambda_{n_k}\to\lambda$ имеем $\|\lambda-\lambda_{n_k}\|\ge|\lambda_{n_k}(x_{n_k})|\ge\|\lambda_{n_k}\|/2$, откуда $\lambda=0$: противоречие.`,o:[
+  [R`Левая часть стремится к нулю, поэтому $\|\lambda_{n_k}\|\to0$ и предел $\lambda$ равен нулю`,R`Верно, а по построению $\lambda(y)\ne0$. Значит, $\mathcal{D}$ плотно.`,1],
+  [R`Оценка показывает, что $\lambda_{n_k}$ расходятся`,R`Наоборот, $\lambda_{n_k}\to\lambda$ по выбору подпоследовательности.`],
+  [R`Здесь доказывается, что $\|\lambda\|=1$`,R`Получается $\lambda=0$, единичная норма тут ни при чём.`]]}
+]},
+{type:'mcq',kind:'Зачем этот шаг?',ctx:R`Теорема III.2. Для любого $x$ последовательность $A_nx$ фундаментальна в $Y$; так как $Y$ полно, $A_nx\to y$, положим $Ax=y$. <mark>Из неравенства треугольника $|\|A_n\|-\|A_m\||\le\|A_n-A_m\|$, поэтому $\|A_n\|$ сходится к числу $C$.</mark> Итак, $\|Ax\|=\lim\|A_nx\|\le C\|x\|$.`,q:'Зачем нужен выделенный фрагмент?',o:[
+ [R`Чтобы получить оценку $\|Ax\|\le C\|x\|$, то есть ограниченность предельного оператора $A$`,R`Верно. Поточечный предел линеен автоматически, а ограниченность нужно доказывать, и она берётся из сходимости норм.`,1],
+ [R`Чтобы доказать линейность $A$`,R`Линейность следует из линейности пределов: $A(x+z)=\lim A_n(x+z)=Ax+Az$. Нормы для неё не нужны.`],
+ [R`Чтобы доказать, что $A_n\to A$ по операторной норме`,R`Это отдельный последний шаг доказательства, там оценивается $\|A-A_n\|\le\lim_m\|A_m-A_n\|$.`],
+ [R`Чтобы проверить неравенство треугольника для операторной нормы`,R`Его проверили раньше. Здесь оно используется, а не доказывается.`]]},
+{type:'mcq',kind:'Зачем этот шаг?',ctx:R`Теорема Бэра. По индукции выберем $x_n\in B_{n-1}\setminus\overline{A}_n$ и открытый шар $B_n$ с центром $x_n$, такой, что $B_n\subset B_{n-1}$, $B_n\cap A_n=\varnothing$ и <mark>радиус $B_n$ меньше $2^{1-n}$</mark>.`,q:'Какую роль играет выделенное условие?',o:[
+ [R`Делает $x_n$ [[cauchy|последовательностью Коши]], а по полноте у неё есть предел`,R`Верно: при $m,n>N$ обе точки лежат в $B_N$, поэтому $\rho(x_n,x_m)\le2^{2-N}$.`,1],
+ [R`Обеспечивает, что $B_n$ не пересекается с $A_n$`,R`За это отвечает другое условие, $B_n\cap A_n=\varnothing$.`],
+ [R`Нужно, чтобы шары были открытыми`,R`Открытость шара от радиуса не зависит.`],
+ [R`Гарантирует, что предел $x$ лежит в каком-нибудь $A_n$`,R`Наоборот, в итоге $x$ не лежит ни в одном $A_n$, и это даёт противоречие.`]]},
+{type:'mcq',kind:'Зачем этот шаг?',ctx:R`Теорема III.6. Положим $\theta=\operatorname{Arg}\Lambda(x)$. Тогда <mark>$|\Lambda(x)|=e^{-i\theta}\Lambda(x)=\Lambda(e^{-i\theta}x)$</mark>$=L(e^{-i\theta}x)\le p(e^{-i\theta}x)=p(x)$.`,q:'Чем обоснован выделенный переход и зачем он нужен?',o:[
+ [R`Комплексной линейностью $\Lambda$. Поворот делает значение вещественным и неотрицательным, а на таких значениях $\Lambda$ совпадает с $L=\operatorname{Re}\Lambda$, для которого оценка $L\le p$ уже есть`,R`Верно. Оценка была только для вещественной части, и поворот сводит модуль к ней.`,1],
+ [R`Неравенством треугольника`,R`Неравенств в выделенном фрагменте нет, только равенства.`],
+ [R`[[zorn|Леммой Цорна]]`,R`Лемма Цорна работала в вещественной теореме III.5 при построении продолжения.`],
+ [R`Тем, что $p(e^{-i\theta}x)=p(x)$`,R`Это свойство используется в самом конце цепочки, а не в выделенном переходе.`]]}
 ];
 
-const PAIRS1 = [
-  {l:String.raw`$\mathcal L(X,Y)$`, r:'ограниченные линейные операторы из $X$ в $Y$'},
-  {l:String.raw`$X^*$`, r:'все ограниченные функционалы на $X$'},
-  {l:String.raw`$X^{**}$`, r:'сопряжённое к $X^*$'},
-  {l:String.raw`$X/M$`, r:'классы $x+M$ с нормой расстояния до $M$'}
+/* ===================== ЗНАКОМСТВО ===================== */
+const K2='Знакомство с темой';
+const EXPO=[
+{type:'mcq',kind:K2,q:R`Функция $f\equiv1$ лежит в $C(\mathbb{R})$. Почему её нельзя приблизить функциями из [[Kc|$\mathcal{K}(\mathbb{R})$]] по норме $\|\cdot\|_\infty$?`,o:[
+ [R`Любая $g\in\mathcal{K}(\mathbb{R})$ равна нулю вне отрезка, там $|f-g|=1$, и $\|f-g\|_\infty\ge1$`,R`Верно. Поэтому пополнение $\mathcal{K}(\mathbb{R})$ меньше $C(\mathbb{R})$: это $C_\infty(\mathbb{R})$.`,1],
+ [R`Потому что $f$ не интегрируема`,R`Интегрируемость тут ни при чём: норма $\|\cdot\|_\infty$ интегралов не использует.`],
+ [R`Потому что $\mathcal{K}(\mathbb{R})$ замкнуто в $C(\mathbb{R})$`,R`Оно не замкнуто: функции из $C_\infty$ без компактного носителя, например $e^{-x^2}$, являются его пределами.`],
+ [R`Приблизить можно, если взять носитель достаточно широким`,R`Как бы широко ни был носитель, вне него разность равна 1.`]]},
+{type:'mcq',kind:K2,q:'Какая цепочка включений верна?',o:[
+ [R`$f\subset s\subset\ell_p\subset c_0\subset\ell_\infty$`,R`Верно, это включения из примера 3 § III.1.`,1],
+ [R`$f\subset\ell_p\subset s\subset c_0\subset\ell_\infty$`,R`$\ell_p\not\subset s$: последовательность $1/n$ лежит в $\ell_2$, но $n\cdot\frac1n$ к нулю не стремится.`],
+ [R`$c_0\subset\ell_p\subset\ell_\infty$`,R`$1/\log(n+1)$ стремится к нулю, но не лежит ни в одном $\ell_p$.`],
+ [R`$\ell_\infty\subset c_0$`,R`Постоянная $(1,1,\dots)$ ограничена, но к нулю не стремится.`]]},
+{type:'mcq',kind:K2,q:R`Почему $\ell_1$ не является сопряжённым к $\ell_\infty$?`,o:[
+ [R`Если бы $\ell_\infty^*=\ell_1$, то $\ell_\infty^*$ было бы сепарабельно, и по теореме III.7 сепарабельным оказалось бы $\ell_\infty$, а это не так`,R`Верно, именно этот довод приведён после теоремы III.7.`,1],
+ [R`Потому что двойственность никогда не бывает симметричной`,R`Для $L^p$ при $1\lt p\lt\infty$ она симметрична: $(L^p)^{**}=L^p$.`],
+ [R`Потому что $\ell_1$ не полно`,R`$\ell_1$ полно, это банахово пространство.`],
+ [R`Потому что на $\ell_\infty$ нет ненулевых функционалов`,R`По [[hb|теореме Хана-Банаха]] функционалов на любом нормированном пространстве много.`]]},
+{type:'mcq',kind:K2,q:R`$c_0^*=\ell_1$ и $\ell_1^*=\ell_\infty$. Что отсюда следует про $c_0$?`,o:[
+ [R`$c_0$ не [[reflexive|рефлексивно]]: в $J(c_0)$ нет, например, $(1,1,1,\dots)\in\ell_\infty$`,R`Верно. $J$ отправляет $c_0$ в $\ell_\infty$ как обычное вложение, и образ меньше всего $\ell_\infty$.`,1],
+ [R`$c_0$ рефлексивно, так как $J$ изометрия`,R`Изометрией $J$ бывает всегда. Рефлексивность требует сюръективности.`],
+ [R`$c_0=\ell_\infty$`,R`$c_0$ является собственным замкнутым подпространством $\ell_\infty$.`],
+ [R`$c_0$ не банахово`,R`$c_0$ банахово с нормой $\|\cdot\|_\infty$.`]]},
+{type:'mcq',kind:K2,q:R`Возьмём $p=3$. Какому пространству изометрически изоморфно $(L^3)^*$?`,o:[
+ [R`$L^{3/2}$, так как $\frac13+\frac23=1$`,R`Верно, $q=3/2$ является [[conjexp|сопряжённым показателем]].`,1],
+ [R`$L^{1/3}$`,R`Показатель находится из $1/p+1/q=1$, а не равен $1/p$. К тому же при $q\lt1$ нормы нет.`],
+ [R`$L^3$`,R`Самосопряжённым получается только $L^2$.`],
+ [R`$L^\infty$`,R`$L^\infty$ сопряжено к $L^1$, а не к $L^3$.`]]},
+{type:'mcq',kind:K2,q:R`В теореме III.2 предполагается, что $Y$ полно. Где это используется?`,o:[
+ [R`Последовательность Коши $A_nx$ в $Y$ должна иметь предел, иначе $Ax$ не определить`,R`Верно, без полноты $Y$ предельного оператора может просто не быть.`,1],
+ [R`Чтобы $\mathcal{L}(X,Y)$ было векторным пространством`,R`Линейные комбинации ограниченных операторов ограничены при любом $Y$.`],
+ [R`Чтобы выполнялось неравенство треугольника для $\|\cdot\|$`,R`Оно проверяется простым вычислением и полноты не требует.`],
+ [R`Чтобы $X$ было полно`,R`Полнота $X$ в теореме не нужна вовсе.`]]},
+{type:'mcq',kind:K2,q:R`Возьмём счётное число копий $\mathbb{C}$. Что получится в виде [[directsum|банаховой прямой суммы]], а что в виде гильбертовой?`,o:[
+ [R`$\ell_1$ и $\ell_2$`,R`Верно. Банахова сумма складывает нормы, гильбертова складывает их квадраты.`,1],
+ [R`$\ell_2$ и $\ell_2$`,R`Банахова сумма в этой главе определена через $\sum\|x_\alpha\|$, а это $\ell_1$.`],
+ [R`$\ell_\infty$ и $\ell_2$`,R`$\ell_\infty$ получилось бы при норме $\sup$, но в определении стоит сумма.`],
+ [R`$c_0$ и $\ell_1$`,R`Ни то ни другое не подходит.`]]},
+{type:'mcq',kind:K2,q:R`[[ht|Теорема Хеллингера-Теплица]] говорит, что всюду определённый [[symm|симметричный]] оператор ограничен. Что это значит для неограниченного оператора энергии в квантовой механике?`,o:[
+ [R`Он не может быть определён на всём $\mathcal{H}$, поэтому приходится работать с областью определения $D(A)$`,R`Верно, отсюда трудности с $A+B$ и $AB$: $D(A)\cap D(B)$ может оказаться $\{0\}$.`,1],
+ [R`Он не может быть симметричным ни на каком подпространстве`,R`На плотном подпространстве симметричным он быть может, теорема запрещает лишь всюду определённость.`],
+ [R`На самом деле он ограничен`,R`Энергия неограничена, поэтому теорема и создаёт технические сложности.`],
+ [R`Теорема неприменима, потому что $\mathcal{H}$ не полно`,R`Гильбертово пространство полно по определению.`]]},
+{type:'mcq',kind:K2,q:R`Функция $f(x,y)=xy/(x^2+y^2)$, $f(0,0)=0$, непрерывна по каждой переменной и разрывна в нуле. Почему это не противоречит следствию теоремы III.9 о [[bilinear|билинейных]] отображениях?`,o:[
+ [R`$f$ не билинейна, а следствие опирается на линейность по каждой переменной и полноту через [[ubp|принцип равномерной ограниченности]]`,R`Верно. Для билинейных $B$ на банаховых пространствах раздельная непрерывность влечёт совместную.`,1],
+ [R`В $\mathbb{R}^2$ теорема Бэра неверна`,R`$\mathbb{R}^2$ полно, теорема Бэра в нём верна.`],
+ [R`$f$ на самом деле непрерывна в нуле`,R`На диагонали $f(t,t)=1/2$, а $f(0,0)=0$.`],
+ [R`Следствие верно только в конечномерных пространствах`,R`Оно сформулировано для произвольных банаховых пространств.`]]},
+{type:'mcq',kind:K2,q:R`$X=C[0,1]$, $M=\{f:f(0)=0\}$. Почему $X/M\cong\mathbb{C}$?`,o:[
+ [R`Класс $[f]$ определяется числом $f(0)$: $f\sim g$ ровно тогда, когда $f(0)=g(0)$`,R`Верно. Отображение $[f]\mapsto f(0)$ является изометрией: $\inf_{m\in M}\|f-m\|_\infty=|f(0)|$.`,1],
+ [R`Потому что $M$ одномерно`,R`$M$ бесконечномерно; одномерно факторпространство.`],
+ [R`Потому что непрерывные функции на отрезке постоянны`,R`Это неверно.`],
+ [R`Потому что $M$ не замкнуто`,R`$M$ замкнуто, это ядро непрерывного функционала $f\mapsto f(0)$.`]]},
+{type:'mcq',kind:K2,q:R`Чтобы доказать непрерывность линейного $T$ между банаховыми пространствами, по [[closedgraph|теореме о замкнутом графике]] достаточно проверить:`,o:[
+ [R`если $x_n\to x$ и $Tx_n\to y$, то $y=Tx$`,R`Верно. Сходимость $Tx_n$ можно предположить, а не доказывать.`,1],
+ [R`если $x_n\to x$, то $Tx_n$ сходится`,R`Это почти определение непрерывности, теорема позволяет обойтись без него.`],
+ [R`что $T$ сюръективно`,R`Сюръективность нужна в теореме об открытом отображении, а не здесь.`],
+ [R`что $T$ переводит шары в шары`,R`Такое условие в главе не встречается.`]]},
+{type:'mcq',kind:K2,q:R`Пространство $M$ полно и $M=\bigcup_n A_n$. Что гарантирует [[baire|теорема Бэра]]?`,o:[
+ [R`У некоторого $\overline{A_n}$ есть внутренние точки`,R`Верно, в этой форме теорема и применяется в III.9 и III.10.`,1],
+ [R`Каждое $A_n$ открыто`,R`Про открытость теорема ничего не говорит.`],
+ [R`Хотя бы одно $A_n$ плотно`,R`Нужна внутренняя точка у замыкания, а это слабее плотности.`],
+ [R`Все $A_n$ замкнуты`,R`Замкнутость в теореме не утверждается; в III.9 её проверяют отдельно.`]]}
 ];
 
-const PAIRS2 = [
-  {l:String.raw`$C(\mathbb R)$ замкнуто в $L^\infty$`, r:'равномерный предел непрерывных функций непрерывен'},
-  {l:String.raw`$\mathcal K(\mathbb R)$ не полно`, r:'функцию $f\equiv1$ нельзя приблизить финитной'},
-  {l:String.raw`$\ell_1$ не сопряжено к $\ell_\infty$`, r:'$\ell_1$ сепарабельно, а $\ell_\infty$ нет'},
-  {l:String.raw`$J:X\to X^{**}$ — изометрия`, r:'следствие 2 даёт $\lambda$ с $\|\lambda\|=1$ и $\lambda(x)=\|x\|$'}
+/* ===================== НАЙДИ ОШИБКУ ===================== */
+function flaw(d){
+ const list=hl=>`<div class="claim">${d.claim}</div><ol class="plist">${d.steps.map((s,i)=>`<li class="${i===hl?'hl':''}">${s}</li>`).join('')}</ol>`;
+ return [
+  {type:'mcq',kind:`${d.title} · этап 1/3: где ошибка`,q:d.claim+'<br><span class="mut">В каком шаге рассуждение ломается?</span>',o:d.steps.map((s,i)=>[s,d.whereE[i],i===d.bad]),ordered:true},
+  {type:'mcq',kind:`${d.title} · этап 2/3: в чём ошибка`,ctx:list(d.bad),q:'В чём ошибка выделенного шага?',o:d.what},
+  {type:'mcq',kind:`${d.title} · этап 3/3: как исправить`,ctx:list(d.bad),q:'Как исправить рассуждение?',o:d.fix}];
+}
+const FLAWS=[].concat(
+flaw({title:'Теорема Бэра',claim:R`«Доказательство» [[baire|теоремы Бэра]]: полное метрическое пространство $M$ не является счётным объединением нигде не плотных множеств.`,
+ steps:[R`Пусть $M=\bigcup_n A_n$, где все $A_n$ [[nowhere|нигде не плотны]].`,
+  R`Есть $x_1\notin\overline{A_1}$ и открытый шар $B_1\ni x_1$ с $B_1\cap A_1=\varnothing$.`,
+  R`По индукции выберем $x_n\in B_{n-1}\setminus\overline{A_n}$ и шар $B_n$ с центром $x_n$, $\overline{B_n}\subset B_{n-1}$, $B_n\cap A_n=\varnothing$, радиус $B_n$ меньше $1$.`,
+  R`Шары вложены, поэтому $\{x_n\}$ является последовательностью Коши, и по полноте $x_n\to x$.`,
+  R`$x\in\overline{B_N}\subset B_{N-1}$ при всех $N$, значит, $x$ не лежит ни в одном $A_n$. Противоречие.`],
+ bad:3,
+ whereE:[R`Это предположение от противного, оно корректно.`,R`Шаг верен: $\overline{A_1}$ не имеет внутренних точек, поэтому $\overline{A_1}\ne M$, а вокруг точки вне замкнутого множества есть шар, его не задевающий.`,R`Само построение возможно, такие точки и шары существуют. Беда в выводе, который из него делают дальше.`,R`Да. Из вложенности шаров радиуса меньше 1 сближение точек не следует.`,R`При доказанной сходимости $x_n\to x$ этот шаг верен и повторяет книгу.`],
+ what:[[R`Вложенные шары радиуса меньше $1$ могут не сжиматься: все они могут иметь радиус около $1/2$, и $x_n$ будут прыгать внутри них`,R`Верно. Последовательность Коши получается, только если радиусы стремятся к нулю.`,1],
+  [R`Последовательность Коши в полном пространстве может не сходиться`,R`В полном пространстве она сходится по определению полноты.`],
+  [R`Шары должны быть замкнутыми, а не открытыми`,R`Тип шаров здесь не важен, дело в радиусах.`],
+  [R`Нельзя выбирать $x_n$ по индукции`,R`Индуктивный выбор законен и используется в настоящем доказательстве.`]],
+ fix:[[R`На шаге 3 потребовать радиус $B_n$ меньше $2^{1-n}$; тогда при $m,n>N$ имеем $\rho(x_n,x_m)\le2^{2-N}\to0$`,R`Это и есть условие из книги.`,1],
+  [R`Заменить полноту на компактность $M$`,R`Получится другая, более слабая теорема; исходную так не доказать.`],
+  [R`Требовать, чтобы шары $B_n$ не пересекались между собой`,R`Тогда пропадёт вложенность, на которой держится всё рассуждение.`],
+  [R`Выбирать $x_n$ внутри $A_n$`,R`Цель как раз в том, чтобы предел не попал ни в одно $A_n$.`]]}),
+flaw({title:'Рефлексивность c₀',claim:R`«Доказательство» того, что $c_0$ [[reflexive|рефлексивно]].`,
+ steps:[R`По теореме III.4 отображение $J:c_0\to c_0^{**}$ является [[isometry|изометрией]] на свой образ.`,
+  R`По примеру 3 § III.2 $c_0^*=\ell_1$ и $c_0^{**}=\ell_1^*=\ell_\infty$.`,
+  R`Значит, $J$ изометрически вкладывает $c_0$ в $\ell_\infty$; это обычное вложение последовательностей.`,
+  R`Итак, $c_0$ изометрично подпространству своего второго сопряжённого, следовательно, $c_0$ рефлексивно.`],
+ bad:3,
+ whereE:[R`Верно для любого банахова пространства, это теорема III.4.`,R`Верно, это пример 3 § III.2.`,R`Верно: $\hat a(\lambda)=\sum\lambda_k a_k$, и $\hat a$ отождествляется с самой последовательностью $a$.`,R`Да. Вывод не следует из определения рефлексивности.`],
+ what:[[R`Изометрическое вложение в $X^{**}$ есть у любого банахова пространства; для рефлексивности нужна сюръективность $J$`,R`Верно, шаги 1-3 верны для любого $X$ и рефлексивности не доказывают.`,1],
+  [R`Неверно, что $c_0^*=\ell_1$`,R`Это верно, пример 3 § III.2.`],
+  [R`$J$ не является изометрией для $c_0$`,R`Является, по теореме III.4.`],
+  [R`Рефлексивность определяется через $X^*$, а не через $X^{**}$`,R`Определение говорит именно о $J:X\to X^{**}$.`]],
+ fix:[[R`Проверить сюръективность: $(1,1,1,\dots)\in\ell_\infty$ не лежит в $J(c_0)=c_0$, поэтому $c_0$ не рефлексивно`,R`Верно, так и сказано в тексте после определения рефлексивности.`,1],
+  [R`Заменить $\ell_\infty$ на $\ell_1$ в шаге 2`,R`Тогда шаг 2 станет неверным.`],
+  [R`Доказать, что $c_0$ гильбертово, и сослаться на рефлексивность гильбертовых пространств`,R`$c_0$ не гильбертово: его норма не удовлетворяет тождеству параллелограмма.`],
+  [R`Сослаться на [[hb|теорему Хана-Банаха]] и считать $J$ сюръективным`,R`Теорема Хана-Банаха даёт изометричность $J$, но не сюръективность.`]]}),
+flaw({title:'Равномерная ограниченность',claim:R`Студент «доказывает» нелепость. На пространстве [[fseq|$f$]] финитных последовательностей с нормой $\|\cdot\|_\infty$ рассмотрим функционалы $T_n(a)=na_n$.`,
+ steps:[R`Каждый $T_n$ линеен, $|T_n(a)|\le n\|a\|_\infty$, поэтому $T_n$ ограничен и $\|T_n\|=n$.`,
+  R`Для фиксированного $a\in f$ лишь конечное число $a_n$ отлично от нуля, поэтому $\sup_n|T_n(a)|\lt\infty$.`,
+  R`По [[ubp|принципу равномерной ограниченности]] $\sup_n\|T_n\|\lt\infty$.`,
+  R`Значит, $\sup_n n\lt\infty$, что абсурдно.`],
+ bad:2,
+ whereE:[R`Верно: $|na_n|\le n\|a\|_\infty$, и на векторе $e^n$ достигается равенство.`,R`Верно: начиная с некоторого номера все $na_n$ равны нулю.`,R`Да. Условия теоремы III.9 здесь не выполнены.`,R`Этот шаг формально следует из шага 3. Ошибка раньше.`],
+ what:[[R`Принцип требует банахова $X$, а $f$ с нормой $\|\cdot\|_\infty$ не полно (его пополнение $c_0$)`,R`Верно. Доказательство III.9 идёт через теорему Бэра, а ей нужна полнота.`,1],
+  [R`Неверно, что $\|T_n\|=n$`,R`Верно: $T_n(e^n)=n$ при $\|e^n\|_\infty=1$.`],
+  [R`Для фиксированного $a$ супремум бесконечен`,R`Для финитной $a$ он конечен.`],
+  [R`Принцип применим только к операторам, а $T_n$ функционалы`,R`Функционалы являются частным случаем операторов (в $Y=\mathbb{C}$).`]],
+ fix:[[R`Вычеркнуть шаг 3: пример показывает, что без полноты $X$ принцип неверен, ведь доказательство III.9 опирается на [[baire|теорему Бэра]]`,R`Верно. Этот пример полезно помнить как контрпример к принципу без полноты.`,1],
+  [R`Перейти к пополнению $c_0$, где $\sup_n|T_n(a)|\lt\infty$ для всех $a$`,R`В $c_0$ это неверно: для $a_n=1/\sqrt n$ получаем $T_n(a)=\sqrt n\to\infty$.`],
+  [R`Заменить норму $\|\cdot\|_\infty$ на $\|\cdot\|_1$`,R`$f$ и с нормой $\|\cdot\|_1$ не полно, а $\|T_n\|$ останется равным $n$.`],
+  [R`Ограничиться конечным набором $T_1,\dots,T_N$`,R`Для конечного набора оценка тривиальна и ничего не говорит про всё семейство.`]]})
+);
+
+/* ===================== ПРОПУСКИ ===================== */
+const GAPS=[
+{type:'gap',kind:'Пропуски · теорема III.9',q:'Восстановите доказательство принципа равномерной ограниченности.',
+ text:R`Положим $B_n=\{x:\ \|Tx\|\le n\ \text{при всех}\ T\in\mathcal{F}\}$. По условию каждый $x$ лежит в некотором $B_n$, поэтому $X$ есть @@объединение@@ всех $B_n$. Каждое $B_n$ @@замкнуто@@, так как каждое $T$ @@непрерывно@@. По @@теореме Бэра@@ некоторое $B_n$ имеет @@внутреннюю точку@@. Рассуждение со @@сдвигом@@ из предложения в начале § III.5 даёт оценку $\|T\|\le C$ сразу для всех $T\in\mathcal{F}$.`,
+ extra:['пересечение','открыто','лемме Цорна','компактно'],
+ e:R`Множество $B_n$ является пересечением замкнутых множеств $\{x:\|Tx\|\le n\}$, поэтому замкнуто. Сдвиг шара вокруг $x_0$ в начало координат даёт $\|Tx\|\le\epsilon^{-1}(n+\|Tx_0\|)\|x\|$, и эта оценка общая для всех $T$.`},
+{type:'gap',kind:'Пропуски · полнота X/M',q:R`Восстановите доказательство полноты [[quotient|факторпространства]] $X/M$.`,
+ text:R`Пусть $\{[x_n]\}$ @@абсолютно суммируема@@ в $X/M$. Для каждого $n$ выберем $m_n\in M$ с $\|x_n-m_n\|\le$ @@$2\inf_{m\in M}\|x_n-m\|$@@. Тогда $\{x_n-m_n\}$ абсолютно суммируема в $X$, и так как $X$ @@полно@@, ряд $\sum(x_n-m_n)$ сходится к некоторому $y$. Поскольку $\|[z]\|\le\|z\|$, частичные суммы $\sum[x_n]$ сходятся к @@$[y]$@@. По @@теореме III.3@@ пространство $X/M$ полно.`,
+ extra:['суммируема',R`$\inf_{m\in M}\|x_n-m\|$`,'сепарабельно','$y$','теореме Бэра'],
+ e:R`Множитель $2$ нужен, потому что инфимум может не достигаться. Теорема III.3 применяется дважды: к $X$ (в одну сторону) и к $X/M$ (в другую).`}
 ];
 
-function matchGame(host,cfg){
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.dataset.item = cfg.id;
-  card.dataset.tab = cfg.tab;
-  card.innerHTML = `<h2>${cfg.title}</h2><p class="sub">${cfg.sub||''}</p>
-    <div class="match"><div class="col" data-side="l"></div><div class="col" data-side="r"></div></div>
-    <div class="explain" hidden></div>`;
-  const L = card.querySelector('[data-side=l]');
-  const R = card.querySelector('[data-side=r]');
-  const left = shuffle(cfg.pairs.map((p,i)=>({p:p,i:i})));
-  const right = shuffle(cfg.pairs.map((p,i)=>({p:p,i:i})));
-  left.forEach(o=>{
-    const b=document.createElement('button'); b.type='button'; b.className='opt m'; b.dataset.i=o.i;
-    b.innerHTML=o.p.l; L.appendChild(b);
-  });
-  right.forEach(o=>{
-    const b=document.createElement('button'); b.type='button'; b.className='opt m'; b.dataset.i=o.i;
-    b.innerHTML=o.p.r; R.appendChild(b);
-  });
+/* ===================== СБОРКА ===================== */
+const BUILD=[{type:'build',kind:'Сборка доказательства · теорема III.7',goal:R`Пусть $X$ [[banach|банахово]] и $X^*$ [[separable|сепарабельно]]. Докажите, что $X$ сепарабельно.`,seq:[
+ [[R`Пусть $\{\lambda_n\}$ плотно в $X^*$. Для каждого $n$ выберем $x_n$ с $\|x_n\|=1$ и $|\lambda_n(x_n)|\ge\|\lambda_n\|/2$.`,R`Такие $x_n$ существуют по определению нормы как супремума; если $\lambda_n=0$, подходит любой единичный вектор.`,1],
+  [R`Пусть $\{\lambda_n\}$ плотно в $X^*$. Для каждого $n$ выберем $x_n$ с $\|x_n\|=1$ и $|\lambda_n(x_n)|=\|\lambda_n\|$.`,R`[[sup|Супремум]] может не достигаться. Функционал $a\mapsto\sum a_k2^{-k}$ на $c_0$ имеет норму 1, но значения 1 ни на одном единичном векторе $c_0$ не принимает. Множитель $1/2$ снимает проблему.`],
+  [R`Пусть $\{x_n\}$ счётное плотное подмножество $X$.`,R`Это то, что требуется доказать. Начинать нужно с условия: счётного плотного множества в $X^*$.`]],
+ [[R`Пусть $\mathcal{D}$ состоит из конечных линейных комбинаций $x_n$ с рациональными коэффициентами. $\mathcal{D}$ счётно, поэтому достаточно доказать, что $\mathcal{D}$ плотно в $X$.`,R`В комплексном случае берутся коэффициенты с рациональными вещественной и мнимой частями. Замыкание $\mathcal{D}$ совпадает с замкнутой линейной оболочкой $x_n$.`,1],
+  [R`Пусть $\mathcal{D}=\{x_n\}$. Оно счётно, поэтому достаточно доказать его плотность в $X$.`,R`Все $x_n$ лежат на единичной сфере, так что, например, точку $0$ они не приближают. Нужны линейные комбинации.`],
+  [R`Пусть $\mathcal{D}$ состоит из рациональных кратных вектора $x_1$.`,R`Одна прямая не плотна в пространстве размерности больше 1. Нужны все $x_n$.`]],
+ [[R`Если $\mathcal{D}$ не плотно, то по [[cor3|следствию 3]] найдутся $y\in X$ и $\lambda\in X^*$ с $\lambda(y)\ne0$ и $\lambda(x)=0$ для всех $x\in\mathcal{D}$.`,R`Следствие 3 применяется к замкнутой линейной оболочке $Z$ векторов $x_n$: точка $y\notin Z$ находится от неё на расстоянии $d>0$.`,1],
+  [R`Если $\mathcal{D}$ не плотно, то по [[baire|теореме Бэра]] у $\overline{\mathcal{D}}$ нет внутренних точек.`,R`Теорема Бэра здесь ничего не даёт. Нужен функционал, который «видит» точку вне $\overline{\mathcal{D}}$.`],
+  [R`Если $\mathcal{D}$ не плотно, возьмём $y\notin\overline{\mathcal{D}}$ и по [[cor2|следствию 2]] функционал $\lambda$ с $\lambda(y)=\|\lambda\|\|y\|$.`,R`Следствие 2 не гарантирует, что $\lambda$ равен нулю на $\mathcal{D}$, а это понадобится дальше.`]],
+ [[R`Так как $\{\lambda_n\}$ плотно в $X^*$, есть подпоследовательность $\lambda_{n_k}\to\lambda$ по норме.`,R`Плотность позволяет выбрать $\lambda_{n_k}$ с $\|\lambda-\lambda_{n_k}\|\lt1/k$.`,1],
+  [R`Так как $\{\lambda_n\}$ плотно в $X^*$, то $\lambda=\lambda_n$ при некотором $n$.`,R`Плотность не означает принадлежность: $\mathbb{Q}$ плотно в $\mathbb{R}$, но $\sqrt2\notin\mathbb{Q}$.`],
+  [R`Единичный шар $X^*$ компактен по норме, поэтому из $\lambda_n$ можно выбрать сходящуюся подпоследовательность.`,R`В бесконечномерном пространстве шар по норме не компактен. Здесь достаточно плотности.`]],
+ [[R`$\|\lambda-\lambda_{n_k}\|\ge|(\lambda-\lambda_{n_k})(x_{n_k})|=|\lambda_{n_k}(x_{n_k})|\ge\|\lambda_{n_k}\|/2$.`,R`Первое неравенство верно, потому что $\|x_{n_k}\|=1$. Равенство: $\lambda(x_{n_k})=0$, ведь $x_{n_k}\in\mathcal{D}$. Последнее неравенство: выбор $x_n$ на шаге 1.`,1],
+  [R`$\|\lambda-\lambda_{n_k}\|\le|(\lambda-\lambda_{n_k})(x_{n_k})|=|\lambda_{n_k}(x_{n_k})|$.`,R`Знак перевёрнут. Норма функционала является супремумом по единичным векторам, поэтому значение на одном векторе оценивает её снизу.`],
+  [R`$\|\lambda-\lambda_{n_k}\|\ge|(\lambda-\lambda_{n_k})(x_{n_k})|=|\lambda(x_{n_k})|\ge\|\lambda\|/2$.`,R`$\lambda(x_{n_k})=0$, потому что $x_{n_k}\in\mathcal{D}$. Пропадает как раз $\lambda$, а остаётся $\lambda_{n_k}$.`]],
+ [[R`Левая часть стремится к нулю, поэтому $\|\lambda_{n_k}\|\to0$; так как $\lambda_{n_k}\to\lambda$, получаем $\lambda=0$, что противоречит $\lambda(y)\ne0$. ∎`,R`Доказательство собрано: счётное $\mathcal{D}$ плотно, значит, $X$ сепарабельно.`,1],
+  [R`Левая часть стремится к нулю, поэтому $\lambda_{n_k}=0$ при всех $k$, противоречие.`,R`Из $\|\lambda_{n_k}\|\to0$ следует только малость норм. Противоречие получается для предела $\lambda$.`],
+  [R`Значит, $\|\lambda_{n_k}\|\to\infty$, что невозможно для сходящейся последовательности.`,R`Оценка даёт $\|\lambda_{n_k}\|\le2\|\lambda-\lambda_{n_k}\|\to0$, нормы стремятся к нулю.`]]
+]}];
 
-  let sl=null, sr=null, found=0;
-  function choose(side,b){
-    if(b.classList.contains('matched')) return;
-    if(side==='l'){ if(sl) sl.classList.remove('sel'); sl=b; }
-    else { if(sr) sr.classList.remove('sel'); sr=b; }
-    b.classList.add('sel');
-    if(sl && sr){
-      if(sl.dataset.i === sr.dataset.i){
-        sl.classList.remove('sel'); sr.classList.remove('sel');
-        sl.classList.add('matched'); sr.classList.add('matched');
-        sl=null; sr=null; found++;
-        if(found===cfg.pairs.length){
-          complete(cfg.id);
-          logAnswer(cfg.tab, cfg.title, 'все пары найдены', true);
-          feedback(true,'Все пары найдены.');
-          if(cfg.onDone) cfg.onDone();
-        }
-      }else{
-        const a=sl, b2=sr; sl=null; sr=null;
-        a.classList.remove('sel'); b2.classList.remove('sel');
-        a.classList.add('badmatch'); b2.classList.add('badmatch');
-        shake(card);
-        setTimeout(()=>{ a.classList.remove('badmatch'); b2.classList.remove('badmatch'); },700);
-      }
-    }
-  }
-  L.addEventListener('click',e=>{
-    if(e.target.closest('.term')) return;
-    const b=e.target.closest('.m'); if(b) choose('l',b);
-  });
-  R.addEventListener('click',e=>{
-    if(e.target.closest('.term')) return;
-    const b=e.target.closest('.m'); if(b) choose('r',b);
-  });
-  host.appendChild(card);
+/* ===================== ЛЕСТНИЦА ===================== */
+const LADDER=[{type:'ladder',kind:'Лестница · задача 19',cost:15,
+ q:R`Пусть $X$ является банаховым пространством относительно каждой из норм $\|\cdot\|_1$ и $\|\cdot\|_2$, и $\|x\|_1\le C\|x\|_2$ для всех $x$. Докажите, что найдётся $D$, для которого $\|x\|_2\le D\|x\|_1$ при всех $x$, то есть нормы [[equiv|эквивалентны]].`,
+ hints:[R`Нужна оценка в обратную сторону. Подумайте, какое отображение между $(X,\|\cdot\|_2)$ и $(X,\|\cdot\|_1)$ здесь самое естественное.`,
+  R`Рассмотрите тождественное отображение $I:(X,\|\cdot\|_2)\to(X,\|\cdot\|_1)$. Что неравенство $\|x\|_1\le C\|x\|_2$ говорит про $I$? Является ли $I$ биекцией?`,
+  R`$I$ линейно, ограничено и биективно, а оба пространства банаховы. Какая теорема из § III.5 говорит что-то об обратном к такому отображению?`,
+  R`По [[invmap|теореме об обратном отображении]] $I^{-1}$ непрерывно. Осталось записать, что значит ограниченность $I^{-1}:(X,\|\cdot\|_1)\to(X,\|\cdot\|_2)$, и указать, где использована полнота каждой из норм.`],
+ rubric:[R`Рассмотрено тождественное отображение $I$ и указано, из какой нормы в какую оно действует`,
+  R`Проверено, что $I$ линейно, ограничено (из условия) и биективно`,
+  R`Явно сказано, что полнота обеих норм нужна как условие [[invmap|теоремы об обратном отображении]]`,
+  R`Ограниченность $I^{-1}$ переписана в виде $\|x\|_2\le D\|x\|_1$ с $D=\|I^{-1}\|$`,
+  R`(Бонус) Приведён пример, где без полноты утверждение неверно`]}];
+
+/* ===================== ДВИЖОК ===================== */
+const LOG=[];let XP=0;const LESSONS=[];const RENDER={};let lastPT='mouse';
+const $=id=>document.getElementById(id);
+function md(s){return String(s||'').replace(/\[\[(\w+)\|([\s\S]+?)\]\]/g,(m,k,t)=>`<span class="term" data-t="${k}" tabindex="0">${t}</span>`);}
+function plain(s){return String(s||'').replace(/\[\[(\w+)\|([\s\S]+?)\]\]/g,'$2').replace(/<br\s*\/?>/g,' ').replace(/<\/li>/g,'; ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function tex(el){if(el&&window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'});}catch(e){}}}
+
+/* ---- подсказки ---- */
+const tip=$('tip');
+function showTip(el){
+ let html;
+ if(el.dataset.t){const g=GL[el.dataset.t];if(!g)return;html=`<div class="tt">${g[0]}</div><div>${g[1]}</div>`;}
+ else html=el.dataset.hint;
+ tip.innerHTML=html;tex(tip);tip.style.display='block';
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;
+ if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+ tip.style.left=x+'px';tip.style.top=y+'px';
 }
+function hideTip(){tip.style.display='none';}
+function tipTarget(e){return e.target&&e.target.closest?e.target.closest('[data-t],[data-hint]'):null;}
+document.addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse';},true);
+document.addEventListener('mouseover',e=>{if(lastPT==='touch')return;const t=tipTarget(e);if(t)showTip(t);});
+document.addEventListener('mouseout',e=>{const t=tipTarget(e);if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hideTip();});
+document.addEventListener('click',e=>{
+ const t=tipTarget(e);
+ if(t){if((lastPT==='touch'&&t.classList.contains('term'))||t.classList.contains('q')){e.preventDefault();e.stopPropagation();}showTip(t);return;}
+ if(!e.target.closest('#tip'))hideTip();
+},true);
+window.addEventListener('scroll',()=>{if(lastPT!=='touch')hideTip();},{passive:true});
 
-function buildTab1(){
-  const host = $('#t1-host');
-  T1_ITEMS.forEach(it=>singleChoice(host,it));
-  matchGame($('#t1-m1'),{
-    id:'mm1', tab:'1', title:'Найди пары: обозначения',
-    sub:'Раунд 1. Слева обозначения, справа их смысл. Нажмите по одной карточке с каждой стороны.',
-    pairs:PAIRS1,
-    onDone:()=>{ $('#t1-m2').hidden=false; }
-  });
-  matchGame($('#t1-m2'),{
-    id:'mm2', tab:'1', title:'Найди пары: утверждение и причина',
-    sub:'Раунд 2. Слева факт из главы, справа причина, по которой он верен.',
-    pairs:PAIRS2
-  });
+/* ---- урок ---- */
+function makeLesson(id,title,items,next,opts={}){
+ const root=$(id);
+ const L={id,root,title,items,next,idx:0,max:0,good:0,miss:false,...opts};
+ root.innerHTML=`<div class="lhead"><div class="lbar"><i></i></div><span class="cnt"></span><button class="glossbtn" type="button" data-hint="Словарик: только термины, которые встречаются на текущей карточке">📖 Термины</button></div><div class="gpanel" hidden></div><div class="card"></div><div class="foot"><div class="fmsg"></div><button class="btn" type="button" disabled>Проверить</button></div>`;
+ L.bar=root.querySelector('.lbar i');L.cnt=root.querySelector('.cnt');L.card=root.querySelector('.card');
+ L.gpanel=root.querySelector('.gpanel');L.foot=root.querySelector('.foot');L.fmsg=root.querySelector('.fmsg');L.btn=root.querySelector('.foot .btn');
+ root.querySelector('.glossbtn').onclick=()=>toggleGloss(L);
+ LESSONS.push(L);showItem(L);return L;
 }
+function toggleGloss(L){
+ if(!L.gpanel.hidden){L.gpanel.hidden=true;return;}
+ const els=[...L.card.querySelectorAll('.term'),...L.fmsg.querySelectorAll('.term')];
+ const keys=[...new Set(els.map(t=>t.dataset.t))].filter(k=>GL[k]);
+ L.gpanel.innerHTML=keys.length?`<div class="mut" style="font-weight:800;margin-bottom:4px">Термины этой карточки</div>`+keys.map(k=>`<div class="ge"><b>${GL[k][0]}</b>. ${GL[k][1]}</div>`).join(''):'<div class="mut">На этой карточке нет терминов из словаря.</div>';
+ tex(L.gpanel);L.gpanel.hidden=false;
+}
+function resetFoot(L){L.foot.className='foot';L.fmsg.innerHTML='';L.btn.disabled=true;L.btn.textContent='Проверить';L.btn.onclick=null;}
+function showItem(L){
+ L.miss=false;L.gpanel.hidden=true;resetFoot(L);L.foot.style.display='';
+ L.max=Math.max(L.max,L.idx);
+ L.bar.style.width=(L.idx/L.items.length*100)+'%';
+ if(L.idx>=L.items.length){celebrate(L);return;}
+ L.cnt.textContent=`${L.idx+1} / ${L.items.length}`;
+ const it=L.items[L.idx];L.card.innerHTML='';
+ const api={
+  enable(fn){L.btn.disabled=false;L.btn.textContent='Проверить';L.btn.onclick=()=>{const r=fn();if(r)result(L,r);};},
+  disable(){L.btn.disabled=true;L.btn.onclick=null;},
+  finish(r){result(L,r);},
+  log(q,a,right,ok){LOG.push({block:L.title,kind:plain(it.kind||''),q:plain(q),a:plain(a),right:plain(right),ok});}
+ };
+ RENDER[it.type](it,L.card,api,L);tex(L.card);updateGlobal();
+}
+function result(L,r){
+ if(!r.ok){L.miss=true;L.card.classList.remove('shake');void L.card.offsetWidth;L.card.classList.add('shake');}
+ L.foot.className='foot '+(r.ok?'ok':'bad');
+ L.fmsg.innerHTML=`<div class="fh">${r.ok?'✓ Верно!':'✗ Не совсем'}</div><div>${md(r.msg||'')}</div>`;tex(L.fmsg);
+ L.btn.disabled=false;const after=r.after;
+ L.btn.textContent=after==='retry'?'Попробовать ещё':'Дальше';
+ L.btn.onclick=()=>{
+  resetFoot(L);
+  if(after==='retry'){r.onRetry&&r.onRetry();}
+  else if(typeof after==='function'){after();tex(L.card);}
+  else{if(!L.miss){L.good++;XP+=10;}L.idx++;showItem(L);}
+ };
+}
+function celebrate(L){
+ L.max=L.items.length;L.bar.style.width='100%';L.cnt.textContent='✓';
+ const n=L.items.length,g=L.good,pct=Math.round(g/n*100);let em,head,txt;
+ if(L.ladder){const P=L.ladderPts||0;em=P>=85?'🏆':P>=55?'🎉':'💪';head='Ответ сдан!';txt=`Баллы за задачу: <b>${P}</b> из 100. Чтобы получить разбор, выгрузите ответы и отправьте файл LLM.`;}
+ else{em=pct>=90?'🏆':pct>=60?'🎉':'💪';head='Блок пройден!';txt=`С первой попытки: <b>${g}</b> из <b>${n}</b> (${pct}%). `+(pct>=90?'Почти без ошибок.':pct>=60?'Ошибки сохранены, их можно выгрузить экспортом.':'Пройдите блок ещё раз: варианты ответов перемешаются.');}
+ L.card.innerHTML=`<div class="celebr"><div class="big">${em}</div><h2>${head}</h2><p>${txt}</p><p class="mut">Опыт: ${XP} XP</p><div class="row"><button class="btn ghost" data-a="again" type="button">Пройти заново</button>${L.next?'<button class="btn" data-a="next" type="button">Следующий блок</button>':'<button class="btn" data-a="exp" type="button">Экспорт ответов</button>'}</div></div>`;
+ confetti(L.card.querySelector('.celebr'));
+ L.card.querySelector('[data-a=again]').onclick=()=>{L.idx=0;L.good=0;L.ladderPts=0;showItem(L);};
+ const nb=L.card.querySelector('[data-a=next]');if(nb)nb.onclick=()=>goTo(L.next[0],L.next[1]);
+ const eb=L.card.querySelector('[data-a=exp]');if(eb)eb.onclick=exportTxt;
+ resetFoot(L);L.foot.style.display='none';updateGlobal();
+}
+function confetti(box){const E=['🎉','⭐','✨','💚','🏅','🟩','🎊'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='conf';s.textContent=E[i%E.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*.8)+'s';box.appendChild(s);setTimeout(()=>s.remove(),3600);}}
 
-/* ==================== 2. В ТЕКСТЕ ==================== */
-const FRAG = {
-  f1:{
-    id:'frag1', tab:'2',
-    q:String.raw`Фрагмент $|\hat x(\lambda)|=|\lambda(x)|\le\|\lambda\|\,\|x\|$. Что он даёт?`,
-    opts:[
-      {t:String.raw`Оценку $\|\hat x\|\le\|x\|$: неравенство верно при всех $\|\lambda\|\le1$, поэтому супремум не больше $\|x\|$`, ok:true,
-       why:'Именно это и нужно для одной половины изометрии. Вторая половина потребует функционала, на котором оценка достигается.'},
-      {t:'Линейность $\\hat x$ по $\\lambda$', ok:false,
-       why:'Линейность — это $\\hat x(\\alpha\\lambda+\\beta\\mu)=\\alpha\\hat x(\\lambda)+\\beta\\hat x(\\mu)$. Она следует из линейности $\\lambda\\mapsto\\lambda(x)$ и здесь не обсуждается.'},
-      {t:'Полноту $X^{**}$', ok:false,
-       why:'О полноте речь не идёт. $X^{**}$ полно автоматически по теореме III.2, независимо от этой оценки.'}
-    ]
-  },
-  f2:{
-    id:'frag2', tab:'2',
-    q:String.raw`Ссылка «из теорем III.5 и III.6». Зачем она здесь?`,
-    opts:[
-      {t:String.raw`Это <span class="term" data-t="hahn">Хан — Банах</span> в вещественной и комплексной формах: он даёт функционал, который на векторе $x$ достигает нормы`, ok:true,
-       why:'III.5 — вещественный случай, III.6 — комплексный. Вместе они позволяют продолжить функционал с прямой $\\{tx\\}$ на всё $X$ без потери нормы.'},
-      {t:'Это теорема Банаха — Штейнгауза о равномерной ограниченности', ok:false,
-       why:'Она про семейства операторов и ничего не говорит о продолжении одного функционала.'},
-      {t:'Это теорема Бэра о категории', ok:false,
-       why:'Бэр даёт непустую внутренность в полном пространстве, а тут нужен конкретный функционал с конкретными значениями.'}
-    ]
-  },
-  f3:{
-    id:'frag3', tab:'2',
-    q:String.raw`Условие $\|\lambda\|=1$ и $\lambda(x)=\|x\|$. Почему без него не обойтись?`,
-    opts:[
-      {t:String.raw`Без него не получится оценка снизу: нужно, чтобы $|\hat x(\lambda)|$ равнялось $\|x\|$ при $\|\lambda\|\le1$`, ok:true,
-       why:'Супремум по шару достигается на этом функционале, поэтому $\\|\\hat x\\|\\ge\\|x\\|$.'},
-      {t:'Оно нужно, чтобы $x$ был единичным вектором', ok:false,
-       why:'$x$ может быть любым. Нормируется именно функционал, а не вектор.'},
-      {t:'Оно обеспечивает сепарабельность $X^*$', ok:false,
-       why:'Сепарабельность тут вообще не при чём, и теорема III.4 её не требует.'}
-    ]
-  },
-  f4:{
-    id:'frag4', tab:'2',
-    q:String.raw`Итог $\|\hat x\|=\|x\|$. Что это значит?`,
-    opts:[
-      {t:String.raw`Что $J$ сохраняет норму, то есть является <span class="term" data-t="isomt">изометрией</span> $X$ в $X^{**}$`, ok:true,
-       why:'Два противоположных неравенства сомкнулись. Рефлексивность — отдельный вопрос: там нужна ещё и сюръективность $J$.'},
-      {t:'Что $X$ рефлексивно', ok:false,
-       why:'Нет. Изометрия в подпространство не означает, что образ — это всё $X^{**}$. У $c_0$ вложение тоже изометрия, но сюръекции нет.'},
-      {t:'Что $X^{**}$ полно', ok:false,
-       why:'$X^{**}$ полно всегда по теореме III.2, это не следствие данной оценки.'}
-    ]
-  }
+/* ---- один ответ ---- */
+RENDER.mcq=(it,el,api)=>{
+ el.innerHTML=`${it.kind?`<div class="kind">${it.kind}</div>`:''}${it.ctx?`<div class="ctx">${md(it.ctx)}</div>`:''}<div class="prompt">${md(it.q)}</div><div class="opts"></div>`;
+ const box=el.querySelector('.opts');
+ let opts=it.o.map((o,i)=>({t:o[0],e:o[1],c:!!o[2],i}));if(!it.ordered)opts=shuffle(opts);
+ let sel=null,locked=false;
+ opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';
+  b.innerHTML=(it.ordered?`<span class="num">${o.i+1}</span>`:'')+`<span>${md(o.t)}</span>`;
+  b.onclick=()=>{if(locked)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=o;api.enable(check);};
+  o.b=b;box.appendChild(b);});
+ function check(){
+  locked=true;box.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const right=opts.find(o=>o.c);right.b.classList.add('ok');if(!sel.c)sel.b.classList.add('bad');
+  api.log(it.q+(it.ctx?' | Контекст: '+it.ctx:''),sel.t,right.t,sel.c);
+  let msg=sel.e||'';
+  if(!sel.c)msg+=`<div class="rightans">Верный ответ: ${md(right.t)}${right.e?`<br><span class="mut">${md(right.e)}</span>`:''}</div>`;
+  return{ok:sel.c,msg};
+ }
 };
 
-const T2_ITEMS = [
-{
-  id:'w1', tab:'2', tag:'зачем этот шаг',
-  q:String.raw`<div class="proof-box"><p>…выберем $x_n\in B_{n-1}\setminus\overline{A_n}$ и открытый шар $B_n$ с центром $x_n$ так, что $B_n\subset B_{n-1}$, $B_n\cap A_n=\varnothing$, а радиус $B_n$ меньше <span class="frag-static">$2^{1-n}$</span>.</p></div><p>Зачем нужна именно эта оценка радиуса?</p>`,
-  opts:[
-    {t:String.raw`Чтобы центры образовали <span class="term" data-t="cauchy">последовательность Коши</span>: сумма радиусов мажорируется геометрической прогрессией, поэтому $\rho(x_n,x_m)\to0$`, ok:true,
-     why:'Пустоты внутренности и вложенность нужны для другого: чтобы точка не попала ни в одно $A_n$. Радиусы отвечают ровно за фундаментальность.'},
-    {t:'Чтобы шары не пересекались с $A_n$; без этого нельзя применить полноту', ok:false,
-     why:'С $A_n$ шары не пересекаются по условию $B_n\\cap A_n=\\varnothing$. Полноте это безразлично.'},
-    {t:'Чтобы объединение шаров было ограниченным', ok:false,
-     why:'Ограниченность объединения здесь нигде не используется.'}
-  ]
-},
-{
-  id:'w2', tab:'2', tag:'зачем этот шаг',
-  q:String.raw`<div class="proof-box"><p>В теореме III.2: $|\,\|A_n\|-\|A_m\|\,|\le\|A_n-A_m\|$, значит, последовательность $\{\|A_n\|\}$ — <span class="term" data-t="cauchy">Коши</span> в $\mathbb R$ и сходится к некоторому $C$.</p></div><p>Какую роль играет эта строчка?</p>`,
-  opts:[
-    {t:String.raw`Даёт число $C$, через которое потом оценивается $\|Ax\|\le C\|x\|$. Так доказывается ограниченность предела`, ok:true,
-     why:'Без этой строчки было бы непонятно, чем ограничить норму $A$: предел норм и оказывается нужной константой. В конце выясняется, что $C=\\|A\\|$.'},
-    {t:'Доказывает, что предел $A$ линеен', ok:false,
-     why:'Линейность получается предельным переходом в $A_n(\\alpha x+\\beta y)$ при фиксированных $x,y$, нормы тут не участвуют.'},
-    {t:'Показывает, что $Y$ полно', ok:false,
-     why:'Полнота $Y$ — гипотеза теоремы, её не доказывают.'}
-  ]
-}
+/* ---- пары ---- */
+RENDER.match=(it,el,api)=>{
+ el.innerHTML=`<div class="kind">${it.kind}</div><div class="prompt">${md(it.q)}</div><div class="mgrid"><div class="mL"></div><div class="mR"></div></div><div class="mhint mut"></div>`;
+ const Lc=el.querySelector('.mL'),Rc=el.querySelector('.mR'),hint=el.querySelector('.mhint');
+ let selL=null,done=0,mist=0;const wrongs=[];
+ const mk=(o,col,side)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=md(o.t);
+  b.onclick=()=>{
+   if(b.classList.contains('ok'))return;
+   if(side==='L'){Lc.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL={o,b};hint.textContent='';return;}
+   if(!selL){hint.textContent='Сначала выберите элемент в левой колонке.';return;}
+   if(selL.o.i===o.i){selL.b.classList.remove('sel');selL.b.classList.add('ok');b.classList.add('ok');selL.b.disabled=b.disabled=true;selL=null;done++;if(done===it.pairs.length)fin();}
+   else{mist++;wrongs.push(plain(selL.o.t)+' ↔ '+plain(o.t));const sb=selL.b;b.classList.add('bad');sb.classList.add('bad');
+    el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');setTimeout(()=>{b.classList.remove('bad');sb.classList.remove('bad');},550);}
+  };col.appendChild(b);};
+ shuffle(it.pairs.map((p,i)=>({t:p[0],i}))).forEach(o=>mk(o,Lc,'L'));
+ shuffle(it.pairs.map((p,i)=>({t:p[1],i}))).forEach(o=>mk(o,Rc,'R'));
+ function fin(){
+  api.log(it.kind+': сопоставление',mist?'ошибочные попытки: '+wrongs.join('; '):'все пары без ошибок',it.pairs.map(p=>plain(p[0])+' ↔ '+plain(p[1])).join('; '),mist===0);
+  api.finish({ok:mist===0,msg:(mist===0?'Все пары найдены без ошибок.':`Все пары найдены, ошибочных попыток: ${mist}.`)+(it.e?' '+it.e:'')});
+ }
+};
+
+/* ---- кликабельный текст ---- */
+RENDER.frag=(it,el,api)=>{
+ el.innerHTML=`<div class="kind">${it.kind}</div><div class="prompt">${md(it.q)}</div><div class="fragtext"></div><div class="fragpop" hidden></div><div class="fragstat"></div>`;
+ const tx=el.querySelector('.fragtext'),pop=el.querySelector('.fragpop'),st=el.querySelector('.fragstat');
+ const n=it.frags.length;let answered=0,firstOk=0;
+ const upd=()=>st.textContent=`Разобрано фрагментов: ${answered} из ${n}`;upd();
+ it.frags.forEach(f=>{const s=document.createElement('span');s.className='frag';s.innerHTML=md(f.t);tx.appendChild(s);tx.appendChild(document.createTextNode(' '));
+  s.onclick=()=>open(f,s);});
+ function open(f,s){
+  tx.querySelectorAll('.frag').forEach(x=>x.classList.remove('act'));s.classList.add('act');pop.hidden=false;
+  if(f.res){pop.innerHTML=`<div class="mut">Этот фрагмент уже разобран.</div>${md(f.res)}`;tex(pop);return;}
+  pop.innerHTML=`<div class="mut" style="font-weight:800">Что делает этот фрагмент?</div><div class="po"></div>`;
+  const po=pop.querySelector('.po');const os=shuffle(f.o.map(o=>({t:o[0],e:o[1],c:!!o[2]})));
+  os.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=md(o.t);o.b=b;
+   b.onclick=()=>{
+    po.querySelectorAll('.opt').forEach(x=>x.disabled=true);const right=os.find(x=>x.c);right.b.classList.add('ok');
+    if(!o.c){b.classList.add('bad');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}else firstOk++;
+    s.classList.remove('act');s.classList.add(o.c?'fok':'fbad');answered++;upd();
+    f.res=`<div style="margin-top:6px">${o.c?'✓ ':'✗ '}${o.e}${o.c?'':'<br><b>Верно:</b> '+right.t+'. '+right.e}</div>`;
+    po.insertAdjacentHTML('afterend',md(f.res));tex(pop);
+    api.log(it.q+' | Фрагмент: '+f.t,o.t,right.t,o.c);
+    if(answered===n)api.finish({ok:firstOk===n,msg:`Разобраны все фрагменты, верно с первого раза: ${firstOk} из ${n}.`});
+   };po.appendChild(b);});
+  tex(pop);
+ }
+};
+
+/* ---- пропуски ---- */
+RENDER.gap=(it,el,api)=>{
+ const parts=it.text.split('@@'),ans=[];let html='';
+ parts.forEach((p,i)=>{if(i%2){html+=`<span class="gap" data-g="${ans.length}"></span>`;ans.push(p);}else html+=md(p);});
+ el.innerHTML=`<div class="kind">${it.kind}</div><div class="prompt">${md(it.q)}</div><div class="gaptext">${html}</div><div class="banklbl mut">Банк слов <span class="q" data-hint="Перетащите карточку в пропуск. Нажатие ставит карточку в первый свободный пропуск, нажатие на поставленную карточку возвращает её сюда. Карточка, брошенная на занятый пропуск, меняется с ним местами.">?</span></div><div class="bank"></div>`;
+ const bank=el.querySelector('.bank'),gaps=[...el.querySelectorAll('.gap')];let locked=false;
+ shuffle(ans.concat(it.extra||[])).forEach(w=>{const c=document.createElement('span');c.className='wcard';c.dataset.w=w;c.innerHTML=md(w);bank.appendChild(c);attach(c);});
+ const where=c=>c.parentElement.classList.contains('gap')?c.parentElement:bank;
+ function put(c,target){
+  if(target===bank)bank.appendChild(c);
+  else{const other=target.querySelector('.wcard'),src=where(c);if(other&&other!==c){(src===bank?bank:src).appendChild(other);}target.appendChild(c);}
+  if(gaps.every(g=>g.querySelector('.wcard')))api.enable(check);else api.disable();
+ }
+ function attach(c){
+  c.addEventListener('pointerdown',e=>{
+   if(locked||(e.button&&e.button!==0))return;
+   const sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;
+   const move=ev=>{
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;ghost=c.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);c.classList.add('dragging');hideTip();}
+    if(moved){ev.preventDefault();ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+'px';ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+'px';
+     const t=document.elementFromPoint(ev.clientX,ev.clientY);const g=t&&t.closest('.gap');gaps.forEach(x=>x.classList.toggle('over',x===g));}
+   };
+   const up=ev=>{
+    document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    if(moved){ghost.remove();c.classList.remove('dragging');gaps.forEach(x=>x.classList.remove('over'));
+     const t=document.elementFromPoint(ev.clientX,ev.clientY);const g=t&&t.closest('.gap');
+     if(g&&gaps.includes(g))put(c,g);else if(t&&t.closest('.bank')===bank)put(c,bank);}
+    else if(ev.type==='pointerup'){if(where(c)===bank){const em=gaps.find(g=>!g.querySelector('.wcard'));if(em)put(c,em);}else put(c,bank);}
+   };
+   document.addEventListener('pointermove',move,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  });
+ }
+ function check(){
+  locked=true;let ok=true;const user=[];
+  gaps.forEach((g,i)=>{const w=g.querySelector('.wcard').dataset.w;user.push(w);
+   if(w===ans[i])g.classList.add('ok');else{ok=false;g.classList.add('bad');const s=document.createElement('span');s.className='corr';s.innerHTML=' → '+md(ans[i]);g.after(s);tex(s);}});
+  api.log(it.q+' | Текст: '+it.text.replace(/@@([\s\S]+?)@@/g,'[___]'),user.join(' | '),ans.join(' | '),ok);
+  return{ok,msg:(ok?'Все пропуски заполнены верно. ':'Неверные пропуски отмечены красным, рядом стоит верное слово. ')+it.e};
+ }
+};
+
+/* ---- сборка ---- */
+RENDER.build=(it,el,api)=>{
+ el.innerHTML=`<div class="kind">${it.kind}</div><div class="prompt">${md(it.goal)}</div><ol class="built"></ol><div class="stepn"></div><div class="opts"></div>`;
+ const built=el.querySelector('.built'),stepn=el.querySelector('.stepn'),box=el.querySelector('.opts');let k=0;
+ function stage(){
+  const opts=shuffle(it.seq[k].map(o=>({t:o[0],e:o[1],c:!!o[2]})));let sel=null;
+  stepn.textContent=`Шаг ${k+1} из ${it.seq.length}: выберите следующую строку`;box.innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=md(o.t);o.b=b;
+   b.onclick=()=>{if(b.disabled)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=o;api.enable(check);};box.appendChild(b);});
+  function check(){
+   const right=opts.find(o=>o.c);
+   api.log(plain(it.goal)+` | шаг ${k+1}`,sel.t,right.t,sel.c);
+   if(sel.c){
+    box.querySelectorAll('.opt').forEach(x=>x.disabled=true);sel.b.classList.add('ok');
+    const li=document.createElement('li');li.innerHTML=md(sel.t);built.appendChild(li);tex(li);
+    const last=k+1>=it.seq.length;
+    return{ok:true,msg:sel.e,after:last?undefined:()=>{k++;stage();}};
+   }
+   sel.b.classList.remove('sel');sel.b.classList.add('bad');sel.b.disabled=true;box.querySelectorAll('.opt').forEach(x=>{if(x!==sel.b)x.disabled=true;});
+   return{ok:false,msg:sel.e,after:'retry',onRetry:()=>{box.querySelectorAll('.opt').forEach(x=>{if(!x.classList.contains('bad'))x.disabled=false;});}};
+  }
+  tex(box);
+ }
+ stage();
+};
+
+/* ---- лестница ---- */
+RENDER.ladder=(it,el,api,L)=>{
+ let used=0,locked=false;const cost=it.cost;
+ el.innerHTML=`<div class="kind">${it.kind}</div><div class="prompt">${md(it.q)}</div><div class="score">Баллы за задачу: <b class="pts">100</b> <span class="q" data-hint="В начале 100 баллов, каждая открытая подсказка снимает ${cost}. Подсказки идут от самой общей к самой подробной и открываются только по порядку.">?</span></div><textarea class="ans" placeholder="Запишите доказательство своими словами (не короче пары предложений)"></textarea><div class="mut" style="font-size:13px">Формулы можно писать в TeX между знаками доллара, ниже появится предпросмотр.</div><div class="preview"></div><div class="hints"></div><div class="rub"></div>`;
+ const ta=el.querySelector('.ans'),pv=el.querySelector('.preview'),hb=el.querySelector('.hints'),pts=el.querySelector('.pts'),rub=el.querySelector('.rub');
+ function rh(){
+  hb.innerHTML=it.hints.map((h,i)=>i<used||locked?`<div class="hintbox open"><b>Подсказка ${i+1}</b><div>${md(h)}</div></div>`:i===used?`<div class="hintbox"><button class="btn ghost small" type="button">Открыть подсказку ${i+1} (−${cost} баллов)</button></div>`:`<div class="hintbox lock">🔒 Подсказка ${i+1} откроется после подсказки ${i}</div>`).join('');
+  const b=hb.querySelector('button');if(b)b.onclick=()=>{used++;pts.textContent=100-used*cost;rh();};tex(hb);
+ }
+ rh();let tm;
+ ta.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{pv.textContent=ta.value;tex(pv);},300);if(ta.value.trim().length>=30)api.enable(check);else api.disable();};
+ function check(){
+  locked=true;ta.readOnly=true;const P=100-used*cost;L.ladderPts=P;XP+=Math.round(P/10);
+  api.log(it.q,ta.value+` [открыто подсказок: ${used} из ${it.hints.length}; баллы: ${P}]`,'Критерии: '+it.rubric.map(plain).join('; '),null);
+  rub.innerHTML=`<div class="rubric"><b>Самопроверка: отметьте, что есть в вашем ответе</b>${it.rubric.map(r=>`<label><input type="checkbox"> ${md(r)}</label>`).join('')}</div>`;tex(rub);rh();
+  return{ok:true,msg:`Ответ сохранён, баллы: ${P}. Сверьте его с критериями под полем ответа. Экспорт добавит ваш текст и промпт для проверки в LLM.`};
+ }
+};
+
+/* ===================== ГЕОМЕТРИЯ ===================== */
+const PV=[1,1.25,1.5,2,3,4,Infinity],TOL=0.0015,GEO_N=3;
+function nrm(v,p){const a=Math.abs(v[0]),b=Math.abs(v[1]);if(p===Infinity)return Math.max(a,b);if(p===1)return a+b;return Math.pow(Math.pow(a,p)+Math.pow(b,p),1/p);}
+function cj(p){return p===1?Infinity:p===Infinity?1:p/(p-1);}
+function fp(p){return p===Infinity?'∞':(Math.round(p*100)/100).toString();}
+function ball(p){const pts=[];for(let k=0;k<360;k++){const t=k*Math.PI/180,v=[Math.cos(t),Math.sin(t)],n=nrm(v,p);pts.push([v[0]/n,v[1]/n]);}return pts;}
+function clip(poly,a,b,c){const out=[];for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length],f1=a*P[0]+b*P[1]-c,f2=a*Q[0]+b*Q[1]-c;if(f1>0)out.push(P);if((f1>0)!==(f2>0)){const t=f1/(f1-f2);out.push([P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])]);}}return out;}
+const sv=(v,Rr)=>[150+v[0]*140/Rr,150-v[1]*140/Rr];
+const pth=(pts,Rr)=>pts.map((p,i)=>(i?'L':'M')+sv(p,Rr).map(n=>n.toFixed(1)).join(' ')).join(' ')+'Z';
+function axes(Rr,lx,ly,hint){const o=sv([0,0],Rr),one=sv([1,1],Rr);
+ return `<line x1="8" y1="${o[1]}" x2="292" y2="${o[1]}" stroke="#bbb" stroke-width="1.5"/><line x1="${o[0]}" y1="8" x2="${o[0]}" y2="292" stroke="#bbb" stroke-width="1.5"/>
+ <text x="282" y="${o[1]-6}" font-size="14" fill="#777" data-hint="${hint}">${lx}</text><text x="${o[0]+6}" y="20" font-size="14" fill="#777" data-hint="${hint}">${ly}</text>
+ <text x="${one[0]-3}" y="${o[1]+15}" font-size="11" fill="#aaa">1</text><text x="${o[0]-12}" y="${one[1]+4}" font-size="11" fill="#aaa">1</text>`;}
+const H={
+ ball:R`Единичный шар $\{z:\|z\|_p\le1\}$. Его форма и есть норма: при $p=1$ ромб, при $p=2$ круг, при $p=\infty$ квадрат.`,
+ red:R`Точки шара, где $\lambda(z)>1$. Раз они есть, $\|\lambda\|=\sup_{\|z\|\le1}\lambda(z)>1$.`,
+ line:R`Прямая $\lambda(z)=1$: на всех её точках функционал равен единице. Она проходит через $\hat x$, потому что $\lambda(\hat x)=1$. Зелёная, если опорная; красная, если режет шар.`,
+ arr:R`Направление роста $\lambda$; оно перпендикулярно прямой $\lambda=1$.`,
+ xh:R`Точка $\hat x$ на единичной сфере: $\|\hat x\|_p=1$.`,
+ dball:R`Единичный шар сопряжённой нормы $\|\cdot\|_q$, $1/p+1/q=1$. Функционалы внутри него или на границе имеют норму не больше 1.`,
+ dline:R`Все функционалы $\mu$ с $\mu(\hat x)=1$. При повороте направления точка $\lambda$ едет по этой прямой. Нормирующие функционалы находятся там, где прямая касается шара $\ell_q$.`,
+ lam:R`Функционал $\lambda(z)=\lambda_1z_1+\lambda_2z_2$, изображённый точкой $(\lambda_1,\lambda_2)$.`,
+ ax:R`Координаты точки $z=(z_1,z_2)$ в $X=\mathbb{R}^2$.`, dax:R`Коэффициенты функционала $\lambda=(\lambda_1,\lambda_2)$.`
+};
+const GT=[
+ {name:'Задача 1',p:3,th:35,ph:-25,lock:true,text:R`Шар круглый ($p=2$), точка $\hat x$ зафиксирована. Поворачивайте функционал $\lambda$ ползунком направления, пока прямая $\lambda=1$ не перестанет резать шар, и нажмите «Проверить».`,
+  win:R`При $p=2$ подходит одно направление: $\lambda$ смотрит туда же, куда $\hat x$. Это функционал из [[cor2|следствия 2]]: $\|\lambda\|=1$ и $\lambda(\hat x)=\|\hat x\|=1$.`},
+ {name:'Задача 2',p:0,th:0,ph:-70,lock:true,multi:true,text:R`Шар ромбом ($p=1$), точка $\hat x=(1,0)$ стоит в вершине. Найдите две разные опорные прямые, направления которых отличаются хотя бы на $20^\circ$. Каждую засчитывайте кнопкой «Проверить».`,
+  win:R`В вершине ромба опорных прямых много: годится любое направление от $-45^\circ$ до $45^\circ$. [[hb|Теорема Хана-Банаха]] гарантирует существование нормирующего функционала, но не единственность. Справа видно почему: прямая $\mu(\hat x)=1$ ложится на целую сторону квадрата $\ell_\infty$.`},
+ {name:'Задача 3',p:6,th:22,ph:30,lock:true,text:R`Шар квадратом ($p=\infty$), точка $\hat x$ на правой стороне. Сколько здесь опорных прямых? Найдите подходящую и проверьте.`,
+  win:R`На плоской грани опорная прямая одна, это сама грань. Зато один и тот же функционал $\lambda=(1,0)$ нормирует все точки этой грани. Справа $\lambda$ попал в вершину ромба $\ell_1$: здесь картина зеркальна задаче 2.`},
+ {name:'Свободно',p:3,th:60,ph:60,lock:false,free:true,text:R`Свободный режим: меняйте $p$, точку $\hat x$ и направление $\lambda$. Проверьте, при каких $p$ и в каких точках опорная прямая единственна.`}
 ];
-
-function buildTab2(){
-  $$('#frag-proof .frag').forEach(f=>{
-    f.addEventListener('click',()=>{
-      if(f.classList.contains('solved')) return;
-      const key = f.dataset.f;
-      const cfg = FRAG[key];
-      const panel = $('#frag-panel');
-      panel.innerHTML = '';
-      singleChoice(panel, {
-        id:cfg.id, tab:cfg.tab, tag:'фрагмент доказательства',
-        q:cfg.q, opts:cfg.opts,
-        onCorrect:()=>{ f.classList.add('solved'); }
-      });
-      typeset(panel);
-      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-  });
-  const host = $('#t2-host');
-  T2_ITEMS.forEach(it=>singleChoice(host,it));
+const G={t:0,p:3,th:35,ph:-25,found:[],done:new Set(),state:null};
+function gdraw(){
+ const p=PV[G.p],q=cj(p),th=G.th*Math.PI/180,ph=G.ph*Math.PI/180;
+ const d=[Math.cos(th),Math.sin(th)],nd=nrm(d,p),xh=[d[0]/nd,d[1]/nd];
+ const u=[Math.cos(ph),Math.sin(ph)],s=u[0]*xh[0]+u[1]*xh[1],valid=s>0.02;
+ let lam=null,dn=Infinity,ok=false;if(valid){lam=[u[0]/s,u[1]/s];dn=nrm(lam,q);ok=dn<=1+TOL;}
+ G.state={xh,lam,dn,ok,valid,p,q};
+ const R1=1.6,B=ball(p);
+ let h=`<defs><marker id="arrX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a560e8"/></marker></defs>`+axes(R1,'z₁','z₂',H.ax);
+ h+=`<path d="${pth(B,R1)}" fill="#ddf4ff" stroke="#1cb0f6" stroke-width="2.5" data-hint="${H.ball}"/>`;
+ if(valid&&!ok){const cl=clip(B,lam[0],lam[1],1);if(cl.length>2)h+=`<path d="${pth(cl,R1)}" fill="#ea2b2b" fill-opacity=".45" data-hint="${H.red}"/>`;}
+ if(valid){const pr=[-u[1],u[0]],A=sv([xh[0]+4*pr[0],xh[1]+4*pr[1]],R1),Bp=sv([xh[0]-4*pr[0],xh[1]-4*pr[1]],R1),X0=sv(xh,R1),X1=sv([xh[0]+.4*u[0],xh[1]+.4*u[1]],R1);
+  h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${Bp[0]}" y2="${Bp[1]}" stroke="${ok?'#58a700':'#ea2b2b'}" stroke-width="3.5" data-hint="${H.line}"/>`;
+  h+=`<line x1="${X0[0]}" y1="${X0[1]}" x2="${X1[0]}" y2="${X1[1]}" stroke="#a560e8" stroke-width="3" marker-end="url(#arrX)" data-hint="${H.arr}"/>`;}
+ const X0=sv(xh,R1);
+ h+=`<circle cx="${X0[0]}" cy="${X0[1]}" r="7" fill="#3c3c3c" stroke="#fff" stroke-width="2" data-hint="${H.xh}"/><text x="${X0[0]-22}" y="${X0[1]-10}" font-size="16" font-weight="800" fill="#3c3c3c">x̂</text>`;
+ $('svgX').innerHTML=h;
+ const R2=2.2,Bq=ball(q);
+ h=axes(R2,'λ₁','λ₂',H.dax)+`<path d="${pth(Bq,R2)}" fill="#f6ecff" stroke="#a560e8" stroke-width="2.5" data-hint="${H.dball}"/>`;
+ const n2=xh[0]*xh[0]+xh[1]*xh[1],m0=[xh[0]/n2,xh[1]/n2],dl=Math.sqrt(n2),dir=[-xh[1]/dl,xh[0]/dl];
+ const D1=sv([m0[0]+8*dir[0],m0[1]+8*dir[1]],R2),D2=sv([m0[0]-8*dir[0],m0[1]-8*dir[1]],R2);
+ h+=`<line x1="${D1[0]}" y1="${D1[1]}" x2="${D2[0]}" y2="${D2[1]}" stroke="#999" stroke-width="2" stroke-dasharray="6 5" data-hint="${H.dline}"/>`;
+ if(valid){let P=lam,far=false;const mx=Math.max(Math.abs(P[0]),Math.abs(P[1]));if(mx>R2*.95){P=[P[0]*R2*.95/mx,P[1]*R2*.95/mx];far=true;}
+  const S=sv(P,R2);h+=`<circle cx="${S[0]}" cy="${S[1]}" r="7" fill="${ok?'#58a700':'#ea2b2b'}" stroke="#fff" stroke-width="2" data-hint="${H.lam}"/><text x="${S[0]+9}" y="${S[1]-9}" font-size="15" font-weight="800" fill="#3c3c3c">${far?'λ (дальше)':'λ'}</text>`;}
+ $('svgD').innerHTML=h;
+ $('pv').textContent=fp(p);$('thv').textContent=G.th+'°';$('phv').textContent=G.ph+'°';
+ const rd=$('rdD'),rs=$('rdS');
+ rd.textContent=valid?`‖λ‖_q = ${dn.toFixed(4)}   (q = ${fp(q)})`:'‖λ‖_q не определена: λ(x̂) ≤ 0';
+ rd.className=valid&&ok?'good':'badv';
+ rs.textContent=!valid?'стрелка смотрит от x̂':ok?'прямая опорная':'прямая режет шар';rs.className=valid&&ok?'good':'badv';
+}
+function gfoot(ok,msg){const f=$('geoFoot');f.className='foot '+(ok===null?'':ok?'ok':'bad');$('geoMsg').innerHTML=msg?`<div class="fh">${ok?'✓ Верно!':'✗ Не совсем'}</div><div>${md(msg)}</div>`:'';tex($('geoMsg'));
+ if(ok===false){const c=$('geoCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}}
+function failText(S){return !S.valid?R`При таком направлении $\lambda(\hat x)\le0$, и нормировать $\lambda(\hat x)=1$ нельзя. Поверните стрелку ближе к $\hat x$.`:R`Прямая режет шар: в красных точках $\lambda(z)>1$, поэтому $\|\lambda\|_q=${S.dn.toFixed(4)}>1$. Поворачивайте, пока красная область не исчезнет.`;}
+function gcheck(){
+ const T=GT[G.t],S=G.state;let ok=S.valid&&S.ok,text;
+ if(T.free){text=ok?R`Прямая опорная: $\|\lambda\|_q=1=\lambda(\hat x)$. Попробуйте найти рядом другое подходящее направление: если оно есть, нормирующий функционал не единственен.`:failText(S);}
+ else if(T.multi){
+  if(!ok)text=failText(S);
+  else if(G.found.some(f=>Math.abs(f-G.ph)<20)){ok=false;text=R`Эта прямая (или почти такая же) уже засчитана. Нужно направление, отличающееся хотя бы на $20^\circ$.`;}
+  else{G.found.push(G.ph);if(G.found.length>=2){text=T.win;G.done.add(G.t);}else text=R`Первая опорная прямая найдена (направление $${G.ph}^\circ$). Найдите вторую.`;}
+ } else {text=ok?T.win:failText(S);if(ok)G.done.add(G.t);}
+ LOG.push({block:'Геометрия',kind:T.name,q:plain(T.text),a:`p=${fp(S.p)}, угол x̂=${G.th}°, направление λ=${G.ph}°, ‖λ‖_q=${S.valid?S.dn.toFixed(4):'—'}`,right:'прямая λ=1 должна быть опорной: ‖λ‖_q=1',ok});
+ if(ok)XP+=T.free?0:5;gfoot(ok,text);updateGlobal();
+}
+function setTask(i){
+ G.t=i;const T=GT[i];G.p=T.p;G.th=T.th;G.ph=T.ph;G.found=[];
+ $('pS').value=G.p;$('thS').value=G.th;$('phS').value=G.ph;
+ $('pS').disabled=$('thS').disabled=T.lock;
+ ['ctrlP','ctrlTh'].forEach(id=>{$(id).classList.toggle('locked',T.lock);$(id).dataset.hint=T.lock?R`В этой задаче $p$ и $\hat x$ зафиксированы. В свободном режиме их можно менять.`:'';if(!T.lock)delete $(id).dataset.hint;});
+ $('geoTask').innerHTML=md(T.text);tex($('geoTask'));
+ document.querySelectorAll('#geoTabs .spill').forEach((b,k)=>b.classList.toggle('on',k===i));
+ gfoot(null,'');gdraw();
+}
+function initGeo(){
+ $('geoTabs').innerHTML=GT.map((t,i)=>`<button class="spill" type="button" data-i="${i}">${t.name}</button>`).join('');
+ $('geoTabs').querySelectorAll('.spill').forEach(b=>b.onclick=()=>setTask(+b.dataset.i));
+ const inp=()=>{G.p=+$('pS').value;G.th=+$('thS').value;G.ph=+$('phS').value;gfoot(null,'');gdraw();};
+ ['pS','thS','phS'].forEach(id=>$(id).addEventListener('input',inp));
+ $('phM').onclick=()=>{$('phS').value=Math.max(-180,G.ph-1);inp();};
+ $('phP').onclick=()=>{$('phS').value=Math.min(180,G.ph+1);inp();};
+ $('geoCheck').onclick=gcheck;setTask(0);
 }
 
-/* ==================== 3. ИДЕИ ==================== */
-const T3_ITEMS = [
-{
-  id:'i1', tab:'3', tag:'полнота',
-  q:'В определении банахова пространства требуют полноту. Что сломается, если её убрать?',
-  opts:[
-    {t:String.raw`Теоремы, опирающиеся на <span class="term" data-t="baire">Бэра</span>: равномерная ограниченность, открытое отображение, замкнутый график. И определение перестанет ловить важные примеры`, ok:true,
-     why:String.raw`Норма задаёт расстояние и без полноты. Полнота — отдельное свойство метрики, и именно её отсутствие рушит всё, где нужно найти непустую внутренность или предел вложенных шаров.`},
-    {t:'Ничего, полнота нужна только для красоты определения', ok:false,
-     why:String.raw`Тогда $C[0,1]$ с нормой $\|\cdot\|_1$ пришлось бы считать банаховым, а это не так: пополнение строго больше.`},
-    {t:'Без полноты норма перестанет удовлетворять неравенству треугольника', ok:false,
-     why:'Неравенство треугольника — часть определения нормы, к полноте оно отношения не имеет.'}
-  ]
-},
-{
-  id:'i2', tab:'3', tag:'Хан — Банах',
-  q:String.raw`Почему в теореме Хана — Банаха стоит функция $p$, а не норма?`,
-  opts:[
-    {t:String.raw`Норма — частный случай. $p$ бывает <span class="term" data-t="hahn">сублинейной</span> и несимметричной, и этого хватает для оценки $\Lambda(x)\le p(x)$`, ok:true,
-     why:String.raw`В следствиях берут $p(x)=\|\lambda\|\,\|x\|$ и получают продолжение с сохранением нормы. Общая форма нужна, чтобы одной теоремой закрыть сразу много случаев.`},
-    {t:'Потому что в комплексном случае нормы не бывает', ok:false,
-     why:String.raw`Бывает. В теореме III.6 стоит $p$ с условием $p(\alpha x+\beta y)\le|\alpha|p(x)+|\beta|p(y)$ — это оценка на модуль, она слабее нормы.`},
-    {t:'Потому что $p$ должна быть линейной', ok:false,
-     why:String.raw`Сублинейность слабее линейности: $p(\alpha x+(1-\alpha)y)\le\alpha p(x)+(1-\alpha)p(y)$ — это выпуклость плюс положительная однородность.`}
-  ]
-},
-{
-  id:'i3', tab:'3', tag:'изометрия',
-  q:String.raw`Почему в теореме III.4 не хватает одной оценки $\|\hat x\|\le\|x\|$?`,
-  opts:[
-    {t:String.raw`Без обратной оценки $J$ было бы только сжатием. Равенство даёт функционал с $\|\lambda\|=1$ и $\lambda(x)=\|x\|$`, ok:true,
-     why:'Изометрия — это равенство норм. Односторонняя оценка сохранила бы непрерывность, но не расстояния.'},
-    {t:'Обратная оценка нужна, чтобы $J$ было линейным', ok:false,
-     why:String.raw`Линейность $J$ следует из линейности $\lambda\mapsto\lambda(x)$ и от норм не зависит.`},
-    {t:'Обратная оценка вытекает из полноты $X^{**}$ автоматически', ok:false,
-     why:'Полнота даёт существование предела, но не оценку снизу. Без Хана — Банаха нормы могли бы разъехаться.'}
-  ]
-},
-{
-  id:'i4', tab:'3', tag:'рефлексивность',
-  q:String.raw`Что мешает $c_0$ быть <span class="term" data-t="refl">рефлексивным</span>, если $c_0^{**}=\ell_\infty$?`,
-  opts:[
-    {t:String.raw`Каноническое вложение попадает в $c_0\subset\ell_\infty$ и не сюръективно: постоянная последовательность $1$ лежит в $\ell_\infty$, но не в $c_0$`, ok:true,
-     why:'Рефлексивность — это сюръективность именно $J$, а не совпадение мощностей или размерностей.'},
-    {t:'$c_0$ рефлексивно, в тексте опечатка', ok:false,
-     why:String.raw`Рефлексивность означала бы $J(c_0)=\ell_\infty$, а это не так.`},
-    {t:'$c_0$ не банахово пространство', ok:false,
-     why:String.raw`$c_0$ полно: это замкнутое подпространство $\ell_\infty$.`}
-  ]
-},
-{
-  id:'i5', tab:'3', tag:'теорема III.7',
-  q:String.raw`Теорема III.7 говорит: из сепарабельности $X^*$ следует сепарабельность $X$. Почему обратное неверно?`,
-  opts:[
-    {t:String.raw`$X=\ell_1$ сепарабельно, а $X^*=\ell_\infty$ — нет`, ok:true,
-     why:'Контрпример стандартный, и из него же следует, что $\\ell_1$ не может быть сопряжённым к $\\ell_\\infty$.'},
-    {t:'Обратное тоже верно, просто доказывается длинно', ok:false,
-     why:String.raw`Нет: $\ell_1^*=\ell_\infty$ несепарабельно.`},
-    {t:'Потому что $\\ell_1$ неполно', ok:false,
-     why:String.raw`$\ell_1$ полно: это $L^1$ по считающей мере на $\mathbb N$.`}
-  ]
-},
-{
-  id:'i6', tab:'3', tag:'замкнутый график',
-  q:String.raw`Что даёт <span class="term" data-t="closedgraph">теорема о замкнутом графике</span> на практике?`,
-  opts:[
-    {t:String.raw`Проверять непрерывность проще: достаточно, чтобы из $x_n\to x$ и $Tx_n\to y$ следовало $y=Tx$. Это (а)+(b)⇒(c) вместо (а)⇒(b)+(c)`, ok:true,
-     why:'Условие слабее, а вывод тот же. Отсюда же оценка нормы оператора через норму в $X\\oplus Y$.'},
-    {t:'Она позволяет не проверять линейность $T$', ok:false,
-     why:'Линейность — гипотеза теоремы, без неё утверждение неверно.'},
-    {t:'Она говорит, что всякий линейный оператор с замкнутым графиком определён на плотном подпространстве', ok:false,
-     why:'Наоборот: теорема требует, чтобы $T$ было определено на всём $X$. На плотном подпространстве она не работает.'}
-  ]
-}
-];
+/* ===================== ВКЛАДКИ, ПРОГРЕСС, ЭКСПОРТ ===================== */
+function updateGlobal(){let tot=GEO_N,done=G.done.size;LESSONS.forEach(L=>{tot+=L.items.length;done+=Math.min(L.max,L.items.length);});
+ $('gfill').style.width=(done/tot*100)+'%';$('xp').textContent=XP+' XP';}
+function setSub(sec,sub){const S=$(sec);S.querySelectorAll('.spill').forEach(b=>b.classList.toggle('on',b.dataset.sub===sub));S.querySelectorAll('.lesson').forEach(l=>l.hidden=l.id!==sub);hideTip();}
+function goTo(sec,sub){document.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===sec));if(sub)setSub(sec,sub);window.scrollTo({top:0,behavior:'smooth'});hideTip();}
+const PROMPT=`Ты преподаватель функционального анализа. Ниже ответы студента на упражнения по главе III «Банаховы пространства»: определения и примеры банаховых пространств, сопряжённые и вторые сопряжённые пространства, рефлексивность, теорема Хана-Банаха и её следствия, прямые суммы и факторпространства, теорема Бэра о категории и её следствия (принцип равномерной ограниченности, теоремы об открытом и обратном отображении, теорема о замкнутом графике, теорема Хеллингера-Теплица).
 
-function buildTab3(){
-  const host = $('#t3-host');
-  T3_ITEMS.forEach(it=>singleChoice(host,it));
+Что нужно сделать:
+1. По каждому пункту проверь ответ студента. Поле «Автопроверка» заполнено программой; если считаешь его ошибочным, скажи об этом.
+2. Для неверных ответов объясни ошибку в одном-двух предложениях и назови определение или теорему, которую стоит повторить.
+3. Развёрнутые ответы (пометка «не проверялось») разбери по шагам: верны ли ссылки на теоремы, выполнены ли их условия (особенно полнота), нет ли пробелов в логике. Оцени каждый по шкале 0-10 с учётом числа открытых подсказок.
+4. В конце перечисли темы, которые студент знает уверенно, три темы для повторения и две-три задачи для закрепления (только условия, без решений).
+Пиши по-русски, формулы в TeX.`;
+function exportTxt(){
+ const lines=[PROMPT,'','==== ОТВЕТЫ СТУДЕНТА ====',`Дата: ${new Date().toLocaleString('ru-RU')}`,`Записей: ${LOG.length}`,''];
+ if(!LOG.length)lines.push('(Ответов пока нет.)');
+ LOG.forEach((r,i)=>{lines.push(`#${i+1}. [${r.block}] ${r.kind}`,'Вопрос: '+r.q,'Ответ студента: '+r.a,'Эталон: '+r.right,'Автопроверка: '+(r.ok===true?'верно':r.ok===false?'неверно':'не проверялось (развёрнутый ответ)'),'');});
+ const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='banach_chapter3_answers.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 
-/* ==================== 4. НАЙДИ ОШИБКУ ==================== */
-function buildTab4(){
-  const host = $('#flaw-stages');
-
-  function stage1(){
-    host.innerHTML='';
-    singleChoice(host,{
-      id:'fl1', tab:'4', tag:'шаг 1 из 3 · где ошибка',
-      q:'В каком пункте доказательство ломается?',
-      opts:[
-        {t:'(3)', ok:true, why:'Дальше проверим, что именно не так с этим сопоставлением.'},
-        {t:'(2)', ok:false, why:'Непрерывный функционал действительно определяется значениями на плотном множестве: если $\\lambda=0$ на $D$, то $\\lambda=0$ всюду в силу непрерывности. Пункт верен.'},
-        {t:'(4)', ok:false, why:'Оба утверждения в пункте (4) верны сами по себе: $\\mathbb C^{\\mathbb N}$ с покоординатной сходимостью сепарабельно, подпространство наследует сепарабельность. Проблема раньше.'}
-      ],
-      onCorrect:()=>{ setTimeout(stage2,500); }
-    });
-  }
-
-  function stage2(){
-    host.innerHTML='';
-    singleChoice(host,{
-      id:'fl2', tab:'4', tag:'шаг 2 из 3 · в чём она',
-      q:'Что не так с сопоставлением $\\lambda\\mapsto(\\lambda(d_1),\\lambda(d_2),\\dots)$?',
-      opts:[
-        {t:String.raw`Это инъекция, но не гомеоморфизм: в $\mathbb C^{\mathbb N}$ сходимость покоординатная, а норма в $X^*$ требует равномерной сходимости на единичном шаре. Сепарабельность образа в чужой топологии ничего не говорит о $X^*$`, ok:true,
-         why:'Слабая поточечная сходимость на плотном множестве не влечёт сходимости по норме оператора.'},
-        {t:'Функционал определяется значениями на $D$, только если $D$ замкнуто', ok:false,
-         why:'Наоборот: для определения по непрерывности нужно как раз плотное множество. Замкнутость тут ни при чём.'},
-        {t:'$\\mathbb C^{\\mathbb N}$ на самом деле несепарабельно, поэтому вывод не проходит', ok:false,
-         why:'Как раз оно сепарабельно (финитные рациональные последовательности плотны в покоординатной топологии). Ошибка не в этом.'}
-      ],
-      onCorrect:()=>{ setTimeout(stage3,500); }
-    });
-  }
-
-  function stage3(){
-    host.innerHTML='';
-    singleChoice(host,{
-      id:'fl3', tab:'4', tag:'шаг 3 из 3 · как исправить',
-      q:'Как привести рассуждение в порядок?',
-      opts:[
-        {t:String.raw`Отказаться от утверждения: верно обратное — сепарабельность $X^*$ влечёт сепарабельность $X$ (теорема III.7). Контрпример: $X=\ell_1$, $X^*=\ell_\infty$`, ok:true,
-         why:'Заодно получается вывод: $\\ell_1$ не может быть сопряжённым к $\\ell_\\infty$, иначе $\\ell_\\infty$ было бы сепарабельно.'},
-        {t:'Потребовать, чтобы $D$ было плотно в $X^*$, а не в $X$', ok:false,
-         why:'Тогда доказывать нечего: плотное множество в $X^*$ — это и есть сепарабельность $X^*$.'},
-        {t:String.raw`Заменить $\mathbb C^{\mathbb N}$ на $\ell_\infty$: оно сепарабельно, и топология сохранится`, ok:false,
-         why:'Двойная ошибка: $\\ell_\\infty$ как раз несепарабельно, а инъекция всё равно не стала бы гомеоморфизмом.'}
-      ]
-    });
-  }
-
-  stage1();
-}
-
-/* ==================== 5. ПРОПУСКИ ==================== */
-const GAP_TEXT = String.raw`<p>Полное <span class="gap" data-gap="g1"></span> линейное пространство называют <span class="gap" data-gap="g2"></span>. Ограниченные непрерывные функции образуют в $L^\infty(\mathbb R)$ <span class="gap" data-gap="g3"></span> подпространство: равномерный предел непрерывных функций <span class="gap" data-gap="g4"></span>. А функции с компактным носителем полного пространства не дают: пополнение $\mathcal K(\mathbb R)$ — это <span class="gap" data-gap="g5"></span>, и оно уже не совпадает с $C(\mathbb R)$.</p>
-<p>Сопряжённое к $c_0$ — это <span class="gap" data-gap="g6"></span>, поэтому второе сопряжённое — <span class="gap" data-gap="g7"></span>, и каноническое вложение не сюръективно: $c_0$ <span class="gap" data-gap="g8"></span>.</p>
-<p>Две нормы на одном пространстве эквивалентны, если каждая мажорирует другую с точностью до <span class="gap" data-gap="g9"></span>. Тогда пополнения по этим нормам <span class="gap" data-gap="g10"></span>.</p>`;
-
-const GAP_CARDS = [
-  {id:'cn1', gap:'g1', label:'нормированное'},
-  {id:'cn2', gap:'g2', label:'банаховым'},
-  {id:'cn3', gap:'g3', label:'замкнутое'},
-  {id:'cn4', gap:'g4', label:'непрерывен'},
-  {id:'cn5', gap:'g5', label:String.raw`$C_0(\mathbb R)$`},
-  {id:'cn6', gap:'g6', label:String.raw`$\ell_1$`},
-  {id:'cn7', gap:'g7', label:String.raw`$\ell_\infty$`},
-  {id:'cn8', gap:'g8', label:'не рефлексивно'},
-  {id:'cn9', gap:'g9', label:'константы'},
-  {id:'cn10', gap:'g10', label:'изоморфны'},
-  {id:'cx1', gap:null, label:'сепарабельным'},
-  {id:'cx2', gap:null, label:String.raw`$\ell_2$`}
-];
-
-function makeDraggable(card){
-  let ghost=null, offX=0, offY=0, sx=0, sy=0, moved=false, active=false;
-
-  card.addEventListener('pointerdown', e=>{
-    if(card.dataset.locked) return;
-    active = true; moved = false; sx = e.clientX; sy = e.clientY;
-    const r = card.getBoundingClientRect();
-    offX = e.clientX - r.left;
-    offY = e.clientY - r.top;
-    ghost = card.cloneNode(true);
-    ghost.classList.add('ghost');
-    ghost.style.width = r.width+'px';
-    ghost.style.left = r.left+'px';
-    ghost.style.top = r.top+'px';
-    document.body.appendChild(ghost);
-    card.classList.add('dragging');
-    e.preventDefault();
-    window.addEventListener('pointermove', onMove, {passive:false});
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
-  });
-
-  function onMove(e){
-    if(!active) return;
-    if(Math.abs(e.clientX-sx)>7 || Math.abs(e.clientY-sy)>7) moved = true;
-    if(ghost){
-      ghost.style.left = (e.clientX-offX)+'px';
-      ghost.style.top = (e.clientY-offY)+'px';
-    }
-    highlightAt(e.clientX,e.clientY);
-    e.preventDefault();
-  }
-
-  function onUp(e){
-    if(!active) return;
-    active = false;
-    window.removeEventListener('pointermove',onMove);
-    window.removeEventListener('pointerup',onUp);
-    window.removeEventListener('pointercancel',onUp);
-    if(ghost){ ghost.remove(); ghost = null; }
-    card.classList.remove('dragging');
-    clearHighlight();
-
-    const under = document.elementFromPoint(e.clientX,e.clientY);
-    const gap = under && under.closest ? under.closest('.gap') : null;
-    if(gap){ placeInGap(card,gap); return; }
-
-    if(!moved){
-      const parentGap = card.parentElement && card.parentElement.classList.contains('gap')
-        ? card.parentElement : null;
-      if(parentGap){
-        if(!card.dataset.locked){ returnToBank(card); parentGap.classList.remove('filled'); delete parentGap.dataset.card; }
-      }else{
-        const target = selectedGap() || firstEmptyGap();
-        if(target) placeInGap(card,target);
-      }
-    }
-  }
-}
-
-function placeInGap(card,gap){
-  if(!gap || gap.dataset.locked==='1') return;
-  const bank = $('#gap-bank');
-  const existing = gap.querySelector('.card2');
-  if(existing && existing !== card){
-    if(existing.dataset.locked) return;
-    bank.appendChild(existing);
-    existing.classList.remove('locked');
-  }
-  if(card.parentElement && card.parentElement.classList.contains('gap')){
-    card.parentElement.classList.remove('filled');
-    delete card.parentElement.dataset.card;
-  }
-  gap.appendChild(card);
-  gap.classList.add('filled');
-  gap.classList.remove('sel','bad','need');
-  gap.dataset.card = card.dataset.cid;
-  $$('.gap.sel').forEach(g=>g.classList.remove('sel'));
-}
-
-function returnToBank(card){
-  const bank = $('#gap-bank');
-  if(card.parentElement && card.parentElement.classList.contains('gap')){
-    const g = card.parentElement;
-    g.classList.remove('filled');
-    delete g.dataset.card;
-  }
-  bank.appendChild(card);
-}
-
-function selectedGap(){ return $('#gap-text .gap.sel'); }
-function firstEmptyGap(){
-  return $$('#gap-text .gap').filter(g=>!g.querySelector('.card2') && !g.classList.contains('ok'))[0] || null;
-}
-function highlightAt(x,y){
-  clearHighlight();
-  const el = document.elementFromPoint(x,y);
-  const g = el && el.closest ? el.closest('.gap') : null;
-  if(g && !g.dataset.locked) g.classList.add('over');
-}
-function clearHighlight(){ $$('.gap.over').forEach(g=>g.classList.remove('over')); }
-
-function buildTab5(){
-  const text = $('#gap-text');
-  text.innerHTML = GAP_TEXT;
-  GAP_CARDS.forEach(c=>{
-    if(!c.gap) return;
-    const g = text.querySelector('[data-gap="'+c.gap+'"]');
-    if(g) g.dataset.ans = c.id;
-  });
-  const bank = $('#gap-bank');
-  shuffle(GAP_CARDS.slice()).forEach(c=>{
-    const el = document.createElement('div');
-    el.className = 'card2';
-    el.dataset.cid = c.id;
-    el.dataset.gap = c.gap || '';
-    el.innerHTML = c.label;
-    bank.appendChild(el);
-    makeDraggable(el);
-  });
-  text.addEventListener('click', e=>{
-    const g = e.target.closest('.gap');
-    if(!g) return;
-    if(g.querySelector('.card2')) return;
-    if(g.dataset.locked==='1') return;
-    $$('.gap.sel').forEach(x=>x.classList.remove('sel'));
-    g.classList.add('sel');
-  });
-
-  $('#gap-check').onclick = ()=>{
-    const bank2 = $('#gap-bank');
-    let all = true, empty = 0;
-    $$('#gap-text .gap').forEach(g=>{
-      if(g.dataset.locked==='1') return;
-      const card = g.querySelector('.card2');
-      if(!card){
-        empty++; all = false;
-        g.classList.add('need');
-        setTimeout(()=>g.classList.remove('need'),600);
-        return;
-      }
-      if(card.dataset.cid === g.dataset.ans){
-        g.classList.add('ok');
-        g.dataset.locked = '1';
-        card.dataset.locked = '1';
-        card.classList.add('locked');
-      }else{
-        all = false;
-        g.classList.add('bad');
-        shake(g);
-        setTimeout(()=>{
-          g.classList.remove('bad','filled');
-          delete g.dataset.card;
-          bank2.appendChild(card);
-        },700);
-      }
-    });
-    if(all){
-      complete('gf');
-      logAnswer('5','Заполнить пропуски','все пропуски верны',true);
-      feedback(true,'Все пропуски на месте.');
-    }else{
-      feedback(false, empty ? 'Остались пустые пропуски.' : 'Неверные карточки вернулись в банк.');
-    }
-  };
-}
-
-/* ==================== 6. ГЕОМЕТРИЯ ==================== */
-const GEO = { x:0.62, y:0.62, p:2, zoom:1, all:true };
-const SVGNS = 'http://www.w3.org/2000/svg';
-
-function mk(tag,attrs,text){
-  const n = document.createElementNS(SVGNS,tag);
-  if(attrs) for(const k in attrs) n.setAttribute(k,attrs[k]);
-  if(text!=null) n.textContent = text;
-  return n;
-}
-
-function lpPath(p,S,cx,cy){
-  const pts=[];
-  for(let i=0;i<=240;i++){
-    const t = i*Math.PI/120;
-    const ct=Math.cos(t), st=Math.sin(t);
-    const x = Math.sign(ct)*Math.pow(Math.abs(ct),2/p);
-    const y = Math.sign(st)*Math.pow(Math.abs(st),2/p);
-    pts.push((cx+x*S).toFixed(2)+' '+(cy-y*S).toFixed(2));
-  }
-  return 'M'+pts.join('L')+'Z';
-}
-
-function geoDraw(){
-  const svg = $('#plot');
-  if(!svg) return;
-  const cx=210, cy=210, S=80*GEO.zoom;
-  svg.innerHTML = '';
-  const R = 205/S;
-
-  const gGrid = mk('g',{});
-  for(let k=-20;k<=20;k++){
-    if(Math.abs(k)>R) continue;
-    if(k===0) continue;
-    gGrid.appendChild(mk('line',{x1:cx+k*S,y1:cy-205,x2:cx+k*S,y2:cy+205,stroke:'#eef4f8','stroke-width':1}));
-    gGrid.appendChild(mk('line',{x1:cx-205,y1:cy-k*S,x2:cx+205,y2:cy-k*S,stroke:'#eef4f8','stroke-width':1}));
-    gGrid.appendChild(mk('text',{x:cx+k*S,y:cy+16,'text-anchor':'middle','font-size':11,fill:'#a4b8c6','font-family':'system-ui'},String(k)));
-    if(k!==0) gGrid.appendChild(mk('text',{x:cx-8,y:cy-k*S+4,'text-anchor':'end','font-size':11,fill:'#a4b8c6','font-family':'system-ui'},String(k)));
-  }
-  svg.appendChild(gGrid);
-
-  svg.appendChild(mk('line',{x1:cx-210,y1:cy,x2:cx+210,y2:cy,stroke:'#cfdee8','stroke-width':1.5}));
-  svg.appendChild(mk('line',{x1:cx,y1:cy-210,x2:cx,y2:cy+210,stroke:'#cfdee8','stroke-width':1.5}));
-
-  if(GEO.all){
-    svg.appendChild(mk('path',{d:`M${cx+S} ${cy}L${cx} ${cy-S}L${cx-S} ${cy}L${cx} ${cy+S}Z`,fill:'none',stroke:'#f0a02a','stroke-width':2,'stroke-dasharray':'6 5'}));
-    svg.appendChild(mk('circle',{cx:cx,cy:cy,r:S,fill:'none',stroke:'#9b6fd6','stroke-width':2,'stroke-dasharray':'6 5'}));
-    svg.appendChild(mk('rect',{x:cx-S,y:cy-S,width:2*S,height:2*S,fill:'none',stroke:'#14b8a6','stroke-width':2,'stroke-dasharray':'6 5'}));
-  }
-
-  svg.appendChild(mk('path',{d:lpPath(GEO.p,S,cx,cy),fill:'rgba(88,167,0,.07)',stroke:'#58a700','stroke-width':3,'stroke-linejoin':'round'}));
-
-  const px = cx + GEO.x*S, py = cy - GEO.y*S;
-  svg.appendChild(mk('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'#ea2b2b','stroke-width':1.2,'stroke-dasharray':'4 4',opacity:.55}));
-  svg.appendChild(mk('circle',{cx:px,cy:py,r:11,fill:'#ea2b2b',stroke:'#fff','stroke-width':3}));
-  svg.appendChild(mk('text',{x:px+16,y:py-10,'font-size':12,fill:'#c22',"font-family":'system-ui','font-weight':700},'P'));
-  svg.appendChild(mk('text',{x:cx+206,y:cy-10,'text-anchor':'end','font-size':12,fill:'#9fb3c1','font-family':'system-ui'},'x'));
-  svg.appendChild(mk('text',{x:cx+9,y:cy-204,'text-anchor':'start','font-size':12,fill:'#9fb3c1','font-family':'system-ui'},'y'));
-
-  geoVals();
-}
-
-function geoVals(){
-  const x=GEO.x, y=GEO.y;
-  const n1 = Math.abs(x)+Math.abs(y);
-  const n2 = Math.hypot(x,y);
-  const ni = Math.max(Math.abs(x),Math.abs(y));
-  const np = Math.pow(Math.pow(Math.abs(x),GEO.p)+Math.pow(Math.abs(y),GEO.p), 1/GEO.p);
-  const f = v => v.toFixed(2);
-  $('#v1').textContent = f(n1);
-  $('#v2').textContent = f(n2);
-  $('#v3').textContent = f(ni);
-  $('#v4').textContent = f(np);
-  $('#vpsub').textContent = GEO.p.toFixed(1);
-}
-
-function buildTab6(){
-  const svg = $('#plot');
-  if(!svg) return;
-  const cx=210, cy=210;
-
-  function svgPoint(ev){
-    const pt = svg.createSVGPoint();
-    pt.x = ev.clientX; pt.y = ev.clientY;
-    return pt.matrixTransform(svg.getScreenCTM().inverse());
-  }
-  function setFromEvent(ev){
-    const p = svgPoint(ev);
-    const S = 80*GEO.zoom;
-    let x = (p.x-cx)/S, y = (cy-p.y)/S;
-    GEO.x = Math.max(-2.4, Math.min(2.4, x));
-    GEO.y = Math.max(-2.4, Math.min(2.4, y));
-    geoDraw();
-  }
-
-  let dragging = false;
-  svg.addEventListener('pointerdown', e=>{
-    dragging = true;
-    try{ svg.setPointerCapture(e.pointerId); }catch(err){}
-    setFromEvent(e);
-    e.preventDefault();
-  });
-  svg.addEventListener('pointermove', e=>{ if(dragging){ setFromEvent(e); e.preventDefault(); } });
-  svg.addEventListener('pointerup', ()=>{ dragging=false; });
-  svg.addEventListener('pointercancel', ()=>{ dragging=false; });
-
-  $('#pslider').addEventListener('input', e=>{
-    GEO.p = parseFloat(e.target.value);
-    $('#pval').textContent = GEO.p.toFixed(1) + (GEO.p>9.4 ? ' (почти квадрат)' : '');
-    geoDraw();
-  });
-  $('#zoom').addEventListener('input', e=>{
-    GEO.zoom = parseFloat(e.target.value);
-    geoDraw();
-  });
-  $('#showall').addEventListener('change', e=>{
-    GEO.all = e.target.checked;
-    geoDraw();
-  });
-
-  $$('[data-check]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const task = btn.dataset.check;
-      const card = btn.closest('.geo-task');
-      const msg = card.querySelector('.msg');
-      const x=GEO.x, y=GEO.y;
-      const n1 = Math.abs(x)+Math.abs(y);
-      const n2 = Math.hypot(x,y);
-      const ni = Math.max(Math.abs(x),Math.abs(y));
-      const f = v=>v.toFixed(2);
-
-      if(task==='1'){
-        const ok = Math.abs(n1-1)<0.08 && Math.abs(n2-1)<0.08 && Math.abs(ni-1)<0.08;
-        if(ok){
-          msg.textContent = 'Готово. Это точки на осях: там все три нормы совпадают.';
-          complete('g1');
-          logAnswer('6','Точка, где все три нормы равны 1','найдена',true);
-          feedback(true,'Точка на оси — все три нормы равны.');
-        }else{
-          msg.textContent = `Сейчас ‖P‖₁=${f(n1)}, ‖P‖₂=${f(n2)}, ‖P‖∞=${f(ni)}. Нужно ровно 1 у всех трёх.`;
-          shake(card);
-          feedback(false,'Пока не совпало.');
-        }
-      }else{
-        const ok = Math.abs(ni-1)<0.08 && Math.abs(n1-2)<0.08;
-        if(ok){
-          msg.textContent = 'Верно: это угол квадрата, там ‖P‖∞ = 1, а ‖P‖₁ доходит до 2.';
-          complete('g2');
-          logAnswer('6','Точка с ‖P‖∞=1 и ‖P‖₁=2','найдена',true);
-          feedback(true,'Угол квадрата.');
-        }else{
-          msg.textContent = `Сейчас ‖P‖∞=${f(ni)}, ‖P‖₁=${f(n1)}. Нужно 1 и 2.`;
-          shake(card);
-          feedback(false,'Ещё нет.');
-        }
-      }
-    });
-  });
-
-  $('#pval').textContent = '2.0';
-  geoDraw();
-
-  singleChoice($('#t6-host'),{
-    id:'g3', tab:'6', tag:'включения шаров',
-    q:'Какая цепочка включений верна для единичных шаров в $\\mathbb R^2$?',
-    opts:[
-      {t:String.raw`$B_1\subset B_2\subset B_\infty$`, ok:true,
-       why:String.raw`$\|x\|_\infty\le\|x\|_2\le\|x\|_1$. Чем меньше норма, тем больше шар: ромб $B_1$ самый маленький, квадрат $B_\infty$ самый большой.`},
-      {t:String.raw`$B_\infty\subset B_2\subset B_1$`, ok:false,
-       why:'Наоборот. Квадрат содержит окружность, а окружность содержит ромб.'},
-      {t:String.raw`$B_2\subset B_1\subset B_\infty$`, ok:false,
-       why:'Окружность не влезает в ромб: точка $(0.7,0.7)$ лежит внутри окружности, но её норма $\\ell_1$ равна $1.4$.'}
-    ]
-  });
-}
-
-/* ==================== 7. ДОКАЗАТЕЛЬСТВО ==================== */
-const PROOF_STEPS = [
-{
-  prompt:'С чего начинается доказательство?',
-  line:String.raw`Положим $B_n=\{x\in X:\ \|Tx\|_Y\le n\}$ для всех $T\in\mathcal F$.`,
-  opts:[
-    {t:String.raw`Положим $B_n=\{x\in X:\ \|Tx\|_Y\le n\}$ для всех $T\in\mathcal F$.`, ok:true, why:''},
-    {t:String.raw`Положим $B_n=\{T\in\mathcal F:\ \|T\|\le n\}$.`, ok:false,
-     why:'Так мы ограничиваем сами операторы, а это и есть то, что нужно доказать. Теорема Бэра работает с множествами в пространстве $X$.'},
-    {t:String.raw`Положим $B_n=\{x\in X:\ \|x\|_X\le n\}$.`, ok:false,
-     why:'Эти шары ничего не знают об операторах: из них не следует равномерная ограниченность семейства.'}
-  ]
-},
-{
-  prompt:'Что даёт условие теоремы?',
-  line:String.raw`Каждый $x\in X$ попадает в какое-то $B_n$, значит $X=\bigcup_{n=1}^{\infty}B_n$.`,
-  opts:[
-    {t:String.raw`Каждый $x\in X$ попадает в какое-то $B_n$, значит $X=\bigcup_{n=1}^{\infty}B_n$.`, ok:true, why:''},
-    {t:'Каждое $B_n$ открыто, значит объединение открыто.', ok:false,
-     why:'Открытость здесь неверна и не нужна. Нужно покрытие, к которому применима теорема Бэра.'},
-    {t:'Каждое $B_n$ ограничено, значит $X$ ограничено.', ok:false,
-     why:'Пространство $X$ неограничено (если оно не нулевое), и ограниченность $B_n$ ничего не даёт.'}
-  ]
-},
-{
-  prompt:'Почему к этому покрытию применима теорема Бэра?',
-  line:String.raw`Каждое $B_n$ замкнуто: это пересечение прообразов $T^{-1}\big[\{y:\|y\|_Y\le n\}\big]$, а прообраз замкнутого при непрерывном $T$ замкнут.`,
-  opts:[
-    {t:String.raw`Каждое $B_n$ замкнуто: это пересечение прообразов $T^{-1}[\{y:\|y\|_Y\le n\}]$, а прообраз замкнутого при непрерывном $T$ замкнут.`, ok:true, why:''},
-    {t:'Каждое $B_n$ нигде не плотно, потому что это пересечение замкнутых множеств.', ok:false,
-     why:'Нигде не плотность — это пустота внутренности. Пересечение замкнутых может быть чем угодно, например всем пространством.'},
-    {t:'Каждое $B_n$ компактно, потому что замкнуто и ограничено.', ok:false,
-     why:'В бесконечномерном банаховом пространстве замкнутый шар не компактен. Это работает только в $\\mathbb R^n$.'}
-  ]
-},
-{
-  prompt:'Что именно даёт Бэр?',
-  line:String.raw`По теореме Бэра одно из $B_n$ не может быть нигде не плотным, то есть содержит шар $B(x_0,\varepsilon)$.`,
-  opts:[
-    {t:String.raw`По теореме Бэра одно из $B_n$ не может быть нигде не плотным, то есть содержит шар $B(x_0,\varepsilon)$.`, ok:true, why:''},
-    {t:'По теореме Бэра все $B_n$ имеют внутренние точки.', ok:false,
-     why:'Бэр даёт непустую внутренность хотя бы у одного замыкания. Утверждать это про все $B_n$ нельзя.'},
-    {t:'По теореме Хана — Банаха в $B_n$ найдётся шар.', ok:false,
-     why:'Хан — Банах продолжает функционалы, шаров он не ищет.'}
-  ]
-},
-{
-  prompt:'Как из шара получить оценку нормы оператора?',
-  line:String.raw`Если $\|x\|_X<\varepsilon$, то $x+x_0\in B_n$, поэтому $\|Tx\|\le\|T(x+x_0)\|+\|Tx_0\|\le 2n$ для всех $T\in\mathcal F$.`,
-  opts:[
-    {t:String.raw`Если $\|x\|_X<\varepsilon$, то $x+x_0\in B_n$, поэтому $\|Tx\|\le\|T(x+x_0)\|+\|Tx_0\|\le 2n$ для всех $T\in\mathcal F$.`, ok:true, why:''},
-    {t:String.raw`Если $\|x\|_X<\varepsilon$, то $\|Tx\|\le n$, потому что $x+x_0$ лежит в $B_n$.`, ok:false,
-     why:'Нужно ещё вычесть $Tx_0$: из $x+x_0\\in B_n$ следует только $\\|T(x+x_0)\\|\\le n$, а $\\|Tx_0\\|\\le n$ добавляет ещё $n$.'},
-    {t:'Отсюда следует, что семейство $\\mathcal F$ конечно.', ok:false,
-     why:'Равномерная ограниченность не требует конечности семейства: важна общая константа.'}
-  ]
-},
-{
-  prompt:'Последний шаг.',
-  line:String.raw`Значит $\|T\|\le 2n/\varepsilon$ при всех $T\in\mathcal F$, то есть семейство норм ограничено.`,
-  opts:[
-    {t:String.raw`Значит $\|T\|\le 2n/\varepsilon$ при всех $T\in\mathcal F$, то есть семейство норм ограничено.`, ok:true, why:''},
-    {t:'Значит каждый $T\\in\\mathcal F$ непрерывен.', ok:false,
-     why:'Непрерывность дана с самого начала: $\\mathcal F$ состоит из ограниченных операторов.'},
-    {t:'Значит $X$ конечномерно.', ok:false,
-     why:'Теорема верна в любом банаховом пространстве, конечномерность не нужна.'}
-  ]
-}
-];
-
-function buildTab7(){
-  const wrap = $('#proof-wrap');
-  const lines = $('#proof-lines');
-  let i = 0, errors = 0;
-
-  function addLine(html){
-    const d = document.createElement('div');
-    d.className = 'stepline';
-    d.innerHTML = html;
-    lines.appendChild(d);
-    typeset(d);
-  }
-
-  function render(){
-    if(i >= PROOF_STEPS.length){
-      const done = document.createElement('div');
-      done.className = 'proof-done';
-      done.textContent = 'Доказательство собрано. Ошибок по пути: ' + errors + '.';
-      wrap.appendChild(done);
-      complete('pr1');
-      logAnswer('7','Собрать доказательство теоремы III.9','собрано, ошибок: '+errors, errors===0);
-      feedback(true,'Доказательство собрано.');
-      return;
-    }
-    const st = PROOF_STEPS[i];
-    const box = document.createElement('div');
-    box.className = 'stepbox';
-    box.innerHTML = `<div class="step-h">Шаг ${i+1}. ${st.prompt}</div><div class="opts"></div><div class="explain" hidden></div>`;
-    const opts = box.querySelector('.opts');
-    st.opts.forEach(o=>{
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'opt';
-      b.innerHTML = `<span class="opt-t">${o.t}</span>`;
-      b.onclick = ev=>{
-        if(ev.target.closest && ev.target.closest('.term')) return;
-        if(box.dataset.answered) return;
-        if(o.ok){
-          box.dataset.answered = '1';
-          Array.prototype.forEach.call(opts.children, x=>x.disabled = true);
-          b.classList.add('correct');
-          addLine(st.line);
-          i++;
-          box.classList.add('done');
-          setTimeout(()=>{ box.remove(); render(); }, 650);
-        }else{
-          errors++;
-          b.classList.add('wrong');
-          b.disabled = true;
-          shake(box);
-          const ex = box.querySelector('.explain');
-          ex.hidden = false;
-          ex.innerHTML = o.why || 'Не то.';
-          typeset(ex);
-          logAnswer('7', 'Шаг '+(i+1)+': '+st.prompt, o.t, false);
-          feedback(false,'Не то.');
-        }
-      };
-      opts.appendChild(b);
-    });
-    wrap.appendChild(box);
-    typeset(box);
-  }
-  render();
-}
-
-/* ==================== 8. ЛЕСТНИЦА ==================== */
-const ESSAY_HINTS = [
-  String.raw`Начните с условия $p^{-1}+q^{-1}=1$: в нём $p$ и $q$ равноправны, поэтому вся конструкция симметрична.`,
-  String.raw`Каждый переход $L^p\to(L^p)^*=L^q$ — <span class="term" data-t="isomt">изометрия</span>, а не просто биекция. Изометрии обратимы, поэтому цепочку можно читать в обе стороны.`,
-  String.raw`<span class="term" data-t="refl">Рефлексивность</span> — это сюръективность канонического вложения $J:X\to X^{**}$. Равенство $X^{**}=X$ само по себе ничего не значит: важно, что это именно $J$.`,
-  String.raw`При $p=1$: $(L^1)^*=L^\infty$, а $(L^\infty)^*$ гораздо шире $L^1$, поэтому $J$ не сюръективен. В терминах последовательностей: $\ell_1$ сепарабельно, а $\ell_\infty$ — нет.`
-];
-
-let hintCount = 0, essayScore = 10;
-
-function buildTab8(){
-  const hintBtn = $('#hintBtn');
-  const hints = $('#hints');
-
-  function updateScore(){
-    essayScore = Math.max(2, 10 - 2*hintCount);
-    $('#scoreLeft').textContent = essayScore + ' из 10';
-  }
-
-  hintBtn.addEventListener('click', ()=>{
-    if(hintCount >= ESSAY_HINTS.length) return;
-    const h = ESSAY_HINTS[hintCount];
-    hintCount++;
-    updateScore();
-    const d = document.createElement('details');
-    d.className = 'hint';
-    d.innerHTML = `<summary>Подсказка ${hintCount} · −2 балла</summary><div>${h}</div>`;
-    hints.appendChild(d);
-    typeset(d);
-    if(hintCount >= ESSAY_HINTS.length){
-      hintBtn.disabled = true;
-      hintBtn.textContent = 'Подсказки кончились';
-    }
-  });
-
-  $('#saveEssay').addEventListener('click', ()=>{
-    const txt = $('#essay').value.trim();
-    if(txt.length < 40){
-      feedback(false,'Слишком коротко. Напишите хотя бы три-четыре предложения.');
-      shake($('#essay'));
-      return;
-    }
-    complete('la1');
-    feedback(true,'Ответ записан и попадёт в экспорт.');
-  });
-
-  updateScore();
-}
-
-/* ==================== ЭКСПОРТ ==================== */
-function buildExportText(){
-  const L = [];
-  L.push('РОЛЬ: ты преподаватель функционального анализа и проверяешь работу студента по главе III «Банаховы пространства» (по учебнику У. Рудина).');
-  L.push('');
-  L.push('ЗАДАЧА:');
-  L.push('1. Разбери каждое задание: вердикт («верно», «частично», «неверно»), одно-два предложения объяснения, что именно упущено.');
-  L.push('2. Если на задание было несколько попыток, оцени последнюю, но отметь по первой, где студент споткнулся.');
-  L.push('3. Развёрнутый ответ оцени отдельно по критериям: точность определений, корректные ссылки на теоремы (Хан — Банах, Бэр, равномерная ограниченность, открытое отображение), наличие примера.');
-  L.push('4. В конце поставь оценку по 100-балльной шкале и дай три конкретных совета, что повторить.');
-  L.push('');
-  L.push('ФОРМАТ: обычный текст, без markdown-таблиц. Отвечай по-русски.');
-  L.push('');
-  L.push('========================================');
-  L.push('ОТВЕТЫ СТУДЕНТА');
-  L.push('Дата: ' + new Date().toLocaleString('ru-RU'));
-  L.push('========================================');
-  L.push('');
-
-  if(!app.log.length){
-    L.push('(пока нет ни одного ответа)');
-  }
-  app.log.forEach((e,idx)=>{
-    L.push('#' + (idx+1) + ' · ' + (TABNAME[e.tab] || e.tab));
-    L.push('Вопрос: ' + e.q);
-    L.push('Ответ: ' + (e.a || '—'));
-    L.push('Результат: ' + (e.ok ? 'верно' : 'неверно'));
-    L.push('');
-  });
-
-  L.push('========================================');
-  L.push('РАЗВЁРНУТЫЙ ОТВЕТ (лестница)');
-  L.push('========================================');
-  L.push('Открыто подсказок: ' + hintCount + ' из ' + ESSAY_HINTS.length + '. Осталось баллов: ' + essayScore + ' из 10.');
-  L.push('');
-  const txt = $('#essay') ? $('#essay').value.trim() : '';
-  L.push(txt || '(студент не записал ответ)');
-  L.push('');
-  L.push('Вопрос был: в § III.2 сказано, что L^q — сопряжённое к L^p, и рядом, что L^p = (L^q)* = ((L^p)*)*. Почему это не противоречие, что здесь означает рефлексивность и почему при p = 1 цепочка рвётся.');
-  return L.join('\n');
-}
-
-function doExport(){
-  const text = buildExportText();
-  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const d = new Date();
-  const stamp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  a.href = url;
-  a.download = 'banah-glavа-otvety-' + stamp + '.txt';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 2000);
-  feedback(true,'Файл с ответами скачан.');
-}
-
-/* ==================== ВКЛАДКИ ==================== */
-function initTabs(){
-  $$('.tab').forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      $$('.tab').forEach(t=>t.classList.remove('active'));
-      $$('.panel').forEach(p=>p.classList.remove('active'));
-      tab.classList.add('active');
-      const id = tab.dataset.tab;
-      const panel = $('#p'+id);
-      if(panel) panel.classList.add('active');
-      tab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
-      hideTip();
-    });
-  });
-}
-
-/* ==================== СТАРТ ==================== */
-document.addEventListener('DOMContentLoaded', ()=>{
-  initTips();
-  initTabs();
-
-  buildTab1();
-  buildTab2();
-  buildTab3();
-  buildTab4();
-  buildTab5();
-  buildTab6();
-  buildTab7();
-  buildTab8();
-
-  typeset(document.body);
-  refreshProgress();
-
-  $('#exportBtn').addEventListener('click', doExport);
-  $('#celeExport').addEventListener('click', doExport);
-  $('#celeAgain').addEventListener('click', ()=>{ location.reload(); });
+window.addEventListener('DOMContentLoaded',()=>{
+ tex(document.querySelector('main'));
+ document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>goTo(b.dataset.sec));
+ document.querySelectorAll('.spill[data-sub]').forEach(b=>b.onclick=()=>setSub(b.closest('section').id,b.dataset.sub));
+ $('expBtn').onclick=exportTxt;
+ makeLesson('L1','Разминка',STARTER,['s2']);
+ makeLesson('L2','Знакомство с темой',EXPO,['s3']);
+ makeLesson('Lf','Найди ошибку',FLAWS,['s4','Lg']);
+ makeLesson('Lg','Пропуски',GAPS,['s5']);
+ makeLesson('Lb','Сборка доказательства',BUILD,['s5','Ll']);
+ makeLesson('Ll','Лестница подсказок',LADDER,null,{ladder:true});
+ initGeo();updateGlobal();
 });
-})();
 </script>
 </body>
 </html>

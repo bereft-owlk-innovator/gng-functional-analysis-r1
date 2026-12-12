@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "visualizations/**"
+      - "visualizations/deploy/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

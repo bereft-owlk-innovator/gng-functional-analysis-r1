@@ -34,7 +34,7 @@ jobs:
       - name: Upload visualization files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: visualizations
+          path: visualizations/deploy
 
       - name: Deploy to GitHub Pages
         id: deployment
